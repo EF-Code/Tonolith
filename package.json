@@ -45,7 +45,7 @@
     "assemble:fibonacci": "tsx tools/assembler/cli.ts programs/fibonacci.tasm programs/fibonacci.json",
     "test:contract": "acton test --fuzz-seed 42",
     "test:contract:coverage": "tsx tools/acton-coverage.ts",
-    "test:contract:mutation": "acton test --mutate --mutate-contract TonolithCoreV2 --mutation-levels critical,major --mutation-workers 2 --mutation-diff ref --mutation-diff-ref 44f8925 --mutation-minimum-percent 100 --fuzz-seed 42",
+    "test:contract:mutation": "acton test --mutate --mutate-contract TonolithCoreV2 --mutation-levels critical,major --mutation-workers 2 --mutation-diff ref --mutation-diff-ref 67c7f302cb90abedbb2f85368e77f6f3948543eb --mutation-minimum-percent 100 --fuzz-seed 42",
     "gas:snapshot": "acton test --snapshot benchmarks/gas-v2.json --fuzz-seed 42"
   },
   "engines": {

@@ -38,7 +38,7 @@ The raw branch-edge percentage is reported separately because it remains below
 the guide's 90% branch threshold; the repository gate uses the documented
 source-level union line and blended thresholds and does not relabel 77.39% as
 90%. The mutation command is intentionally scoped to the release delta from
-`44f8925`; the full dependency audit still has 31 survivors in defensive queue,
+`67c7f302cb90abedbb2f85368e77f6f3948543eb`; the full dependency audit still has 31 survivors in defensive queue,
 route, and storage branches and is not presented as a 100% production gate.
 These measurements are local evidence, not a production approval.
 
