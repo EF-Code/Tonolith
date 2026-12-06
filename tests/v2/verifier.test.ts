@@ -135,6 +135,16 @@ test("independent verifier checks StateInit, history, provider agreement, and em
   assert.equal(staleReport.overall, "failed");
   assert.match(staleReport.errors.join("\n"), /final state does not match account data/);
 
+  for (const [pc, error] of [[1, /initial state does not match/], [-1, /invalid replay initial state/]] as const) {
+    const mismatchedReplay = await verifyRunFromSources(expectations.address, expectations, [source("fixture-a"), source("fixture-b")], {
+      initialState: { ...deployment.initialState, pc },
+      rom: artifact.assembly.words,
+    });
+    assert.equal(mismatchedReplay.overall, "failed");
+    assert.match(mismatchedReplay.errors.join("\n"), error);
+    assert.equal(mismatchedReplay.finalStateHash, undefined);
+  }
+
   const disagreement = await verifyRunFromSources(
     deployment.address.toRawString(),
     {

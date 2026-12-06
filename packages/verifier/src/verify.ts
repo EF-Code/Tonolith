@@ -56,19 +56,18 @@ export async function verifyRunFromSources(
 
   let replayResult: ReplayResult | undefined;
   if (replay !== undefined && errors.length === 0) {
-    errors.push(...verifyReplayConfiguration(replay, expectations));
-    replayResult = replayTransactions(first.transactions, replay, expectations);
-    errors.push(...replayResult.errors);
-    unresolved.push(...replayResult.unresolved);
     const initialData = loadStateInit(firstCell(first.account.stateInitBoc!).beginParse()).data!;
-    const currentData = firstCell(first.account.dataBoc!);
-    if (!sameHash(initialData.refs[1]!.hash().toString("hex"), stateHash(replay.initialState))) {
-      errors.push("replay initial state does not match deployment StateInit");
-    }
-    // Snapshots without a reported head historically included the deployment data in dataBoc.
-    if (first.account.lastTransaction !== undefined || !currentData.equals(initialData)) {
-      if (!sameHash(currentData.refs[1]!.hash().toString("hex"), stateHash(replayResult.finalState))) {
-        errors.push("replayed final state does not match account data");
+    errors.push(...verifyReplayConfiguration(replay, expectations, initialData.refs[1]!));
+    if (errors.length === 0) {
+      replayResult = replayTransactions(first.transactions, replay, expectations);
+      errors.push(...replayResult.errors);
+      unresolved.push(...replayResult.unresolved);
+      const currentData = firstCell(first.account.dataBoc!);
+      // Snapshots without a reported head historically included the deployment data in dataBoc.
+      if (first.account.lastTransaction !== undefined || !currentData.equals(initialData)) {
+        if (!sameHash(currentData.refs[1]!.hash().toString("hex"), stateHash(replayResult.finalState))) {
+          errors.push("replayed final state does not match account data");
+        }
       }
     }
   } else if (replay === undefined) {
@@ -322,7 +321,7 @@ function replayTransactions(
   };
 }
 
-function verifyReplayConfiguration(replay: ReplayEvidence, expectations: V2VerificationExpectations): string[] {
+function verifyReplayConfiguration(replay: ReplayEvidence, expectations: V2VerificationExpectations, initialCore: Cell): string[] {
   const errors: string[] = [];
   const config = replay.initialState.config;
   if (!sameHash(config.runId, expectations.runId)) errors.push("replay run ID does not match expectations");
@@ -333,6 +332,13 @@ function verifyReplayConfiguration(replay: ReplayEvidence, expectations: V2Verif
   if (expectations.coreId !== undefined && config.coreId !== expectations.coreId) errors.push("replay core ID does not match expectations");
   if (expectations.maxStepsPerAdvance !== undefined && config.maxStepsPerAdvance !== expectations.maxStepsPerAdvance) {
     errors.push("replay max-steps limit does not match expectations");
+  }
+  try {
+    if (!sameHash(initialCore.hash().toString("hex"), stateHash(replay.initialState))) {
+      errors.push("replay initial state does not match deployment StateInit");
+    }
+  } catch (error) {
+    errors.push(`invalid replay initial state: ${error instanceof Error ? error.message : String(error)}`);
   }
   try {
     if (replay.rom.length === 0) errors.push("replay ROM is empty");
@@ -391,7 +397,7 @@ function sameHash(left: string, right: string): boolean {
 function firstCell(boc: string): Cell {
   const cells = Cell.fromBoc(Buffer.from(boc, "base64"));
   const cell = cells[0];
-  if (cell === undefined) throw new Error("BOC did not contain a root cell");
+  if (cells.length !== 1 || cell === undefined) throw new Error("BOC must contain exactly one root cell");
   return cell;
 }
 
