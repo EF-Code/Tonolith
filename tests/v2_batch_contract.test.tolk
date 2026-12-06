@@ -816,6 +816,22 @@ fun runBatchCaseRamPages() {
     writeV2Ram(mutate page2State, 191, 7);
     page2Storage.core = page2State.toCell();
     expect(batchRunStorage(page2Storage, deployer.address).getAccumulatorV2()).toEqual(7);
+
+    var storePage1 = batchStorage(batchRom(0xB07F), emptyV2RecordRoot());
+    var storePage1State = storePage1.core.load();
+    storePage1State.accumulator = 6;
+    storePage1.core = storePage1State.toCell();
+    val storedPage1 = batchRunStorage(storePage1, deployer.address);
+    expect(storedPage1.getMemoryPageV2(1)).toEqual((6 as uint256) << 252);
+    expect(storedPage1.getMemoryPageV2(3)).toEqual(0);
+
+    var storePage2 = batchStorage(batchRom(0xB0BF), emptyV2RecordRoot());
+    var storePage2State = storePage2.core.load();
+    storePage2State.accumulator = 7;
+    storePage2.core = storePage2State.toCell();
+    val storedPage2 = batchRunStorage(storePage2, deployer.address);
+    expect(storedPage2.getMemoryPageV2(2)).toEqual((7 as uint256) << 252);
+    expect(storedPage2.getMemoryPageV2(3)).toEqual(0);
 }
 
 fun runBatchCaseRouteAndFees() {
