@@ -1,6 +1,6 @@
+#!/usr/bin/env node
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
 import { Cell } from "@ton/core";
 import { buildArtifact, canonicalJson, verifyArtifact, type ArtifactBundle } from "../packages/artifact/src/manifest.js";
 import { runArtifact } from "../packages/benchmarks/src/runner.js";
@@ -366,4 +366,4 @@ function usage(io: CliIo, code: number, message?: string): number {
   return code;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) process.exitCode = await runCli(process.argv.slice(2));
+if (import.meta.main) process.exitCode = await runCli(process.argv.slice(2));
