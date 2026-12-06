@@ -178,6 +178,24 @@ fun v2InputAt(root: cell, index: int): V2InputRecord {
     return (v2RecordAt(root, index) as Cell<V2InputRecord>).load();
 }
 
+fun v2DiscardClosedInputs(root: cell, epoch: uint64): cell {
+    val count = v2QueueCount(root);
+    var index = 0;
+    // Inbox insertion sorts by destination epoch, so expired records form a prefix.
+    while (index < count && v2InputAt(root, index).destinationEpoch < epoch) {
+        index += 1;
+    }
+    if (index == 0) {
+        return root;
+    }
+    var retained = v2EmptyQueueRootForMutation();
+    while (index < count) {
+        retained = v2AppendQueueRoot(retained, v2RecordAt(root, index));
+        index += 1;
+    }
+    return retained;
+}
+
 fun v2FindInput(root: cell, epoch: uint64, port: int): V2InputCursor {
     val count = v2QueueCount(root);
     return v2FindInputFrom(root, epoch, port, 0, count);

@@ -241,6 +241,9 @@ fun v2ExecuteSys(
         core.commitments = nextCommitments.toCell();
         core.epoch += 1;
         core.nextOutputSequence = 0;
+        var nextQueues = core.queues.load();
+        nextQueues.inboxRoot = v2DiscardClosedInputs(nextQueues.inboxRoot, core.epoch);
+        core.queues = nextQueues.toCell();
         core.status = STATUS_RUNNING_V2;
         return null;
     }

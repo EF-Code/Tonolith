@@ -267,6 +267,7 @@ export function step(state: V2State, environment: V2ExecutionEnvironment): V2Ste
     );
     next.epoch += 1n;
     next.nextOutputSequence.fill(0);
+    next.inbox = next.inbox.filter((record) => record.destinationEpoch >= next.epoch);
     next.status = isEpochReady(next, next.epoch) ? STATUS.running : STATUS.waitingInput;
   }
 

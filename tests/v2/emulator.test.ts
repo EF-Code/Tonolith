@@ -190,6 +190,25 @@ test("YIELD renews the routed output quota and preserves pending deliveries", ()
   assert.deepEqual(second.state.outbox, [first.output, second.output]);
 });
 
+test("YIELD reclaims closed input slots and retains future inputs", () => {
+  const route = { sourceCoreId: 1, sourcePort: 0, destinationCoreId: 0, destinationPort: 2, delay: 1, maxRecordsPerEpoch: 4 };
+  const initial = createInitialState(config({ routes: [route], maxInputRecords: 2 }));
+  initial.epoch = 1n;
+  const old = inputMessage({ destinationEpoch: 1n, destinationPort: 2 });
+  const future = inputMessage({ sourceEpoch: 1n, destinationEpoch: 2n, destinationPort: 2 });
+  const extra = inputMessage({ sourceEpoch: 1n, destinationEpoch: 2n, destinationPort: 2, sequence: 1 });
+  const full = deliverInput(deliverInput(initial, old).state, future).state;
+  assert.throws(() => deliverInput(full, extra), /input queue is full/);
+
+  const closed = step(full, { rom: rom(encodeInstruction(Opcode.SYS, SYS.YIELD)) }).state;
+  assert.equal(closed.epoch, 2n);
+  assert.deepEqual(closed.inbox.map((record) => record.outputId), [future.outputId]);
+  assert.equal(closed.inputCount, full.inputCount);
+  assert.equal(closed.inputCommitment, full.inputCommitment);
+  assert.throws(() => deliverInput(closed, old), /epoch acceptance window/);
+  assert.equal(deliverInput(closed, extra).state.inputCount, 3n);
+});
+
 test("batched execution is equivalent to repeated single steps except protocol counters", () => {
   const words = assemble("LDI 1\nINC\nOUT\nHALT\n").words;
   const initial = createInitialState(config({ maxStepsPerAdvance: 4 }));

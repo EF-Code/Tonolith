@@ -1634,6 +1634,87 @@ get fun `test v2 consumes all four inputs in a page without losing neighboring r
     expect(core.getStatusV2()).toEqual(STATUS_HALTED_V2);
 }
 
+get fun `test v2 YIELD reclaims a full inbox and preserves inputs for the next epoch`() {
+    val peer = testing.treasury("v2-inbox-epoch-peer").address;
+    val route = V2Route {
+        domain: DOMAIN_ROUTE_V2,
+        sourceCoreId: 1,
+        sourcePort: 0,
+        destinationCoreId: 0,
+        destinationPort: 2,
+        delay: 1,
+        maxRecordsPerEpoch: 16,
+    };
+    var storage = makeV2StorageForNetwork(
+        romWithFirstWordV2(0xF00B),
+        oneRouteV2(route),
+        onePeerV2(V2Peer {
+            domain: DOMAIN_PEER_V2,
+            coreId: 1,
+            peerAddress: peer,
+        }),
+    );
+    var initial = storage.core.load();
+    var queues = initial.queues.load();
+    initial.epoch = 1;
+    initial.inputCount = 16;
+    var sequence: uint8 = 0;
+    repeat (15) {
+        val expired = inputRecordV2ForTest(1, 2, sequence, (sequence + 100) as uint256);
+        queues.inboxRoot = v2AppendQueueRoot(queues.inboxRoot, expired);
+        sequence += 1;
+    }
+    queues.inboxRoot = v2AppendQueueRoot(queues.inboxRoot, inputRecordV2ForTest(2, 2, 0, 130));
+    initial.queues = queues.toCell();
+    storage.core = initial.toCell();
+    val core = TonolithCoreV2.fromStorage(storage);
+    expect(core.deploy(peer, { value: ton("1") })).toHaveSuccessfulDeploy({ to: core.address });
+    expect(core.getInboxCountV2()).toEqual(16);
+    val inputCommitment = core.getInputCommitmentV2();
+
+    expect(advanceV2OnceForTest(core, peer)).toHaveSuccessfulTx<V2Advance>();
+    expect(core.getEpochV2()).toEqual(2);
+    expect(core.getInboxCountV2()).toEqual(1);
+    expect(core.getInboxSlotV2(1, 2, 0)).toEqual(0);
+    expect(core.getInboxSlotV2(2, 2, 0)).toEqual(0x101);
+    expect(core.getInputCountV2()).toEqual(16);
+    expect(core.getInputCommitmentV2()).toEqual(inputCommitment);
+
+    val fresh = v2OutputId(
+        0,
+        1,
+        0,
+        1,
+        2,
+        0,
+        2,
+        1,
+        7,
+        1,
+    );
+    expect(
+        sendDeliverInputV2ForTest(
+            core,
+            peer,
+            1,
+            0,
+            fresh,
+            1,
+            0,
+            1,
+            2,
+            0,
+            2,
+            1,
+            7,
+            1,
+            0,
+        ),
+    ).toHaveSuccessfulTx<V2DeliverInput>();
+    expect(core.getInboxSlotV2(2, 2, 1)).toEqual(0x107);
+    expect(core.getInputCountV2()).toEqual(17);
+}
+
 get fun `test v2 inherited opcode families execute through the contract`() {
     val deployer = testing.treasury("v2-opcode-deployer");
     val nop = TonolithCoreV2.fromStorage(makeV2StorageForTest(romWithFirstWordV2(0x0000)));
