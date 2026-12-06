@@ -28,11 +28,12 @@ open.
 | TypeScript suite | `npm test` | PASS (103 tests) |
 | Clean-directory reproducibility | `tests/v2/reproducibility.test.ts` | PASS |
 | Local Acton Fibonacci script | `acton script scripts/deploy-v2-fibonacci.tolk` | PASS (97 single-step advances, seven output events, final hash agrees with TypeScript) |
+| Acton Fibonacci on a testnet fork | `acton script --fork-net testnet --fork-block-number 102645407 scripts/deploy-v2-fibonacci.tolk` | PASS (same 97 advances, seven outputs, and final state hash in fork emulation) |
 | Acton gas snapshot | `acton test --snapshot benchmarks/gas-v2.json --fuzz-seed 42` | PASS (snapshot checked in) |
 | Acton source-level union coverage | `npm run test:contract:coverage` | PASS for repository gate (99.87% lines, 77.01% raw branch edges, 89.65% blended) |
 | TypeScript coverage | `npm run test:coverage` | PASS (98.90% lines, 90.73% branches, 98.80% functions) |
 | v2 release-delta mutation run | `npm run test:contract:mutation` | PASS (25 mutants, 21 killed, 4 compile-invalid, 0 survivors, 100.0% score) |
-| v2 full dependency mutation audit | `acton test --mutate --mutate-contract TonolithCoreV2 --mutation-levels critical,major --mutation-workers 2 --fuzz-seed 42` | OPEN: 615 mutants, 555 killed, 31 survivors, 29 compile-invalid, 94.7% score |
+| v2 full dependency mutation audit | `acton test --mutate --mutate-contract TonolithCoreV2 --mutation-levels critical,major --mutation-workers 2 --fuzz-seed 42` | OPEN (618 mutants, 555 killed, 31 survivors, 32 compile-invalid, 94.7% score) |
 
 The raw branch-edge percentage remains below the guide's 90% branch threshold.
 The repository gate uses source-level union line and blended thresholds over
