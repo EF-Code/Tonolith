@@ -19,7 +19,11 @@ contract TonolithCoreV2 {
     storage: V2Storage
     incomingMessages: V2AllowedMessage
     incomingExternal: slice
-    emittedEvents: V2BatchAdvanced | V2OutputCommitted | V2InputCommitted | V2OutputAcknowledged
+    emittedEvents: V2BatchAdvanced
+        | V2OutputCommitted
+        | V2InputCommitted
+        | V2OutputAcknowledged
+        | V2LegacyOutputCommitted
     thrownErrors: ErrorsV2
 }
 
@@ -404,7 +408,7 @@ fun processAdvanceV2(sender: address, value: coins, msg: V2Advance) {
     val word = v2RomWord(storage.rom, core.pc);
     val beforeInstructionCount = core.instructionCount;
     val instructionStateHash = core.toCell().hash();
-    val _legacyOutput = v2ExecuteInstruction(
+    val legacyOutput = v2ExecuteInstruction(
         mutate core,
         word,
         identity.runId,
@@ -423,6 +427,23 @@ fun processAdvanceV2(sender: address, value: coins, msg: V2Advance) {
     storage.core = core.toCell();
     val nextStateHash = storage.core.hash();
     storage.save();
+
+    if (legacyOutput != null) {
+        val event = createExternalLogMessage({
+            dest: createAddressNone(),
+            body: V2LegacyOutputCommitted {
+                abiVersion: ABI_VERSION_V2,
+                queryId: msg.queryId,
+                runId: identity.runId,
+                coreId: identity.coreId,
+                outputIndex: legacyOutput.outputIndex,
+                instructionCount: legacyOutput.instructionCount,
+                value: legacyOutput.value,
+                outputCommitment: legacyOutput.outputCommitment,
+            },
+        });
+        event.send(SEND_MODE_REGULAR);
+    }
 
     val nextQueues = core.queues.load();
     if (v2QueueCount(nextQueues.outboxRoot) > startOutboxCount) {

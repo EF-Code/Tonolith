@@ -49,6 +49,7 @@ export const EVENT_PREFIX = {
   outputCommitted: 0x544e4ca2,
   inputCommitted: 0x544e4ca3,
   outputAcknowledged: 0x544e4ca4,
+  legacyOutputCommitted: 0x544e4ca5,
 } as const;
 
 export const STATUS = {

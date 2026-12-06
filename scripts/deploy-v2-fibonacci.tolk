@@ -113,13 +113,21 @@ fun runFibonacciTicks(core: TonolithCoreV2, sender: address, maxTicks: int) {
         Assert.equal(detail.previousStateHash, stateHash, "Fibonacci previous state commitment");
         Assert.equal(detail.nextStateHash, nextHash, "Fibonacci next state commitment");
         Assert.equal(core.getAdvanceCountV2(), advanceCount + 1, "Fibonacci live advance counter");
-        val output = tick.findExternalOutMessage<V2OutputCommitted>({ from: core.address });
-        if (output != null) {
-            val value = match (output.body) {
-                TlbEitherLeft => output.body.value.value,
-                TlbEitherRight => output.body.value.load().value,
+        if (batch.outputsProduced > 0) {
+            val output = tick.findExternalOutMessage<V2LegacyOutputCommitted>({ from: core.address });
+            if (output == null) {
+                Assert.fail("Fibonacci OUT did not emit its output event");
+            }
+            val record = match (output.body) {
+                TlbEitherLeft => output.body.value,
+                TlbEitherRight => output.body.value.load(),
             };
-            println("OUTPUT|{}|{}", batch.advanceCount, value);
+            Assert.equal(
+                record.instructionCount,
+                batch.endInstructionCount,
+                "Fibonacci output instruction",
+            );
+            println("OUTPUT|{}|{}", batch.advanceCount, record.value);
         }
         println(
             "STATE|{}|{}|{}|{}|{}",

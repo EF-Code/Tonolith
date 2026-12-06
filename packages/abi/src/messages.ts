@@ -108,7 +108,16 @@ export interface OutputAcknowledgedV2Event {
   readonly outputCommitment: Hash256;
 }
 
-export type V2Event = BatchAdvancedV2Event | OutputCommittedV2Event | InputCommittedV2Event | OutputAcknowledgedV2Event;
+export interface LegacyOutputCommittedV2Event extends CommonV2Message {
+  readonly kind: "legacyOutputCommitted";
+  readonly coreId: number;
+  readonly outputIndex: bigint;
+  readonly instructionCount: bigint;
+  readonly value: number;
+  readonly outputCommitment: Hash256;
+}
+
+export type V2Event = BatchAdvancedV2Event | OutputCommittedV2Event | InputCommittedV2Event | OutputAcknowledgedV2Event | LegacyOutputCommittedV2Event;
 
 export class V2AbiError extends Error {
   public readonly code: "SHORT_BODY" | "UNKNOWN_PREFIX" | "INVALID_VERSION" | "TRAILING_DATA" | "INVALID_FIELD";
@@ -436,6 +445,32 @@ export function decodeOutputAcknowledgedV2(input: Cell | Slice): OutputAcknowled
   return event;
 }
 
+export function encodeLegacyOutputCommittedV2(event: Omit<LegacyOutputCommittedV2Event, "kind">): Cell {
+  return commonCell(EVENT_PREFIX.legacyOutputCommitted, event)
+    .storeUint(event.coreId, 16)
+    .storeUint(event.outputIndex, 64)
+    .storeUint(event.instructionCount, 64)
+    .storeUint(event.value, 4)
+    .storeUint(toBigInt(event.outputCommitment), 256)
+    .endCell();
+}
+
+export function decodeLegacyOutputCommittedV2(input: Cell | Slice): LegacyOutputCommittedV2Event {
+  const slice = parseSlice(input, EVENT_PREFIX.legacyOutputCommitted);
+  const common = readEventCommon(slice, EVENT_PREFIX.legacyOutputCommitted);
+  const event: LegacyOutputCommittedV2Event = {
+    kind: "legacyOutputCommitted",
+    ...common,
+    coreId: slice.loadUint(16),
+    outputIndex: slice.loadUintBig(64),
+    instructionCount: slice.loadUintBig(64),
+    value: slice.loadUint(4),
+    outputCommitment: loadHash(slice),
+  };
+  finish(slice);
+  return event;
+}
+
 export function decodeV2Event(input: Cell | Slice): V2Event {
   const slice = asSlice(input);
   if (slice.remainingBits < 32) throw new V2AbiError("SHORT_BODY", "event body does not contain a prefix");
@@ -444,6 +479,7 @@ export function decodeV2Event(input: Cell | Slice): V2Event {
     case EVENT_PREFIX.outputCommitted: return decodeOutputCommittedV2(slice);
     case EVENT_PREFIX.inputCommitted: return decodeInputCommittedV2(slice);
     case EVENT_PREFIX.outputAcknowledged: return decodeOutputAcknowledgedV2(slice);
+    case EVENT_PREFIX.legacyOutputCommitted: return decodeLegacyOutputCommittedV2(slice);
     default: throw new V2AbiError("UNKNOWN_PREFIX", "unknown v2 event prefix");
   }
 }
@@ -454,6 +490,7 @@ export function encodeV2Event(event: V2Event): Cell {
     case "outputCommitted": return encodeOutputCommittedV2(event);
     case "inputCommitted": return encodeInputCommittedV2(event);
     case "outputAcknowledged": return encodeOutputAcknowledgedV2(event);
+    case "legacyOutputCommitted": return encodeLegacyOutputCommittedV2(event);
   }
 }
 

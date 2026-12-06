@@ -483,6 +483,19 @@ fun runBatchCaseLegacyOutput() {
     expect(result).toHaveSuccessfulTx<V2Advance>();
     expect(core.getInstructionCountV2()).toEqual(1);
     expect(core.getOutputCountV2()).toEqual(1);
+    val event = result.findExternalOutMessage<V2LegacyOutputCommitted>({ from: core.address })!;
+    val output = match (event.body) {
+        TlbEitherLeft => event.body.value,
+        TlbEitherRight => event.body.value.load(),
+    };
+    expect(output.abiVersion).toEqual(ABI_VERSION_V2);
+    expect(output.queryId).toEqual(1);
+    expect(output.runId).toEqual(0);
+    expect(output.coreId).toEqual(0);
+    expect(output.outputIndex).toEqual(0);
+    expect(output.instructionCount).toEqual(1);
+    expect(output.value).toEqual(0);
+    expect(output.outputCommitment).toEqual(core.getOutputCommitmentV2());
 }
 
 fun runBatchCaseRomLevel() {

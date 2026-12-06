@@ -23,6 +23,7 @@ import {
   encodeOutputAcknowledgedV2,
   encodeOutputCommittedV2,
   encodeTopUpV2,
+  encodeV2Event,
 } from "../../packages/abi/src/messages.js";
 
 const runId = "11".repeat(32);
@@ -138,4 +139,18 @@ test("v2 ABI rejects short, wrong-version, unknown-prefix, and trailing data", (
     .storeRef(beginCell().endCell())
     .endCell();
   assert.throws(() => decodeTopUpV2(ref), (error: unknown) => error instanceof V2AbiError && error.code === "TRAILING_DATA");
+});
+
+test("v2 legacy output events round-trip the standalone output commitment", () => {
+  const event = {
+    kind: "legacyOutputCommitted",
+    queryId: 4n,
+    runId,
+    coreId: 7,
+    outputIndex: 12n,
+    instructionCount: 97n,
+    value: 13,
+    outputCommitment: hash,
+  } as const;
+  assert.deepEqual(decodeV2Event(encodeV2Event(event)), event);
 });

@@ -365,6 +365,17 @@ struct (0x544E4CA4) V2OutputAcknowledged {
     outputCommitment: uint256
 }
 
+struct (0x544E4CA5) V2LegacyOutputCommitted {
+    abiVersion: uint16
+    queryId: uint64
+    runId: uint256
+    coreId: uint16
+    outputIndex: uint64
+    instructionCount: uint64
+    value: uint4
+    outputCommitment: uint256
+}
+
 type V2AllowedMessage =
     | V2Advance
     | V2DispatchOutput
