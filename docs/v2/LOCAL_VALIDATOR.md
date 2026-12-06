@@ -26,9 +26,8 @@ python3 scripts/start-local-validator.py --ton-dir /path/to/ton-release
 ```
 
 Run the smoke check from a second terminal. Add `--fibonacci` to select the
-larger program. Each program requires an unused deployment address on the
-local chain. To repeat a program, start a fresh validator with a new
-`--work-dir` and pass the same path to the verifier.
+larger program. To repeat a program on the same chain, pass a new 64-digit
+hexadecimal value to `--run-salt`. The salt produces a new deployment address.
 
 ```sh
 node scripts/verify-local-validator.mjs --ton-dir /path/to/ton-release
