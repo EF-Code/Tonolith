@@ -1552,6 +1552,88 @@ get fun `test v2 contract traverses queue replacement and removal pages`() {
     assertOutputRemovalCaseV2(15, deployer.address);
 }
 
+get fun `test v2 consumes all four inputs in a page without losing neighboring records`() {
+    val peer = testing.treasury("v2-inbox-page-peer").address;
+    val route = V2Route {
+        domain: DOMAIN_ROUTE_V2,
+        sourceCoreId: 1,
+        sourcePort: 0,
+        destinationCoreId: 0,
+        destinationPort: 2,
+        delay: 1,
+        maxRecordsPerEpoch: 4,
+    };
+    // Four IN 2 instructions followed by HALT.
+    val rom = v2RomWithFirstLeaf(
+        V2RomLeaf {
+            firstHalf: (0xF029F029F029F029F000 as uint256) << 176,
+            secondHalf: 0,
+        }.toCell(),
+    );
+    var storage = makeV2StorageForNetwork(
+        rom,
+        oneRouteV2(route),
+        onePeerV2(V2Peer {
+            domain: DOMAIN_PEER_V2,
+            coreId: 1,
+            peerAddress: peer,
+        }),
+    );
+    var initial = storage.core.load();
+    initial.epoch = 1;
+    storage.core = initial.toCell();
+    val core = TonolithCoreV2.fromStorage(storage);
+    expect(core.deploy(peer, { value: ton("1") })).toHaveSuccessfulDeploy({ to: core.address });
+
+    var sequence: uint8 = 0;
+    repeat (4) {
+        val value = (sequence + 5) as uint4;
+        val outputId = v2OutputId(
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            2,
+            sequence,
+            value,
+            1,
+        );
+        expect(
+            sendDeliverInputV2ForTest(
+                core,
+                peer,
+                sequence as uint64,
+                0,
+                outputId,
+                1,
+                0,
+                0,
+                1,
+                0,
+                2,
+                sequence,
+                value,
+                1,
+                0,
+            ),
+        ).toHaveSuccessfulTx<V2DeliverInput>();
+        sequence += 1;
+    }
+
+    sequence = 0;
+    repeat (4) {
+        expect(advanceV2OnceForTest(core, peer)).toHaveSuccessfulTx<V2Advance>();
+        expect(core.getAccumulatorV2()).toEqual((sequence + 5) as uint4);
+        expect(core.getInboxSlotV2(1, 2, sequence)).toEqual(0x100 | (sequence + 5));
+        sequence += 1;
+    }
+    expect(core.getInboxCountV2()).toEqual(4);
+    expect(advanceV2OnceForTest(core, peer)).toHaveSuccessfulTx<V2Advance>();
+    expect(core.getStatusV2()).toEqual(STATUS_HALTED_V2);
+}
+
 get fun `test v2 inherited opcode families execute through the contract`() {
     val deployer = testing.treasury("v2-opcode-deployer");
     val nop = TonolithCoreV2.fromStorage(makeV2StorageForTest(romWithFirstWordV2(0x0000)));

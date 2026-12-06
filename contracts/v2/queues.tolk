@@ -107,19 +107,19 @@ fun v2ReplaceQueuePageRecord(page: cell, offset: int, record: cell): cell {
     var slice = page.beginParse();
     val count = slice.loadUint(3);
     assert (offset >= 0 && offset < count) throw ErrorsV2.NotFound;
-    val records0 = offset == 0 ? record : slice.loadRef();
-    val records1 = count > 1 ? (offset == 1 ? record : slice.loadRef()) : null;
-    val records2 = count > 2 ? (offset == 2 ? record : slice.loadRef()) : null;
-    val records3 = count > 3 ? (offset == 3 ? record : slice.loadRef()) : null;
-    var builder = beginCell().storeUint(count, 3).storeRef(records0);
-    if (records1 != null) {
-        builder.storeRef(records1!);
+    val original0 = slice.loadRef();
+    var builder = beginCell().storeUint(count, 3).storeRef(offset == 0 ? record : original0);
+    if (count > 1) {
+        val original1 = slice.loadRef();
+        builder.storeRef(offset == 1 ? record : original1);
     }
-    if (records2 != null) {
-        builder.storeRef(records2!);
+    if (count > 2) {
+        val original2 = slice.loadRef();
+        builder.storeRef(offset == 2 ? record : original2);
     }
-    if (records3 != null) {
-        builder.storeRef(records3!);
+    if (count > 3) {
+        val original3 = slice.loadRef();
+        builder.storeRef(offset == 3 ? record : original3);
     }
     return builder.endCell();
 }
