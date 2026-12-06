@@ -65,7 +65,8 @@ fun returnSafeExcessV2(sender: address) {
         value: 0,
         dest: sender,
     });
-    refund.send(SEND_MODE_CARRY_ALL_REMAINING_MESSAGE_VALUE);
+    // An optional refund can cost more than the remaining value, especially across workchains.
+    refund.send(SEND_MODE_CARRY_ALL_REMAINING_MESSAGE_VALUE | SEND_MODE_IGNORE_ERRORS);
 }
 
 fun sendInputAcceptedV2(

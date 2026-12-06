@@ -1,6 +1,9 @@
+import "@acton/emulation/config"
 import "@acton/emulation/network"
 import "@acton/emulation/testing"
+import "@acton/testing/assert"
 import "@acton/testing/expect"
+import "@acton/tlb/maybe"
 import "@acton/types/transaction"
 
 import "@contracts/TonolithCoreV2"
@@ -622,6 +625,49 @@ get fun `test v2 advance executes a canonical instruction and rejects stale stat
         exitCode: ErrorsV2.StaleAdvance,
     });
     expect(core.getCoreStateHashV2()).toEqual(advancedHash);
+}
+
+get fun `test v2 advance succeeds when the optional refund cannot cover forwarding fees`() {
+    val deployer = testing.treasury("v2-unaffordable-refund").address;
+    val core = TonolithCoreV2.fromStorage(makeV2StorageForTest(romWithFirstWordV2(0x1007)));
+    expect(core.deploy(deployer, { value: ton("1") })).toHaveSuccessfulDeploy({ to: core.address });
+
+    val originalConfig = testing.getConfig();
+    var config = originalConfig;
+    var prices = config.getMsgForwardPrices(MASTERCHAIN);
+    prices.lumpPrice = ton("0.02") as uint64;
+    config.setMsgForwardPrices(prices, MASTERCHAIN);
+    expect(testing.setConfig(config)).toEqual(true);
+
+    val sender = address("-1:1111111111111111111111111111111111111111111111111111111111111111");
+    val result = testing.processSingleTraceStep(
+        sender,
+        createMessage({
+            bounce: BounceMode.Only256BitsOfBody,
+            value: ton("0.01"),
+            dest: core.address,
+            body: V2Advance {
+                abiVersion: ABI_VERSION_V2,
+                queryId: 1,
+                runId: 0,
+                expectedAdvanceCount: 0,
+                expectedStateHash: core.getCoreStateHashV2(),
+                maxInstructions: 1,
+                maxOutputs: 1,
+            },
+        }),
+    );
+    expect(testing.setConfig(originalConfig)).toEqual(true);
+    val description = result.tx.load().description.load();
+    if (!(description is TlbTransOrd)) {
+        Assert.fail("Expected an ordinary transaction for the advance");
+    }
+    val action = description.action.unwrap().load();
+    expect(description.aborted).toEqual(false);
+    expect(action.success).toEqual(true);
+    expect(action.skippedActions).toEqual(1);
+    expect(core.getAdvanceCountV2()).toEqual(1);
+    expect(core.getAccumulatorV2()).toEqual(7);
 }
 
 get fun `test v2 HALT is an architectural state and rejects subsequent advance`() {
