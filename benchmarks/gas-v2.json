@@ -1,12 +1,13 @@
 {
-  "timestamp": 1796585969,
+  "timestamp": 1796589953,
   "opcodes": {
     "V2InputAccepted": {
       "min_gas": 309,
       "max_gas": 143907,
-      "avg_gas": 42369,
-      "samples": 32,
+      "avg_gas": 36685,
+      "samples": 37,
       "all_values": [
+        309,
         309,
         309,
         309,
@@ -36,6 +37,10 @@
         127588,
         135673,
         143907,
+        309,
+        309,
+        309,
+        309,
         309,
         309,
         309
@@ -298,13 +303,14 @@
     },
     "V2DeliverInput": {
       "min_gas": 309,
-      "max_gas": 110649,
-      "avg_gas": 20800,
-      "samples": 32,
+      "max_gas": 110799,
+      "avg_gas": 25831,
+      "samples": 37,
       "all_values": [
-        37293,
-        51321,
-        66278,
+        37368,
+        51471,
+        66428,
+        51823,
         971,
         2719,
         2812,
@@ -312,28 +318,32 @@
         3706,
         8487,
         7989,
-        18572,
-        17994,
-        12342,
-        12412,
-        14274,
-        15090,
-        37293,
-        23811,
-        12092,
-        13427,
-        21647,
-        110649,
+        18497,
+        17919,
+        12267,
+        12337,
+        14199,
+        15015,
+        37368,
+        23961,
+        12017,
+        13352,
+        21722,
+        110799,
         2028,
-        37293,
-        25760,
-        23186,
-        37182,
+        37368,
+        25835,
+        23261,
+        37257,
         309,
-        12022,
-        12092,
-        12342,
-        8603
+        11947,
+        12017,
+        12267,
+        8603,
+        37257,
+        51823,
+        66780,
+        82163
       ]
     },
     "V2DispatchOutput": {
@@ -359,97 +369,94 @@
     },
     "V2Advance": {
       "min_gas": 1766,
-      "max_gas": 93330,
-      "avg_gas": 29000,
-      "samples": 167,
+      "max_gas": 93166,
+      "avg_gas": 30039,
+      "samples": 181,
       "all_values": [
-        44384,
-        26035,
-        28162,
-        29698,
-        30165,
-        29518,
-        32760,
-        26035,
-        26035,
-        27518,
-        27492,
-        27606,
-        28428,
-        12872,
-        13029,
-        13315,
-        13567,
-        13905,
-        14619,
-        14314,
-        14593,
-        20467,
-        23235,
-        29518,
-        26732,
-        26732,
-        26732,
-        26750,
-        26732,
-        26732,
-        26856,
-        26920,
-        26920,
-        26035,
-        26732,
-        27458,
-        28239,
-        28250,
-        28428,
-        28320,
-        28438,
-        28508,
-        28586,
-        28934,
-        30916,
-        27265,
-        27518,
-        27492,
-        27606,
-        27580,
-        30275,
-        30445,
-        30151,
-        30195,
-        30039,
-        29225,
-        29145,
-        28250,
-        28428,
-        28250,
-        28320,
-        26732,
-        27458,
-        29122,
-        31342,
-        27265,
-        27518,
-        27606,
-        13315,
-        13315,
-        13567,
-        13619,
-        13905,
-        13905,
-        14619,
-        29058,
-        29122,
-        26732,
+        37695,
+        44147,
+        26010,
+        28287,
+        29823,
+        30290,
+        29643,
+        34959,
+        83567,
+        26010,
+        26010,
+        27493,
+        27467,
+        27581,
+        28553,
+        12722,
+        12879,
+        13165,
+        13417,
+        13755,
+        14469,
+        14164,
+        14443,
+        20299,
+        23049,
+        29643,
+        26782,
         4726,
         1766,
-        29145,
-        26732,
-        47011,
-        32760,
-        29698,
-        30165,
-        29518,
+        26782,
+        26782,
+        26782,
+        26800,
+        26782,
+        26782,
+        26906,
+        26970,
+        26970,
+        26010,
+        26782,
+        27508,
+        28214,
+        28375,
+        28553,
+        28445,
+        28563,
+        28633,
+        28711,
+        28984,
+        30891,
+        27240,
+        27493,
+        27467,
+        27581,
+        27555,
+        30400,
+        30570,
+        30276,
+        30320,
+        30164,
+        29275,
+        29195,
+        28375,
+        28553,
+        28375,
+        28445,
+        26782,
+        27508,
+        29172,
+        31317,
+        27240,
+        27493,
+        27581,
+        13165,
+        13165,
+        13417,
+        13469,
+        13755,
+        13755,
+        14469,
+        29108,
+        29172,
+        31134,
+        31283,
         1844,
         2017,
         2033,
@@ -467,69 +474,86 @@
         4319,
         4423,
         4630,
-        26035,
-        47125,
-        47318,
-        47493,
-        47563,
-        47143,
-        47336,
-        47511,
-        47581,
-        47133,
-        47326,
-        26035,
-        26035,
-        32103,
-        26732,
-        26920,
-        57085,
-        60486,
-        63993,
-        67420,
-        70100,
-        73493,
-        76992,
-        80411,
-        83019,
-        86412,
-        89911,
-        93330,
-        28162,
+        26010,
+        47082,
+        47275,
+        47450,
+        47520,
+        47100,
+        47293,
+        47468,
+        47538,
+        47090,
+        47283,
+        26010,
+        26010,
+        32228,
+        26782,
+        26970,
+        29195,
+        26782,
+        46968,
+        34959,
+        29823,
+        30290,
+        29643,
+        56746,
+        60233,
+        63800,
+        67256,
+        69761,
+        73240,
+        76799,
+        80247,
+        82680,
+        86159,
+        89718,
+        93166,
+        28287,
         4596,
-        29145,
-        29225,
-        30039,
-        30151,
-        30195,
-        30275,
-        30445,
-        32103,
-        32760,
-        29698,
-        30240,
-        44124,
-        26035,
-        26732,
-        27458,
-        28239,
-        28250,
-        28428,
-        28320,
-        28438,
-        28508,
-        28586,
-        28934,
-        30916,
-        27265,
-        27492,
-        27580,
-        47011,
-        23663,
-        47011,
-        26732,
-        28239,
-        26732
+        29195,
+        29275,
+        30164,
+        30276,
+        30320,
+        30400,
+        30570,
+        32228,
+        34959,
+        29823,
+        30365,
+        43785,
+        26782,
+        46968,
+        26010,
+        26782,
+        27508,
+        28214,
+        28375,
+        28553,
+        28445,
+        28563,
+        28633,
+        28711,
+        28984,
+        30891,
+        27240,
+        27467,
+        27555,
+        23495,
+        46968,
+        44243,
+        47591,
+        51019,
+        54421,
+        28362,
+        46968,
+        35109,
+        47161,
+        23049,
+        26782,
+        28214,
+        26782
       ]
     }
   },
@@ -574,10 +598,10 @@
       "test_name": "test v2 execution edge paths preserve bounded progress",
       "trace_name": "Trace 25",
       "tx_count": 1,
-      "total_gas_used": 14619,
-      "total_gas_fees": 974601,
+      "total_gas_used": 14469,
+      "total_gas_fees": 964601,
       "total_forward_fees": 80535,
-      "total_fees": 974601
+      "total_fees": 964601
     },
     "test v2 grouped ROM and ISA boundaries::trace#27": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -585,7 +609,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test OUT updates the commitment and emits a bounded event::trace#2": {
@@ -603,35 +627,35 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4556925,
+      "total_forward_fees": 4598259,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#61": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 61",
       "tx_count": 2,
-      "total_gas_used": 30460,
-      "total_gas_fees": 2030669,
+      "total_gas_used": 30585,
+      "total_gas_fees": 2039002,
       "total_forward_fees": 124981,
-      "total_fees": 2229758
+      "total_fees": 2238091
     },
     "test v2 grouped architectural stop paths::trace#14": {
       "test_name": "test v2 grouped architectural stop paths",
       "trace_name": "Trace 14",
       "tx_count": 2,
-      "total_gas_used": 30007,
-      "total_gas_fees": 2000469,
+      "total_gas_used": 30132,
+      "total_gas_fees": 2008802,
       "total_forward_fees": 124981,
-      "total_fees": 2199558
+      "total_fees": 2207891
     },
     "test v2 contract traverses queue replacement and removal pages::trace#7": {
       "test_name": "test v2 contract traverses queue replacement and removal pages",
       "trace_name": "Trace 7",
       "tx_count": 2,
-      "total_gas_used": 64302,
-      "total_gas_fees": 4286802,
+      "total_gas_used": 64109,
+      "total_gas_fees": 4273935,
       "total_forward_fees": 124981,
-      "total_fees": 4485891
+      "total_fees": 4473024
     },
     "test v2 grouped ROM and ISA boundaries::trace#72": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -639,17 +663,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 grouped execution and memory boundaries::trace#33": {
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 33",
       "tx_count": 2,
-      "total_gas_used": 32412,
-      "total_gas_fees": 2160802,
+      "total_gas_used": 32537,
+      "total_gas_fees": 2169135,
       "total_forward_fees": 124981,
-      "total_fees": 2484692
+      "total_fees": 2493025
     },
     "test v2 advance validation and storage guards::trace#23": {
       "test_name": "test v2 advance validation and storage guards",
@@ -682,19 +706,19 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 77",
       "tx_count": 2,
-      "total_gas_used": 28629,
-      "total_gas_fees": 1908602,
+      "total_gas_used": 28754,
+      "total_gas_fees": 1916935,
       "total_forward_fees": 124981,
-      "total_fees": 2107691
+      "total_fees": 2116024
     },
     "test v2 SYS controls cover flags shifts arithmetic and architectural stops::trace#19": {
       "test_name": "test v2 SYS controls cover flags shifts arithmetic and architectural stops",
       "trace_name": "Trace 19",
       "tx_count": 2,
-      "total_gas_used": 33069,
-      "total_gas_fees": 2204602,
+      "total_gas_used": 35268,
+      "total_gas_fees": 2351202,
       "total_forward_fees": 124981,
-      "total_fees": 2403691
+      "total_fees": 2550291
     },
     "test RAM and branch opcodes::trace#13": {
       "test_name": "test RAM and branch opcodes",
@@ -718,10 +742,10 @@
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 27",
       "tx_count": 2,
-      "total_gas_used": 26344,
-      "total_gas_fees": 1756269,
+      "total_gas_used": 26319,
+      "total_gas_fees": 1754602,
       "total_forward_fees": 124981,
-      "total_fees": 1955358
+      "total_fees": 1953691
     },
     "test v2 advance validation and storage guards::trace#24": {
       "test_name": "test v2 advance validation and storage guards",
@@ -729,7 +753,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4115099,
+      "total_forward_fees": 4156433,
       "total_fees": 70068
     },
     "test v2 grouped execution and memory boundaries::trace#26": {
@@ -738,7 +762,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4115099,
+      "total_forward_fees": 4156433,
       "total_fees": 70068
     },
     "test v2 grouped execution and memory boundaries::trace#4": {
@@ -781,19 +805,19 @@
       "test_name": "test v2 SYS controls cover flags shifts arithmetic and architectural stops",
       "trace_name": "Trace 5",
       "tx_count": 2,
-      "total_gas_used": 29534,
-      "total_gas_fees": 1968935,
+      "total_gas_used": 29584,
+      "total_gas_fees": 1972269,
       "total_forward_fees": 124981,
-      "total_fees": 2168024
+      "total_fees": 2171358
     },
     "test v2 inherited opcode families execute through the contract::trace#19": {
       "test_name": "test v2 inherited opcode families execute through the contract",
       "trace_name": "Trace 19",
       "tx_count": 2,
-      "total_gas_used": 28817,
-      "total_gas_fees": 1921135,
+      "total_gas_used": 28942,
+      "total_gas_fees": 1929469,
       "total_forward_fees": 124981,
-      "total_fees": 2120224
+      "total_fees": 2128558
     },
     "test v2 architectural stop reason events::trace#8": {
       "test_name": "test v2 architectural stop reason events",
@@ -801,7 +825,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 contract traverses queue replacement and removal pages::trace#18": {
@@ -810,7 +834,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4709860,
+      "total_forward_fees": 4751193,
       "total_fees": 70068
     },
     "test named failure paths and halted rejection::trace#12": {
@@ -826,10 +850,10 @@
       "test_name": "test v2 contract traverses queue replacement and removal pages",
       "trace_name": "Trace 19",
       "tx_count": 2,
-      "total_gas_used": 83328,
-      "total_gas_fees": 5555202,
+      "total_gas_used": 82989,
+      "total_gas_fees": 5532602,
       "total_forward_fees": 124981,
-      "total_fees": 5754291
+      "total_fees": 5731691
     },
     "test v2 delivery validation rejects malformed routes epochs and replays::trace#23": {
       "test_name": "test v2 delivery validation rejects malformed routes epochs and replays",
@@ -837,7 +861,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4872794,
+      "total_forward_fees": 4914128,
       "total_fees": 70068
     },
     "test v2 grouped route and delivery guards::trace#11": {
@@ -846,17 +870,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4200923,
+      "total_forward_fees": 4242256,
       "total_fees": 70068
     },
     "test v2 inherited opcode families execute through the contract::trace#21": {
       "test_name": "test v2 inherited opcode families execute through the contract",
       "trace_name": "Trace 21",
       "tx_count": 2,
-      "total_gas_used": 28895,
-      "total_gas_fees": 1926335,
+      "total_gas_used": 29020,
+      "total_gas_fees": 1934669,
       "total_forward_fees": 124981,
-      "total_fees": 2125424
+      "total_fees": 2133758
     },
     "test Fibonacci contract emits the canonical output trace::trace#14": {
       "test_name": "test Fibonacci contract emits the canonical output trace",
@@ -873,7 +897,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 contract traverses queue replacement and removal pages::trace#24": {
@@ -882,17 +906,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4828394,
+      "total_forward_fees": 4869728,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#57": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 57",
       "tx_count": 2,
-      "total_gas_used": 30584,
-      "total_gas_fees": 2038935,
+      "total_gas_used": 30709,
+      "total_gas_fees": 2047269,
       "total_forward_fees": 124981,
-      "total_fees": 2238024
+      "total_fees": 2246358
     },
     "test v2 delivery validation rejects malformed routes epochs and replays::trace#19": {
       "test_name": "test v2 delivery validation rejects malformed routes epochs and replays",
@@ -900,17 +924,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4217633,
+      "total_forward_fees": 4258967,
       "total_fees": 70068
     },
     "test v2 execution edge paths preserve bounded progress::trace#29": {
       "test_name": "test v2 execution edge paths preserve bounded progress",
       "trace_name": "Trace 29",
       "tx_count": 1,
-      "total_gas_used": 14593,
-      "total_gas_fees": 972868,
+      "total_gas_used": 14443,
+      "total_gas_fees": 962868,
       "total_forward_fees": 80535,
-      "total_fees": 972868
+      "total_fees": 962868
     },
     "test v2 bounded structures cover every fixed slot and selector::trace#1": {
       "test_name": "test v2 bounded structures cover every fixed slot and selector",
@@ -925,10 +949,10 @@
       "test_name": "test v2 grouped architectural stop paths",
       "trace_name": "Trace 6",
       "tx_count": 2,
-      "total_gas_used": 27041,
-      "total_gas_fees": 1802735,
+      "total_gas_used": 27091,
+      "total_gas_fees": 1806069,
       "total_forward_fees": 124981,
-      "total_fees": 2001824
+      "total_fees": 2005158
     },
     "test Fibonacci contract emits the canonical output trace::trace#56": {
       "test_name": "test Fibonacci contract emits the canonical output trace",
@@ -945,7 +969,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#37": {
@@ -963,17 +987,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#42": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 42",
       "tx_count": 2,
-      "total_gas_used": 29243,
-      "total_gas_fees": 1949535,
+      "total_gas_used": 29293,
+      "total_gas_fees": 1952869,
       "total_forward_fees": 124981,
-      "total_fees": 2148624
+      "total_fees": 2151958
     },
     "test v2 advance validation and storage guards::trace#5": {
       "test_name": "test v2 advance validation and storage guards",
@@ -1026,17 +1050,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4327724,
+      "total_forward_fees": 4369057,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#9": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 9",
       "tx_count": 2,
-      "total_gas_used": 27059,
-      "total_gas_fees": 1803935,
+      "total_gas_used": 27109,
+      "total_gas_fees": 1807269,
       "total_forward_fees": 124981,
-      "total_fees": 2003024
+      "total_fees": 2006358
     },
     "test v2 inherited opcode families execute through the contract::trace#8": {
       "test_name": "test v2 inherited opcode families execute through the contract",
@@ -1044,7 +1068,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 execution edge paths preserve bounded progress::trace#4": {
@@ -1053,26 +1077,26 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4115099,
+      "total_forward_fees": 4156433,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#79": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 79",
       "tx_count": 2,
-      "total_gas_used": 27041,
-      "total_gas_fees": 1802735,
+      "total_gas_used": 27091,
+      "total_gas_fees": 1806069,
       "total_forward_fees": 124981,
-      "total_fees": 2001824
+      "total_fees": 2005158
     },
     "test v2 execution edge paths preserve bounded progress::trace#17": {
       "test_name": "test v2 execution edge paths preserve bounded progress",
       "trace_name": "Trace 17",
       "tx_count": 1,
-      "total_gas_used": 13029,
-      "total_gas_fees": 868601,
+      "total_gas_used": 12879,
+      "total_gas_fees": 858601,
       "total_forward_fees": 80535,
-      "total_fees": 868601
+      "total_fees": 858601
     },
     "test deploy exposes Tonolith metadata::trace#1": {
       "test_name": "test deploy exposes Tonolith metadata",
@@ -1098,17 +1122,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4115099,
+      "total_forward_fees": 4156433,
       "total_fees": 70068
     },
     "test v2 grouped execution and memory boundaries::trace#24": {
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 24",
       "tx_count": 2,
-      "total_gas_used": 47635,
-      "total_gas_fees": 3175669,
+      "total_gas_used": 47592,
+      "total_gas_fees": 3172802,
       "total_forward_fees": 124981,
-      "total_fees": 3514492
+      "total_fees": 3511625
     },
     "test v2 contract traverses queue replacement and removal pages::trace#33": {
       "test_name": "test v2 contract traverses queue replacement and removal pages",
@@ -1143,17 +1167,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 grouped route and delivery guards::trace#8": {
       "test_name": "test v2 grouped route and delivery guards",
       "trace_name": "Trace 8",
       "tx_count": 1,
-      "total_gas_used": 12092,
-      "total_gas_fees": 806134,
+      "total_gas_used": 12017,
+      "total_gas_fees": 801134,
       "total_forward_fees": 103291,
-      "total_fees": 806134
+      "total_fees": 801134
     },
     "test v2 grouped execution and memory boundaries::trace#11": {
       "test_name": "test v2 grouped execution and memory boundaries",
@@ -1161,17 +1185,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4463325,
+      "total_forward_fees": 4504658,
       "total_fees": 70068
     },
     "test v2 inbox insertion is canonical under out of order delivery::trace#5": {
       "test_name": "test v2 inbox insertion is canonical under out of order delivery",
       "trace_name": "Trace 5",
       "tx_count": 2,
-      "total_gas_used": 66587,
-      "total_gas_fees": 4439136,
+      "total_gas_used": 66737,
+      "total_gas_fees": 4449136,
       "total_forward_fees": 199293,
-      "total_fees": 4626336
+      "total_fees": 4636336
     },
     "test v2 SYS controls cover flags shifts arithmetic and architectural stops::trace#14": {
       "test_name": "test v2 SYS controls cover flags shifts arithmetic and architectural stops",
@@ -1179,7 +1203,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test ROM and RAM boundary pages remain addressable::trace#3": {
@@ -1195,10 +1219,10 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 36",
       "tx_count": 2,
-      "total_gas_used": 28747,
-      "total_gas_fees": 1916469,
+      "total_gas_used": 28872,
+      "total_gas_fees": 1924802,
       "total_forward_fees": 124981,
-      "total_fees": 2115558
+      "total_fees": 2123891
     },
     "test v2 grouped ROM and ISA boundaries::trace#86": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -1206,7 +1230,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 SYS controls cover flags shifts arithmetic and architectural stops::trace#10": {
@@ -1215,7 +1239,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test arithmetic logical and SYS opcodes::trace#16": {
@@ -1243,7 +1267,7 @@
       "total_gas_used": 15639,
       "total_gas_fees": 1042602,
       "total_forward_fees": 112536,
-      "total_fees": 1192225
+      "total_fees": 1192224
     },
     "test Fibonacci contract emits the canonical output trace::trace#65": {
       "test_name": "test Fibonacci contract emits the canonical output trace",
@@ -1294,10 +1318,10 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 5",
       "tx_count": 2,
-      "total_gas_used": 27041,
-      "total_gas_fees": 1802735,
+      "total_gas_used": 27091,
+      "total_gas_fees": 1806069,
       "total_forward_fees": 124981,
-      "total_fees": 2001824
+      "total_fees": 2005158
     },
     "test v2 grouped ROM and ISA boundaries::trace#96": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -1305,17 +1329,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 contract traverses queue replacement and removal pages::trace#13": {
       "test_name": "test v2 contract traverses queue replacement and removal pages",
       "trace_name": "Trace 13",
       "tx_count": 2,
-      "total_gas_used": 73802,
-      "total_gas_fees": 4920136,
+      "total_gas_used": 73549,
+      "total_gas_fees": 4903269,
       "total_forward_fees": 124981,
-      "total_fees": 5119225
+      "total_fees": 5102358
     },
     "test v2 contract traverses queue replacement and removal pages::trace#22": {
       "test_name": "test v2 contract traverses queue replacement and removal pages",
@@ -1323,7 +1347,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4788882,
+      "total_forward_fees": 4830216,
       "total_fees": 70068
     },
     "test named failure paths and halted rejection::trace#4": {
@@ -1339,10 +1363,10 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 17",
       "tx_count": 2,
-      "total_gas_used": 27229,
-      "total_gas_fees": 1815269,
+      "total_gas_used": 27279,
+      "total_gas_fees": 1818602,
       "total_forward_fees": 124981,
-      "total_fees": 2014358
+      "total_fees": 2017691
     },
     "test JC false path and maximum jump target::trace#5": {
       "test_name": "test JC false path and maximum jump target",
@@ -1359,7 +1383,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test stale and invalid advance requests do not mutate state::trace#5": {
@@ -1377,7 +1401,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4586303,
+      "total_forward_fees": 4627636,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#41": {
@@ -1386,7 +1410,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4167011,
+      "total_forward_fees": 4208345,
       "total_fees": 70068
     },
     "test v2 receiver parsers reject trailing body bits::trace#6": {
@@ -1395,7 +1419,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4164833,
+      "total_forward_fees": 4206167,
       "total_fees": 70068
     },
     "test v2 receiver parsers reject trailing body bits::trace#2": {
@@ -1404,7 +1428,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4115099,
+      "total_forward_fees": 4156433,
       "total_fees": 70068
     },
     "test JC false path and maximum jump target::trace#1": {
@@ -1422,7 +1446,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 grouped architectural stop paths::trace#7": {
@@ -1440,17 +1464,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4200923,
+      "total_forward_fees": 4242256,
       "total_fees": 70068
     },
     "test v2 contract traverses queue replacement and removal pages::trace#25": {
       "test_name": "test v2 contract traverses queue replacement and removal pages",
       "trace_name": "Trace 25",
       "tx_count": 2,
-      "total_gas_used": 93639,
-      "total_gas_fees": 6242602,
+      "total_gas_used": 93475,
+      "total_gas_fees": 6231669,
       "total_forward_fees": 124981,
-      "total_fees": 6441691
+      "total_fees": 6430758
     },
     "test Fibonacci contract emits the canonical output trace::trace#76": {
       "test_name": "test Fibonacci contract emits the canonical output trace",
@@ -1467,7 +1491,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#73": {
@@ -1492,10 +1516,10 @@
       "test_name": "test v2 inbox insertion is canonical under out of order delivery",
       "trace_name": "Trace 4",
       "tx_count": 2,
-      "total_gas_used": 51630,
-      "total_gas_fees": 3442002,
+      "total_gas_used": 51780,
+      "total_gas_fees": 3452002,
       "total_forward_fees": 199293,
-      "total_fees": 3629202
+      "total_fees": 3639202
     },
     "test Fibonacci contract emits the canonical output trace::trace#93": {
       "test_name": "test Fibonacci contract emits the canonical output trace",
@@ -1564,19 +1588,19 @@
       "test_name": "test v2 delivery validation rejects malformed routes epochs and replays",
       "trace_name": "Trace 11",
       "tx_count": 1,
-      "total_gas_used": 17994,
-      "total_gas_fees": 1199601,
+      "total_gas_used": 17919,
+      "total_gas_fees": 1194601,
       "total_forward_fees": 103291,
-      "total_fees": 1199601
+      "total_fees": 1194601
     },
     "test v2 grouped ROM and ISA boundaries::trace#40": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 40",
       "tx_count": 2,
-      "total_gas_used": 28895,
-      "total_gas_fees": 1926335,
+      "total_gas_used": 29020,
+      "total_gas_fees": 1934669,
       "total_forward_fees": 124981,
-      "total_fees": 2125424
+      "total_fees": 2133758
     },
     "test Fibonacci contract emits the canonical output trace::trace#41": {
       "test_name": "test Fibonacci contract emits the canonical output trace",
@@ -1602,7 +1626,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 delivery validation rejects malformed routes epochs and replays::trace#9": {
@@ -1620,7 +1644,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4115099,
+      "total_forward_fees": 4156433,
       "total_fees": 70068
     },
     "test v2 advance validation and storage guards::trace#13": {
@@ -1638,7 +1662,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4340346,
+      "total_forward_fees": 4381679,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#4": {
@@ -1663,10 +1687,10 @@
       "test_name": "test v2 execution edge paths preserve bounded progress",
       "trace_name": "Trace 5",
       "tx_count": 2,
-      "total_gas_used": 26344,
-      "total_gas_fees": 1756269,
+      "total_gas_used": 26319,
+      "total_gas_fees": 1754602,
       "total_forward_fees": 124981,
-      "total_fees": 1955358
+      "total_fees": 1953691
     },
     "test Fibonacci contract emits the canonical output trace::trace#69": {
       "test_name": "test Fibonacci contract emits the canonical output trace",
@@ -1701,7 +1725,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4115099,
+      "total_forward_fees": 4156433,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#84": {
@@ -1710,7 +1734,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#98": {
@@ -1719,7 +1743,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 receiver selectors topup and external rejection::trace#7": {
@@ -1764,7 +1788,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 architectural stop reason events::trace#10": {
@@ -1782,7 +1806,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4327724,
+      "total_forward_fees": 4369057,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#6": {
@@ -1843,10 +1867,10 @@
       "test_name": "test v2 inherited opcode families execute through the contract",
       "trace_name": "Trace 31",
       "tx_count": 2,
-      "total_gas_used": 27889,
-      "total_gas_fees": 1859269,
+      "total_gas_used": 27864,
+      "total_gas_fees": 1857602,
       "total_forward_fees": 124981,
-      "total_fees": 2058358
+      "total_fees": 2056691
     },
     "test v2 contract traverses queue replacement and removal pages::trace#1": {
       "test_name": "test v2 contract traverses queue replacement and removal pages",
@@ -1861,10 +1885,10 @@
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 18",
       "tx_count": 2,
-      "total_gas_used": 47820,
-      "total_gas_fees": 3188002,
+      "total_gas_used": 47777,
+      "total_gas_fees": 3185135,
       "total_forward_fees": 124981,
-      "total_fees": 3526825
+      "total_fees": 3523958
     },
     "test named failure paths and halted rejection::trace#6": {
       "test_name": "test named failure paths and halted rejection",
@@ -1881,7 +1905,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 grouped route and delivery guards::trace#10": {
@@ -1899,7 +1923,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4213545,
+      "total_forward_fees": 4254878,
       "total_fees": 70068
     },
     "test v2 architectural stop reason events::trace#7": {
@@ -1917,7 +1941,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4327724,
+      "total_forward_fees": 4369057,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#83": {
@@ -1960,10 +1984,10 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 52",
       "tx_count": 2,
-      "total_gas_used": 27915,
-      "total_gas_fees": 1861002,
+      "total_gas_used": 27890,
+      "total_gas_fees": 1859335,
       "total_forward_fees": 124981,
-      "total_fees": 2060092
+      "total_fees": 2058424
     },
     "test v2 grouped execution and memory boundaries::trace#29": {
       "test_name": "test v2 grouped execution and memory boundaries",
@@ -1971,7 +1995,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test JC false path and maximum jump target::trace#2": {
@@ -2007,7 +2031,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 acknowledgement retires output and rejects wrong peer::trace#5": {
@@ -2025,7 +2049,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 OUTP appends a routed output and commits it::trace#1": {
@@ -2043,7 +2067,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4327724,
+      "total_forward_fees": 4369057,
       "total_fees": 70068
     },
     "test v2 advance validation and storage guards::trace#14": {
@@ -2052,7 +2076,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4115099,
+      "total_forward_fees": 4156433,
       "total_fees": 70068
     },
     "test v2 advance validation and storage guards::trace#22": {
@@ -2061,7 +2085,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4115099,
+      "total_forward_fees": 4156433,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#23": {
@@ -2070,17 +2094,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 SYS controls cover flags shifts arithmetic and architectural stops::trace#3": {
       "test_name": "test v2 SYS controls cover flags shifts arithmetic and architectural stops",
       "trace_name": "Trace 3",
       "tx_count": 2,
-      "total_gas_used": 29454,
-      "total_gas_fees": 1963602,
+      "total_gas_used": 29504,
+      "total_gas_fees": 1966935,
       "total_forward_fees": 124981,
-      "total_fees": 2162691
+      "total_fees": 2166024
     },
     "test v2 grouped ROM and ISA boundaries::trace#39": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -2088,7 +2112,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#70": {
@@ -2133,26 +2157,26 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4204345,
+      "total_forward_fees": 4245678,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#48": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 48",
       "tx_count": 2,
-      "total_gas_used": 27827,
-      "total_gas_fees": 1855135,
+      "total_gas_used": 27802,
+      "total_gas_fees": 1853469,
       "total_forward_fees": 124981,
-      "total_fees": 2054224
+      "total_fees": 2052558
     },
     "test v2 grouped ROM and ISA boundaries::trace#110": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 110",
       "tx_count": 2,
-      "total_gas_used": 29431,
-      "total_gas_fees": 1962069,
+      "total_gas_used": 29481,
+      "total_gas_fees": 1965402,
       "total_forward_fees": 124981,
-      "total_fees": 2161158
+      "total_fees": 2164491
     },
     "test arithmetic and flag boundary outcomes::trace#10": {
       "test_name": "test arithmetic and flag boundary outcomes",
@@ -2169,7 +2193,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4473413,
+      "total_forward_fees": 4514747,
       "total_fees": 70068
     },
     "test v2 contract traverses queue replacement and removal pages::trace#43": {
@@ -2185,10 +2209,10 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 46",
       "tx_count": 2,
-      "total_gas_used": 27574,
-      "total_gas_fees": 1838269,
+      "total_gas_used": 27549,
+      "total_gas_fees": 1836602,
       "total_forward_fees": 124981,
-      "total_fees": 2037358
+      "total_fees": 2035691
     },
     "test v2 advance validation and storage guards::trace#19": {
       "test_name": "test v2 advance validation and storage guards",
@@ -2214,7 +2238,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4423858,
+      "total_forward_fees": 4465191,
       "total_fees": 70068
     },
     "test ROM and RAM boundary pages remain addressable::trace#5": {
@@ -2268,17 +2292,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4187989,
+      "total_forward_fees": 4229323,
       "total_fees": 70068
     },
     "test v2 IN waits, accepts authenticated input, deduplicates, and consumes::trace#7": {
       "test_name": "test v2 IN waits, accepts authenticated input, deduplicates, and consumes",
       "trace_name": "Trace 7",
       "tx_count": 1,
-      "total_gas_used": 23186,
-      "total_gas_fees": 1545734,
+      "total_gas_used": 23261,
+      "total_gas_fees": 1550734,
       "total_forward_fees": 103291,
-      "total_fees": 1545734
+      "total_fees": 1550734
     },
     "test v2 bounced delivery keeps the outbox retryable::trace#4": {
       "test_name": "test v2 bounced delivery keeps the outbox retryable",
@@ -2311,10 +2335,10 @@
       "test_name": "test v2 delivery validation rejects malformed routes epochs and replays",
       "trace_name": "Trace 15",
       "tx_count": 1,
-      "total_gas_used": 15090,
-      "total_gas_fees": 1006001,
+      "total_gas_used": 15015,
+      "total_gas_fees": 1001001,
       "total_forward_fees": 103291,
-      "total_fees": 1006001
+      "total_fees": 1001001
     },
     "test v2 advance executes a canonical instruction and rejects stale state::trace#2": {
       "test_name": "test v2 advance executes a canonical instruction and rejects stale state",
@@ -2322,26 +2346,26 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#38": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 38",
       "tx_count": 2,
-      "total_gas_used": 28817,
-      "total_gas_fees": 1921135,
+      "total_gas_used": 28942,
+      "total_gas_fees": 1929469,
       "total_forward_fees": 124981,
-      "total_fees": 2120224
+      "total_fees": 2128558
     },
     "test v2 execution edge paths preserve bounded progress::trace#23": {
       "test_name": "test v2 execution edge paths preserve bounded progress",
       "trace_name": "Trace 23",
       "tx_count": 1,
-      "total_gas_used": 13905,
-      "total_gas_fees": 927001,
+      "total_gas_used": 13755,
+      "total_gas_fees": 917001,
       "total_forward_fees": 80535,
-      "total_fees": 927001
+      "total_fees": 917001
     },
     "test v2 grouped execution and memory boundaries::trace#28": {
       "test_name": "test v2 grouped execution and memory boundaries",
@@ -2374,10 +2398,10 @@
       "test_name": "test v2 inherited opcode families execute through the contract",
       "trace_name": "Trace 27",
       "tx_count": 2,
-      "total_gas_used": 27574,
-      "total_gas_fees": 1838269,
+      "total_gas_used": 27549,
+      "total_gas_fees": 1836602,
       "total_forward_fees": 124981,
-      "total_fees": 2037358
+      "total_fees": 2035691
     },
     "test top up message preserves metadata::trace#1": {
       "test_name": "test top up message preserves metadata",
@@ -2439,7 +2463,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4200923,
+      "total_forward_fees": 4242256,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#68": {
@@ -2448,7 +2472,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test exact arithmetic carry and subtraction boundaries::trace#8": {
@@ -2464,10 +2488,10 @@
       "test_name": "test v2 IN waits, accepts authenticated input, deduplicates, and consumes",
       "trace_name": "Trace 3",
       "tx_count": 2,
-      "total_gas_used": 30549,
-      "total_gas_fees": 2036602,
+      "total_gas_used": 30674,
+      "total_gas_fees": 2044935,
       "total_forward_fees": 124981,
-      "total_fees": 2235691
+      "total_fees": 2244024
     },
     "test Fibonacci contract emits the canonical output trace::trace#64": {
       "test_name": "test Fibonacci contract emits the canonical output trace",
@@ -2484,7 +2508,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4173233,
+      "total_forward_fees": 4214567,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#42": {
@@ -2536,10 +2560,10 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 105",
       "tx_count": 1,
-      "total_gas_used": 14619,
-      "total_gas_fees": 974601,
+      "total_gas_used": 14469,
+      "total_gas_fees": 964601,
       "total_forward_fees": 80535,
-      "total_fees": 974601
+      "total_fees": 964601
     },
     "test external messages are rejected::trace#3": {
       "test_name": "test external messages are rejected",
@@ -2556,7 +2580,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4433946,
+      "total_forward_fees": 4475280,
       "total_fees": 70068
     },
     "test v2 contract traverses queue replacement and removal pages::trace#36": {
@@ -2565,7 +2589,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4596392,
+      "total_forward_fees": 4637726,
       "total_fees": 70068
     },
     "test v2 execution edge paths preserve bounded progress::trace#6": {
@@ -2574,26 +2598,26 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#101": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 101",
       "tx_count": 1,
-      "total_gas_used": 13905,
-      "total_gas_fees": 927001,
+      "total_gas_used": 13755,
+      "total_gas_fees": 917001,
       "total_forward_fees": 80535,
-      "total_fees": 927001
+      "total_fees": 917001
     },
     "test v2 grouped execution and memory boundaries::trace#36": {
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 36",
       "tx_count": 2,
-      "total_gas_used": 27041,
-      "total_gas_fees": 1802735,
+      "total_gas_used": 27091,
+      "total_gas_fees": 1806069,
       "total_forward_fees": 124981,
-      "total_fees": 2001824
+      "total_fees": 2005158
     },
     "test v2 bounced delivery keeps the outbox retryable::trace#6": {
       "test_name": "test v2 bounced delivery keeps the outbox retryable",
@@ -2617,10 +2641,10 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 63",
       "tx_count": 2,
-      "total_gas_used": 30504,
-      "total_gas_fees": 2033602,
+      "total_gas_used": 30629,
+      "total_gas_fees": 2041935,
       "total_forward_fees": 124981,
-      "total_fees": 2232691
+      "total_fees": 2241024
     },
     "test v2 grouped route and delivery guards::trace#7": {
       "test_name": "test v2 grouped route and delivery guards",
@@ -2628,7 +2652,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4200923,
+      "total_forward_fees": 4242256,
       "total_fees": 70068
     },
     "test v2 receiver selectors topup and external rejection::trace#4": {
@@ -2653,10 +2677,10 @@
       "test_name": "test v2 contract traverses queue replacement and removal pages",
       "trace_name": "Trace 3",
       "tx_count": 2,
-      "total_gas_used": 57394,
-      "total_gas_fees": 3826269,
+      "total_gas_used": 57055,
+      "total_gas_fees": 3803669,
       "total_forward_fees": 124981,
-      "total_fees": 4025358
+      "total_fees": 4002758
     },
     "test v2 inherited opcode families execute through the contract::trace#26": {
       "test_name": "test v2 inherited opcode families execute through the contract",
@@ -2664,7 +2688,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#87": {
@@ -2689,10 +2713,10 @@
       "test_name": "test v2 delivery validation rejects malformed routes epochs and replays",
       "trace_name": "Trace 16",
       "tx_count": 2,
-      "total_gas_used": 37602,
-      "total_gas_fees": 2506802,
+      "total_gas_used": 37677,
+      "total_gas_fees": 2511802,
       "total_forward_fees": 199293,
-      "total_fees": 2694002
+      "total_fees": 2699002
     },
     "test Fibonacci contract emits the canonical output trace::trace#85": {
       "test_name": "test Fibonacci contract emits the canonical output trace",
@@ -2716,10 +2740,10 @@
       "test_name": "test v2 SYS controls cover flags shifts arithmetic and architectural stops",
       "trace_name": "Trace 7",
       "tx_count": 2,
-      "total_gas_used": 30348,
-      "total_gas_fees": 2023202,
+      "total_gas_used": 30473,
+      "total_gas_fees": 2031535,
       "total_forward_fees": 124981,
-      "total_fees": 2222291
+      "total_fees": 2230624
     },
     "test v2 grouped ROM and ISA boundaries::trace#6": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -2727,7 +2751,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4327724,
+      "total_forward_fees": 4369057,
       "total_fees": 70068
     },
     "test arithmetic logical and SYS opcodes::trace#12": {
@@ -2772,7 +2796,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4798304,
+      "total_forward_fees": 4839638,
       "total_fees": 70068
     },
     "test ROM and RAM boundary pages remain addressable::trace#10": {
@@ -2790,7 +2814,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 contract traverses queue replacement and removal pages::trace#31": {
@@ -2835,17 +2859,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 inherited opcode families execute through the contract::trace#7": {
       "test_name": "test v2 inherited opcode families execute through the contract",
       "trace_name": "Trace 7",
       "tx_count": 2,
-      "total_gas_used": 27767,
-      "total_gas_fees": 1851135,
+      "total_gas_used": 27817,
+      "total_gas_fees": 1854469,
       "total_forward_fees": 124981,
-      "total_fees": 2050224
+      "total_fees": 2053558
     },
     "test Fibonacci contract emits the canonical output trace::trace#1": {
       "test_name": "test Fibonacci contract emits the canonical output trace",
@@ -2887,19 +2911,19 @@
       "test_name": "test v2 grouped architectural stop paths",
       "trace_name": "Trace 20",
       "tx_count": 2,
-      "total_gas_used": 29827,
-      "total_gas_fees": 1988469,
+      "total_gas_used": 29952,
+      "total_gas_fees": 1996802,
       "total_forward_fees": 124981,
-      "total_fees": 2187558
+      "total_fees": 2195891
     },
     "test v2 grouped ROM and ISA boundaries::trace#93": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 93",
       "tx_count": 1,
-      "total_gas_used": 13315,
-      "total_gas_fees": 887668,
+      "total_gas_used": 13165,
+      "total_gas_fees": 877668,
       "total_forward_fees": 80535,
-      "total_fees": 887668
+      "total_fees": 877668
     },
     "test Fibonacci contract emits the canonical output trace::trace#16": {
       "test_name": "test Fibonacci contract emits the canonical output trace",
@@ -2923,10 +2947,10 @@
       "test_name": "test v2 delivery validation rejects malformed routes epochs and replays",
       "trace_name": "Trace 22",
       "tx_count": 1,
-      "total_gas_used": 21647,
-      "total_gas_fees": 1443134,
+      "total_gas_used": 21722,
+      "total_gas_fees": 1448134,
       "total_forward_fees": 103291,
-      "total_fees": 1443134
+      "total_fees": 1448134
     },
     "test v2 grouped route and delivery guards::trace#5": {
       "test_name": "test v2 grouped route and delivery guards",
@@ -2934,7 +2958,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4200923,
+      "total_forward_fees": 4242256,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#81": {
@@ -2968,10 +2992,10 @@
       "test_name": "test v2 HALT is an architectural state and rejects subsequent advance",
       "trace_name": "Trace 3",
       "tx_count": 2,
-      "total_gas_used": 28471,
-      "total_gas_fees": 1898069,
+      "total_gas_used": 28596,
+      "total_gas_fees": 1906402,
       "total_forward_fees": 124981,
-      "total_fees": 2097158
+      "total_fees": 2105491
     },
     "test RAM and branch opcodes::trace#10": {
       "test_name": "test RAM and branch opcodes",
@@ -2988,7 +3012,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#89": {
@@ -3033,7 +3057,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 acknowledgement retires output and rejects wrong peer::trace#8": {
@@ -3051,7 +3075,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4213545,
+      "total_forward_fees": 4254878,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#91": {
@@ -3067,10 +3091,10 @@
       "test_name": "test v2 architectural stop reason events",
       "trace_name": "Trace 3",
       "tx_count": 2,
-      "total_gas_used": 26344,
-      "total_gas_fees": 1756269,
+      "total_gas_used": 26319,
+      "total_gas_fees": 1754602,
       "total_forward_fees": 124981,
-      "total_fees": 1955358
+      "total_fees": 1953691
     },
     "test v2 architectural stop reason events::trace#5": {
       "test_name": "test v2 architectural stop reason events",
@@ -3078,7 +3102,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test named failure paths and halted rejection::trace#10": {
@@ -3096,7 +3120,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4394479,
+      "total_forward_fees": 4435813,
       "total_fees": 70068
     },
     "test v2 contract traverses queue replacement and removal pages::trace#32": {
@@ -3105,7 +3129,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4512880,
+      "total_forward_fees": 4554214,
       "total_fees": 70068
     },
     "test v2 contract traverses queue replacement and removal pages::trace#42": {
@@ -3114,7 +3138,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4719371,
+      "total_forward_fees": 4760704,
       "total_fees": 70068
     },
     "test v2 execution edge paths preserve bounded progress::trace#8": {
@@ -3123,7 +3147,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 execution edge paths preserve bounded progress::trace#16": {
@@ -3132,7 +3156,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#1": {
@@ -3148,19 +3172,19 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 3",
       "tx_count": 2,
-      "total_gas_used": 27041,
-      "total_gas_fees": 1802735,
+      "total_gas_used": 27091,
+      "total_gas_fees": 1806069,
       "total_forward_fees": 124981,
-      "total_fees": 2001824
+      "total_fees": 2005159
     },
     "test v2 grouped ROM and ISA boundaries::trace#95": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 95",
       "tx_count": 1,
-      "total_gas_used": 13315,
-      "total_gas_fees": 887668,
+      "total_gas_used": 13165,
+      "total_gas_fees": 877668,
       "total_forward_fees": 80535,
-      "total_fees": 887668
+      "total_fees": 877668
     },
     "test v2 grouped architectural stop paths::trace#11": {
       "test_name": "test v2 grouped architectural stop paths",
@@ -3168,53 +3192,53 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 grouped execution and memory boundaries::trace#8": {
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 8",
       "tx_count": 2,
-      "total_gas_used": 47627,
-      "total_gas_fees": 3175135,
+      "total_gas_used": 47584,
+      "total_gas_fees": 3172269,
       "total_forward_fees": 124981,
-      "total_fees": 3513958
+      "total_fees": 3511092
     },
     "test v2 IN waits, accepts authenticated input, deduplicates, and consumes::trace#4": {
       "test_name": "test v2 IN waits, accepts authenticated input, deduplicates, and consumes",
       "trace_name": "Trace 4",
       "tx_count": 2,
-      "total_gas_used": 37602,
-      "total_gas_fees": 2506802,
+      "total_gas_used": 37677,
+      "total_gas_fees": 2511802,
       "total_forward_fees": 199293,
-      "total_fees": 2694002
+      "total_fees": 2699002
     },
     "test v2 execution edge paths preserve bounded progress::trace#19": {
       "test_name": "test v2 execution edge paths preserve bounded progress",
       "trace_name": "Trace 19",
       "tx_count": 1,
-      "total_gas_used": 13315,
-      "total_gas_fees": 887668,
+      "total_gas_used": 13165,
+      "total_gas_fees": 877668,
       "total_forward_fees": 80535,
-      "total_fees": 887668
+      "total_fees": 877668
     },
     "test v2 grouped ROM and ISA boundaries::trace#13": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 13",
       "tx_count": 2,
-      "total_gas_used": 27041,
-      "total_gas_fees": 1802735,
+      "total_gas_used": 27091,
+      "total_gas_fees": 1806069,
       "total_forward_fees": 124981,
-      "total_fees": 2001824
+      "total_fees": 2005158
     },
     "test v2 grouped execution and memory boundaries::trace#14": {
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 14",
       "tx_count": 2,
-      "total_gas_used": 47452,
-      "total_gas_fees": 3163469,
+      "total_gas_used": 47409,
+      "total_gas_fees": 3160602,
       "total_forward_fees": 124981,
-      "total_fees": 3502292
+      "total_fees": 3499425
     },
     "test v2 grouped route and delivery guards::trace#15": {
       "test_name": "test v2 grouped route and delivery guards",
@@ -3222,7 +3246,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4200923,
+      "total_forward_fees": 4242256,
       "total_fees": 70068
     },
     "test v2 inherited opcode families execute through the contract::trace#20": {
@@ -3231,7 +3255,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 receiver parsers reject trailing body bits::trace#5": {
@@ -3247,19 +3271,19 @@
       "test_name": "test v2 inherited opcode families execute through the contract",
       "trace_name": "Trace 13",
       "tx_count": 2,
-      "total_gas_used": 28737,
-      "total_gas_fees": 1915802,
+      "total_gas_used": 28862,
+      "total_gas_fees": 1924135,
       "total_forward_fees": 124981,
-      "total_fees": 2114891
+      "total_fees": 2123224
     },
     "test v2 execution edge paths preserve bounded progress::trace#27": {
       "test_name": "test v2 execution edge paths preserve bounded progress",
       "trace_name": "Trace 27",
       "tx_count": 1,
-      "total_gas_used": 14314,
-      "total_gas_fees": 954268,
+      "total_gas_used": 14164,
+      "total_gas_fees": 944268,
       "total_forward_fees": 80535,
-      "total_fees": 954268
+      "total_fees": 944268
     },
     "test v2 receiver selectors topup and external rejection::trace#1": {
       "test_name": "test v2 receiver selectors topup and external rejection",
@@ -3312,7 +3336,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test arithmetic and flag boundary outcomes::trace#16": {
@@ -3330,26 +3354,26 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 inherited opcode families execute through the contract::trace#25": {
       "test_name": "test v2 inherited opcode families execute through the contract",
       "trace_name": "Trace 25",
       "tx_count": 2,
-      "total_gas_used": 31225,
-      "total_gas_fees": 2081669,
+      "total_gas_used": 31200,
+      "total_gas_fees": 2080002,
       "total_forward_fees": 124981,
-      "total_fees": 2280758
+      "total_fees": 2279091
     },
     "test v2 grouped ROM and ISA boundaries::trace#30": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 30",
       "tx_count": 2,
-      "total_gas_used": 28559,
-      "total_gas_fees": 1903935,
+      "total_gas_used": 28684,
+      "total_gas_fees": 1912269,
       "total_forward_fees": 124981,
-      "total_fees": 2103024
+      "total_fees": 2111358
     },
     "test v2 delivery validation rejects malformed routes epochs and replays::trace#5": {
       "test_name": "test v2 delivery validation rejects malformed routes epochs and replays",
@@ -3366,7 +3390,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 receiver parsers reject trailing body bits::trace#9": {
@@ -3391,10 +3415,10 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 83",
       "tx_count": 2,
-      "total_gas_used": 29431,
-      "total_gas_fees": 1962069,
+      "total_gas_used": 29481,
+      "total_gas_fees": 1965402,
       "total_forward_fees": 124981,
-      "total_fees": 2161158
+      "total_fees": 2164491
     },
     "test v2 grouped ROM and ISA boundaries::trace#92": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -3402,7 +3426,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 receiver parsers reject trailing body bits::trace#10": {
@@ -3411,7 +3435,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 advance validation and storage guards::trace#7": {
@@ -3436,19 +3460,19 @@
       "test_name": "test v2 architectural stop reason events",
       "trace_name": "Trace 12",
       "tx_count": 2,
-      "total_gas_used": 30474,
-      "total_gas_fees": 2031602,
+      "total_gas_used": 30599,
+      "total_gas_fees": 2039935,
       "total_forward_fees": 124981,
-      "total_fees": 2230691
+      "total_fees": 2239024
     },
     "test v2 architectural stop reason events::trace#18": {
       "test_name": "test v2 architectural stop reason events",
       "trace_name": "Trace 18",
       "tx_count": 2,
-      "total_gas_used": 33069,
-      "total_gas_fees": 2204602,
+      "total_gas_used": 35268,
+      "total_gas_fees": 2351202,
       "total_forward_fees": 124981,
-      "total_fees": 2403691
+      "total_fees": 2550291
     },
     "test v2 grouped ROM and ISA boundaries::trace#43": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -3456,7 +3480,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#36": {
@@ -3492,7 +3516,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4168256,
+      "total_forward_fees": 4209589,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#80": {
@@ -3528,17 +3552,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4115099,
+      "total_forward_fees": 4156433,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#67": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 67",
       "tx_count": 2,
-      "total_gas_used": 29534,
-      "total_gas_fees": 1968935,
+      "total_gas_used": 29584,
+      "total_gas_fees": 1972269,
       "total_forward_fees": 124981,
-      "total_fees": 2168024
+      "total_fees": 2171358
     },
     "test Fibonacci contract emits the canonical output trace::trace#15": {
       "test_name": "test Fibonacci contract emits the canonical output trace",
@@ -3580,10 +3604,10 @@
       "test_name": "test v2 SYS controls cover flags shifts arithmetic and architectural stops",
       "trace_name": "Trace 13",
       "tx_count": 2,
-      "total_gas_used": 30584,
-      "total_gas_fees": 2038935,
+      "total_gas_used": 30709,
+      "total_gas_fees": 2047269,
       "total_forward_fees": 124981,
-      "total_fees": 2238024
+      "total_fees": 2246358
     },
     "test Fibonacci contract emits the canonical output trace::trace#52": {
       "test_name": "test Fibonacci contract emits the canonical output trace",
@@ -3607,10 +3631,10 @@
       "test_name": "test v2 SYS controls cover flags shifts arithmetic and architectural stops",
       "trace_name": "Trace 9",
       "tx_count": 2,
-      "total_gas_used": 30460,
-      "total_gas_fees": 2030669,
+      "total_gas_used": 30585,
+      "total_gas_fees": 2039002,
       "total_forward_fees": 124981,
-      "total_fees": 2229758
+      "total_fees": 2238091
     },
     "test v2 contract traverses queue replacement and removal pages::trace#8": {
       "test_name": "test v2 contract traverses queue replacement and removal pages",
@@ -3618,7 +3642,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4503147,
+      "total_forward_fees": 4544481,
       "total_fees": 70068
     },
     "test arithmetic and flag boundary outcomes::trace#3": {
@@ -3636,7 +3660,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4665770,
+      "total_forward_fees": 4707104,
       "total_fees": 70068
     },
     "test v2 execution edge paths preserve bounded progress::trace#22": {
@@ -3645,17 +3669,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#7": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 7",
       "tx_count": 2,
-      "total_gas_used": 27041,
-      "total_gas_fees": 1802735,
+      "total_gas_used": 27091,
+      "total_gas_fees": 1806069,
       "total_forward_fees": 124981,
-      "total_fees": 2001824
+      "total_fees": 2005158
     },
     "test v2 grouped ROM and ISA boundaries::trace#10": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -3663,7 +3687,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4327724,
+      "total_forward_fees": 4369057,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#31": {
@@ -3672,7 +3696,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#76": {
@@ -3681,35 +3705,35 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#91": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 91",
       "tx_count": 2,
-      "total_gas_used": 27915,
-      "total_gas_fees": 1861002,
+      "total_gas_used": 27890,
+      "total_gas_fees": 1859335,
       "total_forward_fees": 124981,
-      "total_fees": 2060091
+      "total_fees": 2058424
     },
     "test v2 grouped execution and memory boundaries::trace#10": {
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 10",
       "tx_count": 2,
-      "total_gas_used": 47802,
-      "total_gas_fees": 3186802,
+      "total_gas_used": 47759,
+      "total_gas_fees": 3183935,
       "total_forward_fees": 124981,
-      "total_fees": 3525625
+      "total_fees": 3522758
     },
     "test v2 grouped execution and memory boundaries::trace#16": {
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 16",
       "tx_count": 2,
-      "total_gas_used": 47645,
-      "total_gas_fees": 3176335,
+      "total_gas_used": 47602,
+      "total_gas_fees": 3173469,
       "total_forward_fees": 124981,
-      "total_fees": 3515158
+      "total_fees": 3512292
     },
     "test v2 grouped route and delivery guards::trace#17": {
       "test_name": "test v2 grouped route and delivery guards",
@@ -3733,10 +3757,10 @@
       "test_name": "test v2 inherited opcode families execute through the contract",
       "trace_name": "Trace 3",
       "tx_count": 2,
-      "total_gas_used": 26344,
-      "total_gas_fees": 1756269,
+      "total_gas_used": 26319,
+      "total_gas_fees": 1754602,
       "total_forward_fees": 124981,
-      "total_fees": 1955358
+      "total_fees": 1953691
     },
     "test v2 inherited opcode families execute through the contract::trace#16": {
       "test_name": "test v2 inherited opcode families execute through the contract",
@@ -3744,7 +3768,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test arithmetic and flag boundary outcomes::trace#15": {
@@ -3807,7 +3831,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#92": {
@@ -3832,10 +3856,10 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 97",
       "tx_count": 1,
-      "total_gas_used": 13567,
-      "total_gas_fees": 904468,
+      "total_gas_used": 13417,
+      "total_gas_fees": 894468,
       "total_forward_fees": 80535,
-      "total_fees": 904468
+      "total_fees": 894468
     },
     "test v2 advance validation and storage guards::trace#2": {
       "test_name": "test v2 advance validation and storage guards",
@@ -3843,35 +3867,35 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4115099,
+      "total_forward_fees": 4156433,
       "total_fees": 70068
     },
     "test v2 grouped execution and memory boundaries::trace#6": {
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 6",
       "tx_count": 2,
-      "total_gas_used": 47434,
-      "total_gas_fees": 3162269,
+      "total_gas_used": 47391,
+      "total_gas_fees": 3159402,
       "total_forward_fees": 124981,
-      "total_fees": 3501092
+      "total_fees": 3498225
     },
     "test v2 grouped execution and memory boundaries::trace#12": {
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 12",
       "tx_count": 2,
-      "total_gas_used": 47872,
-      "total_gas_fees": 3191469,
+      "total_gas_used": 47829,
+      "total_gas_fees": 3188602,
       "total_forward_fees": 124981,
-      "total_fees": 3530292
+      "total_fees": 3527425
     },
     "test v2 grouped route and delivery guards::trace#9": {
       "test_name": "test v2 grouped route and delivery guards",
       "trace_name": "Trace 9",
       "tx_count": 1,
-      "total_gas_used": 12342,
-      "total_gas_fees": 822801,
+      "total_gas_used": 12267,
+      "total_gas_fees": 817801,
       "total_forward_fees": 103291,
-      "total_fees": 822801
+      "total_fees": 817801
     },
     "test RAM and branch opcodes::trace#2": {
       "test_name": "test RAM and branch opcodes",
@@ -3886,10 +3910,10 @@
       "test_name": "test v2 inherited opcode families execute through the contract",
       "trace_name": "Trace 11",
       "tx_count": 2,
-      "total_gas_used": 28559,
-      "total_gas_fees": 1903935,
+      "total_gas_used": 28684,
+      "total_gas_fees": 1912269,
       "total_forward_fees": 124981,
-      "total_fees": 2103024
+      "total_fees": 2111358
     },
     "test v2 receiver parsers reject trailing body bits::trace#1": {
       "test_name": "test v2 receiver parsers reject trailing body bits",
@@ -3906,35 +3930,35 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4232033,
+      "total_forward_fees": 4273367,
       "total_fees": 70068
     },
     "test v2 contract traverses queue replacement and removal pages::trace#23": {
       "test_name": "test v2 contract traverses queue replacement and removal pages",
       "trace_name": "Trace 23",
       "tx_count": 2,
-      "total_gas_used": 90220,
-      "total_gas_fees": 6014669,
+      "total_gas_used": 90027,
+      "total_gas_fees": 6001802,
       "total_forward_fees": 124981,
-      "total_fees": 6213758
+      "total_fees": 6200891
     },
     "test v2 SYS controls cover flags shifts arithmetic and architectural stops::trace#11": {
       "test_name": "test v2 SYS controls cover flags shifts arithmetic and architectural stops",
       "trace_name": "Trace 11",
       "tx_count": 2,
-      "total_gas_used": 30504,
-      "total_gas_fees": 2033602,
+      "total_gas_used": 30629,
+      "total_gas_fees": 2041935,
       "total_forward_fees": 124981,
-      "total_fees": 2232691
+      "total_fees": 2241024
     },
     "test v2 IN waits, accepts authenticated input, deduplicates, and consumes::trace#5": {
       "test_name": "test v2 IN waits, accepts authenticated input, deduplicates, and consumes",
       "trace_name": "Trace 5",
       "tx_count": 2,
-      "total_gas_used": 26069,
-      "total_gas_fees": 1737935,
+      "total_gas_used": 26144,
+      "total_gas_fees": 1742935,
       "total_forward_fees": 199293,
-      "total_fees": 1785934
+      "total_fees": 1790934
     },
     "test v2 OUTP appends a routed output and commits it::trace#5": {
       "test_name": "test v2 OUTP appends a routed output and commits it",
@@ -3951,7 +3975,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 delivery validation rejects malformed routes epochs and replays::trace#7": {
@@ -3976,10 +4000,10 @@
       "test_name": "test v2 grouped route and delivery guards",
       "trace_name": "Trace 6",
       "tx_count": 1,
-      "total_gas_used": 12022,
-      "total_gas_fees": 801468,
+      "total_gas_used": 11947,
+      "total_gas_fees": 796468,
       "total_forward_fees": 103291,
-      "total_fees": 801468
+      "total_fees": 796468
     },
     "test v2 acknowledgement retires output and rejects wrong peer::trace#9": {
       "test_name": "test v2 acknowledgement retires output and rejects wrong peer",
@@ -4005,7 +4029,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test INC sets carry and zero on nibble wrap::trace#4": {
@@ -4039,28 +4063,28 @@
       "test_name": "test v2 architectural stop reason events",
       "trace_name": "Trace 15",
       "tx_count": 2,
-      "total_gas_used": 29827,
-      "total_gas_fees": 1988469,
+      "total_gas_used": 29952,
+      "total_gas_fees": 1996802,
       "total_forward_fees": 124981,
-      "total_fees": 2187558
+      "total_fees": 2195891
     },
     "test v2 contract traverses queue replacement and removal pages::trace#15": {
       "test_name": "test v2 contract traverses queue replacement and removal pages",
       "trace_name": "Trace 15",
       "tx_count": 2,
-      "total_gas_used": 77301,
-      "total_gas_fees": 5153402,
+      "total_gas_used": 77108,
+      "total_gas_fees": 5140536,
       "total_forward_fees": 124981,
-      "total_fees": 5352491
+      "total_fees": 5339625
     },
     "test v2 delivery validation rejects malformed routes epochs and replays::trace#12": {
       "test_name": "test v2 delivery validation rejects malformed routes epochs and replays",
       "trace_name": "Trace 12",
       "tx_count": 1,
-      "total_gas_used": 12342,
-      "total_gas_fees": 822801,
+      "total_gas_used": 12267,
+      "total_gas_fees": 817801,
       "total_forward_fees": 103291,
-      "total_fees": 822801
+      "total_fees": 817801
     },
     "test v2 grouped ROM and ISA boundaries::trace#12": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -4068,35 +4092,35 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4327724,
+      "total_forward_fees": 4369057,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#32": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 32",
       "tx_count": 2,
-      "total_gas_used": 28737,
-      "total_gas_fees": 1915802,
+      "total_gas_used": 28862,
+      "total_gas_fees": 1924135,
       "total_forward_fees": 124981,
-      "total_fees": 2114891
+      "total_fees": 2123224
     },
     "test v2 contract traverses queue replacement and removal pages::trace#17": {
       "test_name": "test v2 contract traverses queue replacement and removal pages",
       "trace_name": "Trace 17",
       "tx_count": 2,
-      "total_gas_used": 80720,
-      "total_gas_fees": 5381336,
+      "total_gas_used": 80556,
+      "total_gas_fees": 5370402,
       "total_forward_fees": 124981,
-      "total_fees": 5580425
+      "total_fees": 5569491
     },
     "test v2 grouped ROM and ISA boundaries::trace#34": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 34",
       "tx_count": 2,
-      "total_gas_used": 28629,
-      "total_gas_fees": 1908602,
+      "total_gas_used": 28754,
+      "total_gas_fees": 1916935,
       "total_forward_fees": 124981,
-      "total_fees": 2107691
+      "total_fees": 2116024
     },
     "test named failure paths and halted rejection::trace#41": {
       "test_name": "test named failure paths and halted rejection",
@@ -4113,35 +4137,35 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 grouped route and delivery guards::trace#3": {
       "test_name": "test v2 grouped route and delivery guards",
       "trace_name": "Trace 3",
       "tx_count": 1,
-      "total_gas_used": 23663,
-      "total_gas_fees": 1577534,
+      "total_gas_used": 23495,
+      "total_gas_fees": 1566334,
       "total_forward_fees": 80535,
-      "total_fees": 1577534
+      "total_fees": 1566334
     },
     "test v2 OUTP appends a routed output and commits it::trace#3": {
       "test_name": "test v2 OUTP appends a routed output and commits it",
       "trace_name": "Trace 3",
       "tx_count": 2,
-      "total_gas_used": 47320,
-      "total_gas_fees": 3154669,
+      "total_gas_used": 47277,
+      "total_gas_fees": 3151802,
       "total_forward_fees": 124981,
-      "total_fees": 3493492
+      "total_fees": 3490625
     },
     "test v2 IN waits, accepts authenticated input, deduplicates, and consumes::trace#6": {
       "test_name": "test v2 IN waits, accepts authenticated input, deduplicates, and consumes",
       "trace_name": "Trace 6",
       "tx_count": 2,
-      "total_gas_used": 44433,
-      "total_gas_fees": 2962202,
+      "total_gas_used": 44094,
+      "total_gas_fees": 2939602,
       "total_forward_fees": 124981,
-      "total_fees": 3161291
+      "total_fees": 3138691
     },
     "test arithmetic logical and SYS opcodes::trace#4": {
       "test_name": "test arithmetic logical and SYS opcodes",
@@ -4185,17 +4209,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 architectural stop reason events::trace#9": {
       "test_name": "test v2 architectural stop reason events",
       "trace_name": "Trace 9",
       "tx_count": 2,
-      "total_gas_used": 30007,
-      "total_gas_fees": 2000469,
+      "total_gas_used": 30132,
+      "total_gas_fees": 2008802,
       "total_forward_fees": 124981,
-      "total_fees": 2199558
+      "total_fees": 2207891
     },
     "test Fibonacci contract emits the canonical output trace::trace#35": {
       "test_name": "test Fibonacci contract emits the canonical output trace",
@@ -4237,10 +4261,10 @@
       "test_name": "test v2 delivery validation rejects malformed routes epochs and replays",
       "trace_name": "Trace 14",
       "tx_count": 1,
-      "total_gas_used": 14274,
-      "total_gas_fees": 951601,
+      "total_gas_used": 14199,
+      "total_gas_fees": 946601,
       "total_forward_fees": 103291,
-      "total_fees": 951601
+      "total_fees": 946601
     },
     "test v2 execution edge paths preserve bounded progress::trace#20": {
       "test_name": "test v2 execution edge paths preserve bounded progress",
@@ -4248,17 +4272,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 architectural stop reason events::trace#6": {
       "test_name": "test v2 architectural stop reason events",
       "trace_name": "Trace 6",
       "tx_count": 2,
-      "total_gas_used": 28471,
-      "total_gas_fees": 1898069,
+      "total_gas_used": 28596,
+      "total_gas_fees": 1906402,
       "total_forward_fees": 124981,
-      "total_fees": 2097158
+      "total_fees": 2105491
     },
     "test v2 grouped ROM and ISA boundaries::trace#37": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -4266,7 +4290,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test arithmetic logical and SYS opcodes::trace#7": {
@@ -4291,10 +4315,10 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 71",
       "tx_count": 2,
-      "total_gas_used": 28559,
-      "total_gas_fees": 1903935,
+      "total_gas_used": 28684,
+      "total_gas_fees": 1912269,
       "total_forward_fees": 124981,
-      "total_fees": 2103024
+      "total_fees": 2111358
     },
     "test named failure paths and halted rejection::trace#17": {
       "test_name": "test named failure paths and halted rejection",
@@ -4309,10 +4333,10 @@
       "test_name": "test v2 inherited opcode families execute through the contract",
       "trace_name": "Trace 17",
       "tx_count": 2,
-      "total_gas_used": 28747,
-      "total_gas_fees": 1916469,
+      "total_gas_used": 28872,
+      "total_gas_fees": 1924802,
       "total_forward_fees": 124981,
-      "total_fees": 2115558
+      "total_fees": 2123891
     },
     "test OUT updates the commitment and emits a bounded event::trace#4": {
       "test_name": "test OUT updates the commitment and emits a bounded event",
@@ -4347,7 +4371,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4183322,
+      "total_forward_fees": 4224656,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#66": {
@@ -4383,7 +4407,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4665237,
+      "total_forward_fees": 4706570,
       "total_fees": 70068
     },
     "test ROM and RAM boundary pages remain addressable::trace#12": {
@@ -4410,7 +4434,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4502792,
+      "total_forward_fees": 4544125,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#107": {
@@ -4419,7 +4443,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4167011,
+      "total_forward_fees": 4208345,
       "total_fees": 70068
     },
     "test v2 OUTP appends a routed output and commits it::trace#10": {
@@ -4437,7 +4461,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4204345,
+      "total_forward_fees": 4245678,
       "total_fees": 70068
     },
     "test v2 advance validation and storage guards::trace#25": {
@@ -4455,26 +4479,26 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4200923,
+      "total_forward_fees": 4242256,
       "total_fees": 70068
     },
     "test v2 execution edge paths preserve bounded progress::trace#13": {
       "test_name": "test v2 execution edge paths preserve bounded progress",
       "trace_name": "Trace 13",
       "tx_count": 2,
-      "total_gas_used": 28737,
-      "total_gas_fees": 1915802,
+      "total_gas_used": 28862,
+      "total_gas_fees": 1924135,
       "total_forward_fees": 124981,
-      "total_fees": 2114891
+      "total_fees": 2123224
     },
     "test v2 grouped ROM and ISA boundaries::trace#22": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 22",
       "tx_count": 2,
-      "total_gas_used": 26344,
-      "total_gas_fees": 1756269,
+      "total_gas_used": 26319,
+      "total_gas_fees": 1754602,
       "total_forward_fees": 124981,
-      "total_fees": 1955358
+      "total_fees": 1953691
     },
     "test Fibonacci contract emits the canonical output trace::trace#3": {
       "test_name": "test Fibonacci contract emits the canonical output trace",
@@ -4491,7 +4515,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4213545,
+      "total_forward_fees": 4254878,
       "total_fees": 70068
     },
     "test v2 inherited opcode families execute through the contract::trace#10": {
@@ -4500,7 +4524,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#2": {
@@ -4516,10 +4540,10 @@
       "test_name": "test v2 execution edge paths preserve bounded progress",
       "trace_name": "Trace 21",
       "tx_count": 1,
-      "total_gas_used": 13567,
-      "total_gas_fees": 904468,
+      "total_gas_used": 13417,
+      "total_gas_fees": 894468,
       "total_forward_fees": 80535,
-      "total_fees": 904468
+      "total_fees": 894468
     },
     "test v2 grouped execution and memory boundaries::trace#19": {
       "test_name": "test v2 grouped execution and memory boundaries",
@@ -4527,7 +4551,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4625770,
+      "total_forward_fees": 4667103,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#48": {
@@ -4545,7 +4569,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 contract traverses queue replacement and removal pages::trace#38": {
@@ -4554,7 +4578,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4635859,
+      "total_forward_fees": 4677193,
       "total_fees": 70068
     },
     "test v2 OUTP appends a routed output and commits it::trace#13": {
@@ -4572,7 +4596,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#49": {
@@ -4581,7 +4605,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#45": {
@@ -4597,19 +4621,19 @@
       "test_name": "test v2 delivery validation rejects malformed routes epochs and replays",
       "trace_name": "Trace 10",
       "tx_count": 1,
-      "total_gas_used": 18572,
-      "total_gas_fees": 1238134,
+      "total_gas_used": 18497,
+      "total_gas_fees": 1233134,
       "total_forward_fees": 103291,
-      "total_fees": 1238134
+      "total_fees": 1233134
     },
     "test v2 grouped execution and memory boundaries::trace#22": {
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 22",
       "tx_count": 2,
-      "total_gas_used": 47442,
-      "total_gas_fees": 3162802,
+      "total_gas_used": 47399,
+      "total_gas_fees": 3159935,
       "total_forward_fees": 124981,
-      "total_fees": 3501625
+      "total_fees": 3498758
     },
     "test Fibonacci contract emits the canonical output trace::trace#67": {
       "test_name": "test Fibonacci contract emits the canonical output trace",
@@ -4671,17 +4695,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4217633,
+      "total_forward_fees": 4258967,
       "total_fees": 70068
     },
     "test v2 delivery validation rejects malformed routes epochs and replays::trace#18": {
       "test_name": "test v2 delivery validation rejects malformed routes epochs and replays",
       "trace_name": "Trace 18",
       "tx_count": 1,
-      "total_gas_used": 12092,
-      "total_gas_fees": 806134,
+      "total_gas_used": 12017,
+      "total_gas_fees": 801134,
       "total_forward_fees": 103291,
-      "total_fees": 806134
+      "total_fees": 801134
     },
     "test named failure paths and halted rejection::trace#27": {
       "test_name": "test named failure paths and halted rejection",
@@ -4707,7 +4731,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4749371,
+      "total_forward_fees": 4790704,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#64": {
@@ -4716,17 +4740,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 inbox insertion is canonical under out of order delivery::trace#6": {
       "test_name": "test v2 inbox insertion is canonical under out of order delivery",
       "trace_name": "Trace 6",
       "tx_count": 2,
-      "total_gas_used": 44693,
-      "total_gas_fees": 2979535,
+      "total_gas_used": 44456,
+      "total_gas_fees": 2963735,
       "total_forward_fees": 124981,
-      "total_fees": 3178624
+      "total_fees": 3162824
     },
     "test v2 receiver parsers reject trailing body bits::trace#4": {
       "test_name": "test v2 receiver parsers reject trailing body bits",
@@ -4734,7 +4758,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4195945,
+      "total_forward_fees": 4237278,
       "total_fees": 70068
     },
     "test v2 contract traverses queue replacement and removal pages::trace#14": {
@@ -4743,17 +4767,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4626259,
+      "total_forward_fees": 4667593,
       "total_fees": 70068
     },
     "test v2 inherited opcode families execute through the contract::trace#23": {
       "test_name": "test v2 inherited opcode families execute through the contract",
       "trace_name": "Trace 23",
       "tx_count": 2,
-      "total_gas_used": 29243,
-      "total_gas_fees": 1949535,
+      "total_gas_used": 29293,
+      "total_gas_fees": 1952869,
       "total_forward_fees": 124981,
-      "total_fees": 2148624
+      "total_fees": 2151958
     },
     "test arithmetic and flag boundary outcomes::trace#13": {
       "test_name": "test arithmetic and flag boundary outcomes",
@@ -4779,7 +4803,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4200923,
+      "total_forward_fees": 4242256,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#45": {
@@ -4788,7 +4812,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 advance validation and storage guards::trace#11": {
@@ -4806,7 +4830,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test RAM and branch opcodes::trace#5": {
@@ -4860,17 +4884,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4837771,
+      "total_forward_fees": 4879105,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#26": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 26",
       "tx_count": 2,
-      "total_gas_used": 27767,
-      "total_gas_fees": 1851135,
+      "total_gas_used": 27817,
+      "total_gas_fees": 1854469,
       "total_forward_fees": 124981,
-      "total_fees": 2050224
+      "total_fees": 2053558
     },
     "test v2 IN waits, accepts authenticated input, deduplicates, and consumes::trace#1": {
       "test_name": "test v2 IN waits, accepts authenticated input, deduplicates, and consumes",
@@ -4930,10 +4954,10 @@
       "test_name": "test v2 delivery validation rejects malformed routes epochs and replays",
       "trace_name": "Trace 20",
       "tx_count": 1,
-      "total_gas_used": 13427,
-      "total_gas_fees": 895134,
+      "total_gas_used": 13352,
+      "total_gas_fees": 890134,
       "total_forward_fees": 103291,
-      "total_fees": 895134
+      "total_fees": 890134
     },
     "test v2 architectural stop reason events::trace#14": {
       "test_name": "test v2 architectural stop reason events",
@@ -4941,17 +4965,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4204345,
+      "total_forward_fees": 4245678,
       "total_fees": 70068
     },
     "test v2 grouped architectural stop paths::trace#17": {
       "test_name": "test v2 grouped architectural stop paths",
       "trace_name": "Trace 17",
       "tx_count": 2,
-      "total_gas_used": 30474,
-      "total_gas_fees": 2031602,
+      "total_gas_used": 30599,
+      "total_gas_fees": 2039935,
       "total_forward_fees": 124981,
-      "total_fees": 2230691
+      "total_fees": 2239024
     },
     "test v2 grouped ROM and ISA boundaries::trace#88": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -4959,7 +4983,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 advance validation and storage guards::trace#20": {
@@ -4968,7 +4992,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4115099,
+      "total_forward_fees": 4156433,
       "total_fees": 70068
     },
     "test v2 architectural stop reason events::trace#13": {
@@ -4986,7 +5010,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#39": {
@@ -5022,7 +5046,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 grouped architectural stop paths::trace#18": {
@@ -5040,7 +5064,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4266390,
+      "total_forward_fees": 4307723,
       "total_fees": 70068
     },
     "test OUT updates the commitment and emits a bounded event::trace#3": {
@@ -5094,7 +5118,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4758837,
+      "total_forward_fees": 4800171,
       "total_fees": 70068
     },
     "test v2 inherited opcode families execute through the contract::trace#28": {
@@ -5103,7 +5127,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#57": {
@@ -5121,7 +5145,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4115099,
+      "total_forward_fees": 4156433,
       "total_fees": 70068
     },
     "test v2 acknowledgement retires output and rejects wrong peer::trace#2": {
@@ -5130,7 +5154,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4213545,
+      "total_forward_fees": 4254878,
       "total_fees": 70068
     },
     "test v2 grouped execution and memory boundaries::trace#23": {
@@ -5139,17 +5163,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4709282,
+      "total_forward_fees": 4750615,
       "total_fees": 70068
     },
     "test v2 inherited opcode families execute through the contract::trace#5": {
       "test_name": "test v2 inherited opcode families execute through the contract",
       "trace_name": "Trace 5",
       "tx_count": 2,
-      "total_gas_used": 27041,
-      "total_gas_fees": 1802735,
+      "total_gas_used": 27091,
+      "total_gas_fees": 1806069,
       "total_forward_fees": 124981,
-      "total_fees": 2001824
+      "total_fees": 2005158
     },
     "test v2 contract traverses queue replacement and removal pages::trace#35": {
       "test_name": "test v2 contract traverses queue replacement and removal pages",
@@ -5166,7 +5190,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#59": {
@@ -5202,7 +5226,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4327724,
+      "total_forward_fees": 4369057,
       "total_fees": 70068
     },
     "test v2 advance validation and storage guards::trace#3": {
@@ -5220,35 +5244,35 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4115099,
+      "total_forward_fees": 4156433,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#81": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 81",
       "tx_count": 2,
-      "total_gas_used": 27767,
-      "total_gas_fees": 1851135,
+      "total_gas_used": 27817,
+      "total_gas_fees": 1854469,
       "total_forward_fees": 124981,
-      "total_fees": 2050224
+      "total_fees": 2053558
     },
     "test v2 execution edge paths preserve bounded progress::trace#33": {
       "test_name": "test v2 execution edge paths preserve bounded progress",
       "trace_name": "Trace 33",
       "tx_count": 1,
-      "total_gas_used": 23235,
-      "total_gas_fees": 1549001,
+      "total_gas_used": 23049,
+      "total_gas_fees": 1536601,
       "total_forward_fees": 80535,
-      "total_fees": 1549001
+      "total_fees": 1536601
     },
     "test v2 grouped architectural stop paths::trace#3": {
       "test_name": "test v2 grouped architectural stop paths",
       "trace_name": "Trace 3",
       "tx_count": 2,
-      "total_gas_used": 29454,
-      "total_gas_fees": 1963602,
+      "total_gas_used": 29504,
+      "total_gas_fees": 1966935,
       "total_forward_fees": 124981,
-      "total_fees": 2162691
+      "total_fees": 2166024
     },
     "test arithmetic and flag boundary outcomes::trace#14": {
       "test_name": "test arithmetic and flag boundary outcomes",
@@ -5283,7 +5307,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4115099,
+      "total_forward_fees": 4156433,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#33": {
@@ -5299,10 +5323,10 @@
       "test_name": "test v2 inbox insertion is canonical under out of order delivery",
       "trace_name": "Trace 3",
       "tx_count": 2,
-      "total_gas_used": 37602,
-      "total_gas_fees": 2506802,
+      "total_gas_used": 37677,
+      "total_gas_fees": 2511802,
       "total_forward_fees": 199293,
-      "total_fees": 2694002
+      "total_fees": 2699002
     },
     "test arithmetic and flag boundary outcomes::trace#1": {
       "test_name": "test arithmetic and flag boundary outcomes",
@@ -5326,10 +5350,10 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 44",
       "tx_count": 2,
-      "total_gas_used": 31225,
-      "total_gas_fees": 2081669,
+      "total_gas_used": 31200,
+      "total_gas_fees": 2080002,
       "total_forward_fees": 124981,
-      "total_fees": 2280758
+      "total_fees": 2279091
     },
     "test Fibonacci contract emits the canonical output trace::trace#53": {
       "test_name": "test Fibonacci contract emits the canonical output trace",
@@ -5344,10 +5368,10 @@
       "test_name": "test v2 contract traverses queue replacement and removal pages",
       "trace_name": "Trace 9",
       "tx_count": 2,
-      "total_gas_used": 67729,
-      "total_gas_fees": 4515269,
+      "total_gas_used": 67565,
+      "total_gas_fees": 4504336,
       "total_forward_fees": 124981,
-      "total_fees": 4714358
+      "total_fees": 4703425
     },
     "test v2 receiver parsers reject trailing body bits::trace#7": {
       "test_name": "test v2 receiver parsers reject trailing body bits",
@@ -5380,10 +5404,10 @@
       "test_name": "test v2 execution edge paths preserve bounded progress",
       "trace_name": "Trace 7",
       "tx_count": 2,
-      "total_gas_used": 27827,
-      "total_gas_fees": 1855135,
+      "total_gas_used": 27802,
+      "total_gas_fees": 1853469,
       "total_forward_fees": 124981,
-      "total_fees": 2054224
+      "total_fees": 2052558
     },
     "test v2 grouped execution and memory boundaries::trace#25": {
       "test_name": "test v2 grouped execution and memory boundaries",
@@ -5418,7 +5442,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4195945,
+      "total_forward_fees": 4237278,
       "total_fees": 70068
     },
     "test ROM and RAM boundary pages remain addressable::trace#2": {
@@ -5454,7 +5478,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 grouped execution and memory boundaries::trace#15": {
@@ -5463,7 +5487,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4546836,
+      "total_forward_fees": 4588170,
       "total_fees": 70068
     },
     "test v2 inherited opcode families execute through the contract::trace#30": {
@@ -5472,7 +5496,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 receiver selectors topup and external rejection::trace#5": {
@@ -5490,17 +5514,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#65": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 65",
       "tx_count": 2,
-      "total_gas_used": 30348,
-      "total_gas_fees": 2023202,
+      "total_gas_used": 30473,
+      "total_gas_fees": 2031535,
       "total_forward_fees": 124981,
-      "total_fees": 2222291
+      "total_fees": 2230624
     },
     "test v2 grouped architectural stop paths::trace#4": {
       "test_name": "test v2 grouped architectural stop paths",
@@ -5515,19 +5539,19 @@
       "test_name": "test v2 grouped route and delivery guards",
       "trace_name": "Trace 16",
       "tx_count": 2,
-      "total_gas_used": 47320,
-      "total_gas_fees": 3154669,
+      "total_gas_used": 47277,
+      "total_gas_fees": 3151802,
       "total_forward_fees": 124981,
-      "total_fees": 3493492
+      "total_fees": 3490625
     },
     "test v2 advance executes a canonical instruction and rejects stale state::trace#3": {
       "test_name": "test v2 advance executes a canonical instruction and rejects stale state",
       "trace_name": "Trace 3",
       "tx_count": 2,
-      "total_gas_used": 27041,
-      "total_gas_fees": 1802735,
+      "total_gas_used": 27091,
+      "total_gas_fees": 1806069,
       "total_forward_fees": 124981,
-      "total_fees": 2001824
+      "total_fees": 2005158
     },
     "test v2 grouped route and delivery guards::trace#13": {
       "test_name": "test v2 grouped route and delivery guards",
@@ -5542,10 +5566,10 @@
       "test_name": "test v2 execution edge paths preserve bounded progress",
       "trace_name": "Trace 31",
       "tx_count": 1,
-      "total_gas_used": 20467,
-      "total_gas_fees": 1364468,
+      "total_gas_used": 20299,
+      "total_gas_fees": 1353268,
       "total_forward_fees": 80535,
-      "total_fees": 1364468
+      "total_fees": 1353268
     },
     "test v2 advance executes a canonical instruction and rejects stale state::trace#4": {
       "test_name": "test v2 advance executes a canonical instruction and rejects stale state",
@@ -5560,10 +5584,10 @@
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 3",
       "tx_count": 2,
-      "total_gas_used": 26344,
-      "total_gas_fees": 1756269,
+      "total_gas_used": 26319,
+      "total_gas_fees": 1754602,
       "total_forward_fees": 124981,
-      "total_fees": 1955358
+      "total_fees": 1953691
     },
     "test v2 acknowledgement retires output and rejects wrong peer::trace#10": {
       "test_name": "test v2 acknowledgement retires output and rejects wrong peer",
@@ -5580,7 +5604,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4547236,
+      "total_forward_fees": 4588570,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#90": {
@@ -5607,7 +5631,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4231989,
+      "total_forward_fees": 4273323,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#62": {
@@ -5661,7 +5685,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 grouped route and delivery guards::trace#4": {
@@ -5704,10 +5728,10 @@
       "test_name": "test v2 execution edge paths preserve bounded progress",
       "trace_name": "Trace 35",
       "tx_count": 2,
-      "total_gas_used": 29827,
-      "total_gas_fees": 1988469,
+      "total_gas_used": 29952,
+      "total_gas_fees": 1996802,
       "total_forward_fees": 124981,
-      "total_fees": 2187558
+      "total_fees": 2195891
     },
     "test arithmetic logical and SYS opcodes::trace#15": {
       "test_name": "test arithmetic logical and SYS opcodes",
@@ -5722,10 +5746,10 @@
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 39",
       "tx_count": 2,
-      "total_gas_used": 27229,
-      "total_gas_fees": 1815269,
+      "total_gas_used": 27279,
+      "total_gas_fees": 1818602,
       "total_forward_fees": 124981,
-      "total_fees": 2014358
+      "total_fees": 2017691
     },
     "test Fibonacci contract emits the canonical output trace::trace#95": {
       "test_name": "test Fibonacci contract emits the canonical output trace",
@@ -5740,10 +5764,10 @@
       "test_name": "test v2 contract traverses queue replacement and removal pages",
       "trace_name": "Trace 11",
       "tx_count": 2,
-      "total_gas_used": 70409,
-      "total_gas_fees": 4693936,
+      "total_gas_used": 70070,
+      "total_gas_fees": 4671336,
       "total_forward_fees": 124981,
-      "total_fees": 4893025
+      "total_fees": 4870425
     },
     "test Fibonacci contract emits the canonical output trace::trace#32": {
       "test_name": "test Fibonacci contract emits the canonical output trace",
@@ -5769,7 +5793,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4586747,
+      "total_forward_fees": 4628081,
       "total_fees": 70068
     },
     "test v2 contract traverses queue replacement and removal pages::trace#29": {
@@ -5787,26 +5811,26 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 contract traverses queue replacement and removal pages::trace#21": {
       "test_name": "test v2 contract traverses queue replacement and removal pages",
       "trace_name": "Trace 21",
       "tx_count": 2,
-      "total_gas_used": 86721,
-      "total_gas_fees": 5781402,
+      "total_gas_used": 86468,
+      "total_gas_fees": 5764536,
       "total_forward_fees": 124981,
-      "total_fees": 5980491
+      "total_fees": 5963625
     },
     "test v2 grouped ROM and ISA boundaries::trace#69": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 69",
       "tx_count": 2,
-      "total_gas_used": 29454,
-      "total_gas_fees": 1963602,
+      "total_gas_used": 29504,
+      "total_gas_fees": 1966935,
       "total_forward_fees": 124981,
-      "total_fees": 2162691
+      "total_fees": 2166024
     },
     "test INC sets carry and zero on nibble wrap::trace#2": {
       "test_name": "test INC sets carry and zero on nibble wrap",
@@ -5839,10 +5863,10 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 28",
       "tx_count": 2,
-      "total_gas_used": 28548,
-      "total_gas_fees": 1903202,
+      "total_gas_used": 28523,
+      "total_gas_fees": 1901535,
       "total_forward_fees": 124981,
-      "total_fees": 2102291
+      "total_fees": 2100624
     },
     "test stale and invalid advance requests do not mutate state::trace#3": {
       "test_name": "test stale and invalid advance requests do not mutate state",
@@ -5875,10 +5899,10 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 99",
       "tx_count": 1,
-      "total_gas_used": 13619,
-      "total_gas_fees": 907934,
+      "total_gas_used": 13469,
+      "total_gas_fees": 897934,
       "total_forward_fees": 80535,
-      "total_fees": 907934
+      "total_fees": 897934
     },
     "test exact arithmetic carry and subtraction boundaries::trace#10": {
       "test_name": "test exact arithmetic carry and subtraction boundaries",
@@ -5893,10 +5917,10 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 11",
       "tx_count": 2,
-      "total_gas_used": 27041,
-      "total_gas_fees": 1802735,
+      "total_gas_used": 27091,
+      "total_gas_fees": 1806069,
       "total_forward_fees": 124981,
-      "total_fees": 2001824
+      "total_fees": 2005158
     },
     "test v2 receiver selectors topup and external rejection::trace#8": {
       "test_name": "test v2 receiver selectors topup and external rejection",
@@ -5911,10 +5935,10 @@
       "test_name": "test v2 execution edge paths preserve bounded progress",
       "trace_name": "Trace 9",
       "tx_count": 2,
-      "total_gas_used": 27801,
-      "total_gas_fees": 1853402,
+      "total_gas_used": 27776,
+      "total_gas_fees": 1851735,
       "total_forward_fees": 124981,
-      "total_fees": 2052491
+      "total_fees": 2050824
     },
     "test v2 deploy exposes immutable metadata and a canonical initial state::trace#1": {
       "test_name": "test v2 deploy exposes immutable metadata and a canonical initial state",
@@ -5938,19 +5962,19 @@
       "test_name": "test v2 grouped architectural stop paths",
       "trace_name": "Trace 9",
       "tx_count": 2,
-      "total_gas_used": 47320,
-      "total_gas_fees": 3154669,
+      "total_gas_used": 47277,
+      "total_gas_fees": 3151802,
       "total_forward_fees": 124981,
-      "total_fees": 3493492
+      "total_fees": 3490625
     },
     "test v2 delivery validation rejects malformed routes epochs and replays::trace#13": {
       "test_name": "test v2 delivery validation rejects malformed routes epochs and replays",
       "trace_name": "Trace 13",
       "tx_count": 1,
-      "total_gas_used": 12412,
-      "total_gas_fees": 827468,
+      "total_gas_used": 12337,
+      "total_gas_fees": 822468,
       "total_forward_fees": 103291,
-      "total_fees": 827468
+      "total_fees": 822468
     },
     "test Fibonacci contract emits the canonical output trace::trace#94": {
       "test_name": "test Fibonacci contract emits the canonical output trace",
@@ -5992,19 +6016,19 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 103",
       "tx_count": 1,
-      "total_gas_used": 13905,
-      "total_gas_fees": 927001,
+      "total_gas_used": 13755,
+      "total_gas_fees": 917001,
       "total_forward_fees": 80535,
-      "total_fees": 927001
+      "total_fees": 917001
     },
     "test v2 IN waits, accepts authenticated input, deduplicates, and consumes::trace#9": {
       "test_name": "test v2 IN waits, accepts authenticated input, deduplicates, and consumes",
       "trace_name": "Trace 9",
       "tx_count": 2,
-      "total_gas_used": 37491,
-      "total_gas_fees": 2499402,
+      "total_gas_used": 37566,
+      "total_gas_fees": 2504402,
       "total_forward_fees": 199293,
-      "total_fees": 2686602
+      "total_fees": 2691602
     },
     "test v2 SYS controls cover flags shifts arithmetic and architectural stops::trace#2": {
       "test_name": "test v2 SYS controls cover flags shifts arithmetic and architectural stops",
@@ -6012,7 +6036,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test exact arithmetic carry and subtraction boundaries::trace#2": {
@@ -6039,7 +6063,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#96": {
@@ -6075,7 +6099,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4463635,
+      "total_forward_fees": 4504969,
       "total_fees": 70068
     },
     "test v2 inherited opcode families execute through the contract::trace#4": {
@@ -6084,17 +6108,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 SYS controls cover flags shifts arithmetic and architectural stops::trace#21": {
       "test_name": "test v2 SYS controls cover flags shifts arithmetic and architectural stops",
       "trace_name": "Trace 21",
       "tx_count": 2,
-      "total_gas_used": 30007,
-      "total_gas_fees": 2000469,
+      "total_gas_used": 30132,
+      "total_gas_fees": 2008802,
       "total_forward_fees": 124981,
-      "total_fees": 2199558
+      "total_fees": 2207891
     },
     "test Fibonacci contract emits the canonical output trace::trace#11": {
       "test_name": "test Fibonacci contract emits the canonical output trace",
@@ -6120,7 +6144,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4200923,
+      "total_forward_fees": 4242256,
       "total_fees": 70068
     },
     "test advance executes one instruction and emits commitments::trace#2": {
@@ -6138,7 +6162,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test RAM and branch opcodes::trace#1": {
@@ -6165,7 +6189,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4115099,
+      "total_forward_fees": 4156433,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#82": {
@@ -6174,7 +6198,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4167011,
+      "total_forward_fees": 4208345,
       "total_fees": 70068
     },
     "test v2 advance validation and storage guards::trace#9": {
@@ -6190,19 +6214,19 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 24",
       "tx_count": 2,
-      "total_gas_used": 27041,
-      "total_gas_fees": 1802735,
+      "total_gas_used": 27091,
+      "total_gas_fees": 1806069,
       "total_forward_fees": 124981,
-      "total_fees": 2001824
+      "total_fees": 2005158
     },
     "test v2 inherited opcode families execute through the contract::trace#9": {
       "test_name": "test v2 inherited opcode families execute through the contract",
       "trace_name": "Trace 9",
       "tx_count": 2,
-      "total_gas_used": 28548,
-      "total_gas_fees": 1903202,
+      "total_gas_used": 28523,
+      "total_gas_fees": 1901535,
       "total_forward_fees": 124981,
-      "total_fees": 2102293
+      "total_fees": 2100624
     },
     "test v2 grouped execution and memory boundaries::trace#7": {
       "test_name": "test v2 grouped execution and memory boundaries",
@@ -6210,17 +6234,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4384391,
+      "total_forward_fees": 4425724,
       "total_fees": 70068
     },
     "test v2 inherited opcode families execute through the contract::trace#15": {
       "test_name": "test v2 inherited opcode families execute through the contract",
       "trace_name": "Trace 15",
       "tx_count": 2,
-      "total_gas_used": 28629,
-      "total_gas_fees": 1908602,
+      "total_gas_used": 28754,
+      "total_gas_fees": 1916935,
       "total_forward_fees": 124981,
-      "total_fees": 2107691
+      "total_fees": 2116024
     },
     "test ROM and RAM boundary pages remain addressable::trace#4": {
       "test_name": "test ROM and RAM boundary pages remain addressable",
@@ -6246,7 +6270,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#70": {
@@ -6255,17 +6279,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 SYS controls cover flags shifts arithmetic and architectural stops::trace#17": {
       "test_name": "test v2 SYS controls cover flags shifts arithmetic and architectural stops",
       "trace_name": "Trace 17",
       "tx_count": 2,
-      "total_gas_used": 32412,
-      "total_gas_fees": 2160802,
+      "total_gas_used": 32537,
+      "total_gas_fees": 2169135,
       "total_forward_fees": 124981,
-      "total_fees": 2484692
+      "total_fees": 2493025
     },
     "test v2 grouped ROM and ISA boundaries::trace#55": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -6298,10 +6322,10 @@
       "test_name": "test v2 SYS controls cover flags shifts arithmetic and architectural stops",
       "trace_name": "Trace 15",
       "tx_count": 2,
-      "total_gas_used": 30754,
-      "total_gas_fees": 2050269,
+      "total_gas_used": 30879,
+      "total_gas_fees": 2058602,
       "total_forward_fees": 124981,
-      "total_fees": 2249358
+      "total_fees": 2257691
     },
     "test v2 grouped route and delivery guards::trace#2": {
       "test_name": "test v2 grouped route and delivery guards",
@@ -6309,26 +6333,26 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4173233,
+      "total_forward_fees": 4214567,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#108": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 108",
       "tx_count": 2,
-      "total_gas_used": 29367,
-      "total_gas_fees": 1957802,
+      "total_gas_used": 29417,
+      "total_gas_fees": 1961135,
       "total_forward_fees": 124981,
-      "total_fees": 2156891
+      "total_fees": 2160224
     },
     "test v2 grouped architectural stop paths::trace#12": {
       "test_name": "test v2 grouped architectural stop paths",
       "trace_name": "Trace 12",
       "tx_count": 2,
-      "total_gas_used": 33069,
-      "total_gas_fees": 2204602,
+      "total_gas_used": 35268,
+      "total_gas_fees": 2351202,
       "total_forward_fees": 124981,
-      "total_fees": 2403691
+      "total_fees": 2550291
     },
     "test v2 acknowledgement retires output and rejects wrong peer::trace#6": {
       "test_name": "test v2 acknowledgement retires output and rejects wrong peer",
@@ -6345,17 +6369,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4115099,
+      "total_forward_fees": 4156433,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#73": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 73",
       "tx_count": 2,
-      "total_gas_used": 28737,
-      "total_gas_fees": 1915802,
+      "total_gas_used": 28862,
+      "total_gas_fees": 1924135,
       "total_forward_fees": 124981,
-      "total_fees": 2114891
+      "total_fees": 2123224
     },
     "test arithmetic logical and SYS opcodes::trace#2": {
       "test_name": "test arithmetic logical and SYS opcodes",
@@ -6372,7 +6396,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4327724,
+      "total_forward_fees": 4369057,
       "total_fees": 70068
     },
     "test exact arithmetic carry and subtraction boundaries::trace#4": {
@@ -6390,7 +6414,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4115099,
+      "total_forward_fees": 4156433,
       "total_fees": 70068
     },
     "test v2 grouped route and delivery guards::trace#14": {
@@ -6460,28 +6484,28 @@
       "test_name": "test v2 contract traverses queue replacement and removal pages",
       "trace_name": "Trace 5",
       "tx_count": 2,
-      "total_gas_used": 60795,
-      "total_gas_fees": 4053002,
+      "total_gas_used": 60542,
+      "total_gas_fees": 4036135,
       "total_forward_fees": 124981,
-      "total_fees": 4252091
+      "total_fees": 4235224
     },
     "test v2 execution edge paths preserve bounded progress::trace#3": {
       "test_name": "test v2 execution edge paths preserve bounded progress",
       "trace_name": "Trace 3",
       "tx_count": 2,
-      "total_gas_used": 26344,
-      "total_gas_fees": 1756269,
+      "total_gas_used": 26319,
+      "total_gas_fees": 1754602,
       "total_forward_fees": 124981,
-      "total_fees": 1955358
+      "total_fees": 1953691
     },
     "test v2 execution edge paths preserve bounded progress::trace#11": {
       "test_name": "test v2 execution edge paths preserve bounded progress",
       "trace_name": "Trace 11",
       "tx_count": 2,
-      "total_gas_used": 27915,
-      "total_gas_fees": 1861002,
+      "total_gas_used": 27890,
+      "total_gas_fees": 1859335,
       "total_forward_fees": 124981,
-      "total_fees": 2060091
+      "total_fees": 2058424
     },
     "test ROM and RAM boundary pages remain addressable::trace#6": {
       "test_name": "test ROM and RAM boundary pages remain addressable",
@@ -6505,10 +6529,10 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 15",
       "tx_count": 2,
-      "total_gas_used": 27165,
-      "total_gas_fees": 1811002,
+      "total_gas_used": 27215,
+      "total_gas_fees": 1814335,
       "total_forward_fees": 124981,
-      "total_fees": 2010091
+      "total_fees": 2013424
     },
     "test ROM and RAM boundary pages remain addressable::trace#8": {
       "test_name": "test ROM and RAM boundary pages remain addressable",
@@ -6525,7 +6549,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4115099,
+      "total_forward_fees": 4156433,
       "total_fees": 70068
     },
     "test v2 contract traverses queue replacement and removal pages::trace#40": {
@@ -6534,26 +6558,26 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4675326,
+      "total_forward_fees": 4716660,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#19": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 19",
       "tx_count": 2,
-      "total_gas_used": 27229,
-      "total_gas_fees": 1815269,
+      "total_gas_used": 27279,
+      "total_gas_fees": 1818602,
       "total_forward_fees": 124981,
-      "total_fees": 2014358
+      "total_fees": 2017691
     },
     "test v2 grouped ROM and ISA boundaries::trace#87": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 87",
       "tx_count": 2,
-      "total_gas_used": 27574,
-      "total_gas_fees": 1838269,
+      "total_gas_used": 27549,
+      "total_gas_fees": 1836602,
       "total_forward_fees": 124981,
-      "total_fees": 2037358
+      "total_fees": 2035691
     },
     "test advance executes one instruction and emits commitments::trace#3": {
       "test_name": "test advance executes one instruction and emits commitments",
@@ -6562,7 +6586,7 @@
       "total_gas_used": 15786,
       "total_gas_fees": 1052402,
       "total_forward_fees": 112536,
-      "total_fees": 1202025
+      "total_fees": 1202024
     },
     "test v2 contract traverses queue replacement and removal pages::trace#4": {
       "test_name": "test v2 contract traverses queue replacement and removal pages",
@@ -6570,7 +6594,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4424124,
+      "total_forward_fees": 4465458,
       "total_fees": 70068
     },
     "test v2 grouped architectural stop paths::trace#15": {
@@ -6588,7 +6612,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 grouped execution and memory boundaries::trace#34": {
@@ -6606,7 +6630,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test ROM and RAM boundary pages remain addressable::trace#7": {
@@ -6642,17 +6666,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 delivery validation rejects malformed routes epochs and replays::trace#24": {
       "test_name": "test v2 delivery validation rejects malformed routes epochs and replays",
       "trace_name": "Trace 24",
       "tx_count": 1,
-      "total_gas_used": 110649,
-      "total_gas_fees": 7376601,
+      "total_gas_used": 110799,
+      "total_gas_fees": 7386601,
       "total_forward_fees": 103291,
-      "total_fees": 7376601
+      "total_fees": 7386601
     },
     "test v2 grouped ROM and ISA boundaries::trace#56": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -6660,7 +6684,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#54": {
@@ -6676,10 +6700,10 @@
       "test_name": "test v2 delivery validation rejects malformed routes epochs and replays",
       "trace_name": "Trace 17",
       "tx_count": 1,
-      "total_gas_used": 23811,
-      "total_gas_fees": 1587401,
+      "total_gas_used": 23961,
+      "total_gas_fees": 1597401,
       "total_forward_fees": 103291,
-      "total_fees": 1587401
+      "total_fees": 1597401
     },
     "test external messages are rejected::trace#1": {
       "test_name": "test external messages are rejected",
@@ -6696,7 +6720,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#31": {
@@ -6741,7 +6765,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 grouped execution and memory boundaries::trace#35": {
@@ -6750,7 +6774,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 grouped route and delivery guards::trace#1": {
@@ -6784,10 +6808,10 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 85",
       "tx_count": 2,
-      "total_gas_used": 31651,
-      "total_gas_fees": 2110069,
+      "total_gas_used": 31626,
+      "total_gas_fees": 2108402,
       "total_forward_fees": 124981,
-      "total_fees": 2309158
+      "total_fees": 2307491
     },
     "test arithmetic logical and SYS opcodes::trace#1": {
       "test_name": "test arithmetic logical and SYS opcodes",
@@ -6832,16 +6856,16 @@
       "total_gas_used": 16341,
       "total_gas_fees": 1089402,
       "total_forward_fees": 112536,
-      "total_fees": 1239025
+      "total_fees": 1239024
     },
     "test v2 grouped ROM and ISA boundaries::trace#75": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 75",
       "tx_count": 2,
-      "total_gas_used": 28559,
-      "total_gas_fees": 1903935,
+      "total_gas_used": 28684,
+      "total_gas_fees": 1912269,
       "total_forward_fees": 124981,
-      "total_fees": 2103024
+      "total_fees": 2111358
     },
     "test v2 grouped ROM and ISA boundaries::trace#47": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -6849,7 +6873,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#63": {
@@ -6874,10 +6898,10 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 50",
       "tx_count": 2,
-      "total_gas_used": 27801,
-      "total_gas_fees": 1853402,
+      "total_gas_used": 27776,
+      "total_gas_fees": 1851735,
       "total_forward_fees": 124981,
-      "total_fees": 2052491
+      "total_fees": 2050824
     },
     "test Fibonacci contract emits the canonical output trace::trace#21": {
       "test_name": "test Fibonacci contract emits the canonical output trace",
@@ -6912,7 +6936,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test Fibonacci contract emits the canonical output trace::trace#27": {
@@ -6930,35 +6954,35 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#54": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 54",
       "tx_count": 2,
-      "total_gas_used": 27889,
-      "total_gas_fees": 1859269,
+      "total_gas_used": 27864,
+      "total_gas_fees": 1857602,
       "total_forward_fees": 124981,
-      "total_fees": 2058358
+      "total_fees": 2056691
     },
     "test v2 grouped ROM and ISA boundaries::trace#59": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 59",
       "tx_count": 2,
-      "total_gas_used": 30754,
-      "total_gas_fees": 2050269,
+      "total_gas_used": 30879,
+      "total_gas_fees": 2058602,
       "total_forward_fees": 124981,
-      "total_fees": 2249358
+      "total_fees": 2257691
     },
     "test v2 grouped execution and memory boundaries::trace#20": {
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 20",
       "tx_count": 2,
-      "total_gas_used": 47890,
-      "total_gas_fees": 3192669,
+      "total_gas_used": 47847,
+      "total_gas_fees": 3189802,
       "total_forward_fees": 124981,
-      "total_fees": 3531492
+      "total_fees": 3528625
     },
     "test v2 grouped execution and memory boundaries::trace#38": {
       "test_name": "test v2 grouped execution and memory boundaries",
@@ -6966,7 +6990,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test named failure paths and halted rejection::trace#1": {
@@ -6982,10 +7006,10 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 89",
       "tx_count": 2,
-      "total_gas_used": 27827,
-      "total_gas_fees": 1855135,
+      "total_gas_used": 27802,
+      "total_gas_fees": 1853469,
       "total_forward_fees": 124981,
-      "total_fees": 2054224
+      "total_fees": 2052558
     },
     "test arithmetic and flag boundary outcomes::trace#5": {
       "test_name": "test arithmetic and flag boundary outcomes",
@@ -7002,7 +7026,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 contract traverses queue replacement and removal pages::trace#49": {
@@ -7020,7 +7044,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4167011,
+      "total_forward_fees": 4208345,
       "total_fees": 70068
     },
     "test v2 receiver parsers reject trailing body bits::trace#11": {
@@ -7056,7 +7080,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4384613,
+      "total_forward_fees": 4425946,
       "total_fees": 70068
     },
     "test arithmetic logical and SYS opcodes::trace#11": {
@@ -7099,19 +7123,19 @@
       "test_name": "test v2 inherited opcode families execute through the contract",
       "trace_name": "Trace 29",
       "tx_count": 2,
-      "total_gas_used": 27801,
-      "total_gas_fees": 1853402,
+      "total_gas_used": 27776,
+      "total_gas_fees": 1851735,
       "total_forward_fees": 124981,
-      "total_fees": 2052491
+      "total_fees": 2050824
     },
     "test v2 execution edge paths preserve bounded progress::trace#15": {
       "test_name": "test v2 execution edge paths preserve bounded progress",
       "trace_name": "Trace 15",
       "tx_count": 1,
-      "total_gas_used": 12872,
-      "total_gas_fees": 858134,
+      "total_gas_used": 12722,
+      "total_gas_fees": 848134,
       "total_forward_fees": 80535,
-      "total_fees": 858134
+      "total_fees": 848134
     },
     "test arithmetic logical and SYS opcodes::trace#14": {
       "test_name": "test arithmetic logical and SYS opcodes",
@@ -7126,10 +7150,10 @@
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 30",
       "tx_count": 2,
-      "total_gas_used": 26344,
-      "total_gas_fees": 1756269,
+      "total_gas_used": 26319,
+      "total_gas_fees": 1754602,
       "total_forward_fees": 124981,
-      "total_fees": 1955358
+      "total_fees": 1953691
     },
     "test v2 contract traverses queue replacement and removal pages::trace#39": {
       "test_name": "test v2 contract traverses queue replacement and removal pages",
@@ -7155,7 +7179,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 delivery validation rejects malformed routes epochs and replays::trace#3": {
@@ -7173,7 +7197,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4213545,
+      "total_forward_fees": 4254878,
       "total_fees": 70068
     },
     "test named failure paths and halted rejection::trace#22": {
@@ -7191,17 +7215,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4151189,
+      "total_forward_fees": 4192522,
       "total_fees": 70068
     },
     "test v2 Fibonacci resumes from the deployed state with another wallet::trace#4": {
       "test_name": "test v2 Fibonacci resumes from the deployed state with another wallet",
       "trace_name": "Trace 4",
       "tx_count": 2,
-      "total_gas_used": 27041,
-      "total_gas_fees": 1802735,
+      "total_gas_used": 27091,
+      "total_gas_fees": 1806069,
       "total_forward_fees": 124981,
-      "total_fees": 2001824
+      "total_fees": 2005158
     },
     "test v2 Fibonacci resumes from the deployed state with another wallet::trace#1": {
       "test_name": "test v2 Fibonacci resumes from the deployed state with another wallet",
@@ -7216,19 +7240,19 @@
       "test_name": "test v2 Fibonacci resumes from the deployed state with another wallet",
       "trace_name": "Trace 6",
       "tx_count": 2,
-      "total_gas_used": 27041,
-      "total_gas_fees": 1802735,
+      "total_gas_used": 27091,
+      "total_gas_fees": 1806069,
       "total_forward_fees": 124981,
-      "total_fees": 2001824
+      "total_fees": 2005160
     },
     "test v2 Fibonacci resumes from the deployed state with another wallet::trace#5": {
       "test_name": "test v2 Fibonacci resumes from the deployed state with another wallet",
       "trace_name": "Trace 5",
       "tx_count": 2,
-      "total_gas_used": 28548,
-      "total_gas_fees": 1903202,
+      "total_gas_used": 28523,
+      "total_gas_fees": 1901535,
       "total_forward_fees": 124981,
-      "total_fees": 2102293
+      "total_fees": 2100624
     },
     "test v2 Fibonacci resumes from the deployed state with another wallet::trace#2": {
       "test_name": "test v2 Fibonacci resumes from the deployed state with another wallet",
@@ -7238,6 +7262,294 @@
       "total_gas_fees": 20601,
       "total_forward_fees": 92357,
       "total_fees": 20601
+    },
+    "test v2 YIELD renews the route output quota and retains pending deliveries::trace#1": {
+      "test_name": "test v2 YIELD renews the route output quota and retains pending deliveries",
+      "trace_name": "Trace 1",
+      "tx_count": 1,
+      "total_gas_used": 309,
+      "total_gas_fees": 20601,
+      "total_forward_fees": 92357,
+      "total_fees": 20601
+    },
+    "test v2 grouped ROM and ISA boundaries::trace#112": {
+      "test_name": "test v2 grouped ROM and ISA boundaries",
+      "trace_name": "Trace 112",
+      "tx_count": 2,
+      "total_gas_used": 31443,
+      "total_gas_fees": 2096202,
+      "total_forward_fees": 124981,
+      "total_fees": 2295291
+    },
+    "test v2 consumes all four inputs in a page without losing neighboring records::trace#9": {
+      "test_name": "test v2 consumes all four inputs in a page without losing neighboring records",
+      "trace_name": "Trace 9",
+      "tx_count": 2,
+      "total_gas_used": 51328,
+      "total_gas_fees": 3421869,
+      "total_forward_fees": 124981,
+      "total_fees": 3620958
+    },
+    "test v2 YIELD preserves a full future inbox within its gas budget::trace#1": {
+      "test_name": "test v2 YIELD preserves a full future inbox within its gas budget",
+      "trace_name": "Trace 1",
+      "tx_count": 1,
+      "total_gas_used": 309,
+      "total_gas_fees": 20601,
+      "total_forward_fees": 93780,
+      "total_fees": 20601
+    },
+    "test v2 YIELD preserves a full future inbox within its gas budget::trace#2": {
+      "test_name": "test v2 YIELD preserves a full future inbox within its gas budget",
+      "trace_name": "Trace 2",
+      "tx_count": 1,
+      "total_gas_used": 1051,
+      "total_gas_fees": 70068,
+      "total_forward_fees": 4852128,
+      "total_fees": 70068
+    },
+    "test v2 advance succeeds when the optional refund cannot cover forwarding fees::trace#2": {
+      "test_name": "test v2 advance succeeds when the optional refund cannot cover forwarding fees",
+      "trace_name": "Trace 2",
+      "tx_count": 1,
+      "total_gas_used": 1051,
+      "total_gas_fees": 70068,
+      "total_forward_fees": 4192522,
+      "total_fees": 70068
+    },
+    "test v2 consumes all four inputs in a page without losing neighboring records::trace#7": {
+      "test_name": "test v2 consumes all four inputs in a page without losing neighboring records",
+      "trace_name": "Trace 7",
+      "tx_count": 2,
+      "total_gas_used": 44552,
+      "total_gas_fees": 2970135,
+      "total_forward_fees": 124981,
+      "total_fees": 3169224
+    },
+    "test v2 consumes all four inputs in a page without losing neighboring records::trace#6": {
+      "test_name": "test v2 consumes all four inputs in a page without losing neighboring records",
+      "trace_name": "Trace 6",
+      "tx_count": 2,
+      "total_gas_used": 82472,
+      "total_gas_fees": 5498136,
+      "total_forward_fees": 199293,
+      "total_fees": 5685336
+    },
+    "test v2 YIELD renews the route output quota and retains pending deliveries::trace#4": {
+      "test_name": "test v2 YIELD renews the route output quota and retains pending deliveries",
+      "trace_name": "Trace 4",
+      "tx_count": 2,
+      "total_gas_used": 35418,
+      "total_gas_fees": 2361202,
+      "total_forward_fees": 124981,
+      "total_fees": 2560291
+    },
+    "test v2 YIELD reclaims a full inbox and preserves inputs for the next epoch::trace#4": {
+      "test_name": "test v2 YIELD reclaims a full inbox and preserves inputs for the next epoch",
+      "trace_name": "Trace 4",
+      "tx_count": 2,
+      "total_gas_used": 52132,
+      "total_gas_fees": 3475469,
+      "total_forward_fees": 199293,
+      "total_fees": 3662669
+    },
+    "test v2 grouped ROM and ISA boundaries::trace#111": {
+      "test_name": "test v2 grouped ROM and ISA boundaries",
+      "trace_name": "Trace 111",
+      "tx_count": 1,
+      "total_gas_used": 1051,
+      "total_gas_fees": 70068,
+      "total_forward_fees": 4192522,
+      "total_fees": 70068
+    },
+    "test v2 YIELD reclaims a full inbox and preserves inputs for the next epoch::trace#2": {
+      "test_name": "test v2 YIELD reclaims a full inbox and preserves inputs for the next epoch",
+      "trace_name": "Trace 2",
+      "tx_count": 1,
+      "total_gas_used": 1051,
+      "total_gas_fees": 70068,
+      "total_forward_fees": 4897417,
+      "total_fees": 70068
+    },
+    "test v2 consumes all four inputs in a page without losing neighboring records::trace#8": {
+      "test_name": "test v2 consumes all four inputs in a page without losing neighboring records",
+      "trace_name": "Trace 8",
+      "tx_count": 2,
+      "total_gas_used": 47900,
+      "total_gas_fees": 3193335,
+      "total_forward_fees": 124981,
+      "total_fees": 3392424
+    },
+    "test v2 consumes all four inputs in a page without losing neighboring records::trace#10": {
+      "test_name": "test v2 consumes all four inputs in a page without losing neighboring records",
+      "trace_name": "Trace 10",
+      "tx_count": 2,
+      "total_gas_used": 54730,
+      "total_gas_fees": 3648669,
+      "total_forward_fees": 124981,
+      "total_fees": 3847758
+    },
+    "test v2 YIELD reclaims a full inbox and preserves inputs for the next epoch::trace#1": {
+      "test_name": "test v2 YIELD reclaims a full inbox and preserves inputs for the next epoch",
+      "trace_name": "Trace 1",
+      "tx_count": 1,
+      "total_gas_used": 309,
+      "total_gas_fees": 20601,
+      "total_forward_fees": 93780,
+      "total_fees": 20601
+    },
+    "test v2 YIELD renews the route output quota and retains pending deliveries::trace#6": {
+      "test_name": "test v2 YIELD renews the route output quota and retains pending deliveries",
+      "trace_name": "Trace 6",
+      "tx_count": 1,
+      "total_gas_used": 1051,
+      "total_gas_fees": 70068,
+      "total_forward_fees": 4214567,
+      "total_fees": 70068
+    },
+    "test v2 advance succeeds when the optional refund cannot cover forwarding fees::trace#3": {
+      "test_name": "test v2 advance succeeds when the optional refund cannot cover forwarding fees",
+      "trace_name": "Trace 3",
+      "tx_count": 1,
+      "total_gas_used": 26782,
+      "total_gas_fees": 1785468,
+      "total_forward_fees": 80535,
+      "total_fees": 1962337
+    },
+    "test v2 grouped ROM and ISA boundaries::trace#114": {
+      "test_name": "test v2 grouped ROM and ISA boundaries",
+      "trace_name": "Trace 114",
+      "tx_count": 2,
+      "total_gas_used": 31592,
+      "total_gas_fees": 2106135,
+      "total_forward_fees": 124981,
+      "total_fees": 2305224
+    },
+    "test v2 YIELD renews the route output quota and retains pending deliveries::trace#2": {
+      "test_name": "test v2 YIELD renews the route output quota and retains pending deliveries",
+      "trace_name": "Trace 2",
+      "tx_count": 1,
+      "total_gas_used": 1051,
+      "total_gas_fees": 70068,
+      "total_forward_fees": 4214567,
+      "total_fees": 70068
+    },
+    "test v2 consumes all four inputs in a page without losing neighboring records::trace#5": {
+      "test_name": "test v2 consumes all four inputs in a page without losing neighboring records",
+      "trace_name": "Trace 5",
+      "tx_count": 2,
+      "total_gas_used": 67089,
+      "total_gas_fees": 4472602,
+      "total_forward_fees": 199293,
+      "total_fees": 4659802
+    },
+    "test v2 YIELD renews the route output quota and retains pending deliveries::trace#3": {
+      "test_name": "test v2 YIELD renews the route output quota and retains pending deliveries",
+      "trace_name": "Trace 3",
+      "tx_count": 2,
+      "total_gas_used": 47277,
+      "total_gas_fees": 3151802,
+      "total_forward_fees": 124981,
+      "total_fees": 3490625
+    },
+    "test v2 advance succeeds when the optional refund cannot cover forwarding fees::trace#1": {
+      "test_name": "test v2 advance succeeds when the optional refund cannot cover forwarding fees",
+      "trace_name": "Trace 1",
+      "tx_count": 1,
+      "total_gas_used": 309,
+      "total_gas_fees": 20601,
+      "total_forward_fees": 94847,
+      "total_fees": 20601
+    },
+    "test v2 YIELD renews the route output quota and retains pending deliveries::trace#5": {
+      "test_name": "test v2 YIELD renews the route output quota and retains pending deliveries",
+      "trace_name": "Trace 5",
+      "tx_count": 2,
+      "total_gas_used": 47470,
+      "total_gas_fees": 3164669,
+      "total_forward_fees": 124981,
+      "total_fees": 3503492
+    },
+    "test v2 consumes all four inputs in a page without losing neighboring records::trace#2": {
+      "test_name": "test v2 consumes all four inputs in a page without losing neighboring records",
+      "trace_name": "Trace 2",
+      "tx_count": 1,
+      "total_gas_used": 1051,
+      "total_gas_fees": 70068,
+      "total_forward_fees": 4242256,
+      "total_fees": 70068
+    },
+    "test v2 YIELD reclaims a full inbox and preserves inputs for the next epoch::trace#3": {
+      "test_name": "test v2 YIELD reclaims a full inbox and preserves inputs for the next epoch",
+      "trace_name": "Trace 3",
+      "tx_count": 2,
+      "total_gas_used": 83876,
+      "total_gas_fees": 5591736,
+      "total_forward_fees": 124981,
+      "total_fees": 5790825
+    },
+    "test v2 consumes all four inputs in a page without losing neighboring records::trace#1": {
+      "test_name": "test v2 consumes all four inputs in a page without losing neighboring records",
+      "trace_name": "Trace 1",
+      "tx_count": 1,
+      "total_gas_used": 309,
+      "total_gas_fees": 20601,
+      "total_forward_fees": 93424,
+      "total_fees": 20601
+    },
+    "test v2 consumes all four inputs in a page without losing neighboring records::trace#3": {
+      "test_name": "test v2 consumes all four inputs in a page without losing neighboring records",
+      "trace_name": "Trace 3",
+      "tx_count": 2,
+      "total_gas_used": 37566,
+      "total_gas_fees": 2504402,
+      "total_forward_fees": 199293,
+      "total_fees": 2691602
+    },
+    "test v2 grouped ROM and ISA boundaries::trace#113": {
+      "test_name": "test v2 grouped ROM and ISA boundaries",
+      "trace_name": "Trace 113",
+      "tx_count": 1,
+      "total_gas_used": 1051,
+      "total_gas_fees": 70068,
+      "total_forward_fees": 4192522,
+      "total_fees": 70068
+    },
+    "test v2 consumes all four inputs in a page without losing neighboring records::trace#4": {
+      "test_name": "test v2 consumes all four inputs in a page without losing neighboring records",
+      "trace_name": "Trace 4",
+      "tx_count": 2,
+      "total_gas_used": 52132,
+      "total_gas_fees": 3475469,
+      "total_forward_fees": 199293,
+      "total_fees": 3662669
+    },
+    "test v2 consumes all four inputs in a page without losing neighboring records::trace#11": {
+      "test_name": "test v2 consumes all four inputs in a page without losing neighboring records",
+      "trace_name": "Trace 11",
+      "tx_count": 2,
+      "total_gas_used": 28671,
+      "total_gas_fees": 1911402,
+      "total_forward_fees": 124981,
+      "total_fees": 2110491
+    },
+    "test v2 YIELD preserves a full future inbox within its gas budget::trace#3": {
+      "test_name": "test v2 YIELD preserves a full future inbox within its gas budget",
+      "trace_name": "Trace 3",
+      "tx_count": 2,
+      "total_gas_used": 38004,
+      "total_gas_fees": 2533602,
+      "total_forward_fees": 124981,
+      "total_fees": 2732691
+    },
+    "test v2 YIELD renews the route output quota and retains pending deliveries::trace#7": {
+      "test_name": "test v2 YIELD renews the route output quota and retains pending deliveries",
+      "trace_name": "Trace 7",
+      "tx_count": 1,
+      "total_gas_used": 23049,
+      "total_gas_fees": 1536601,
+      "total_forward_fees": 80535,
+      "total_fees": 1536601
     }
   }
 }

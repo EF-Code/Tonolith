@@ -3,7 +3,7 @@
   "measurement": {
     "command": "acton test tests/v2_batch_contract.test.tolk --snapshot benchmarks/v2/batch-gas.json --fuzz-seed 42",
     "environment": "local Acton 1.0.0 checkout",
-    "sourceCommit": "69ae706",
+    "sourceCommit": "32fa51a",
     "paths": [
       "full nonblocking ISA sequence",
       "legacy OUT event",
@@ -22,10 +22,10 @@
     {
       "maxSteps": 1,
       "contractAccepted": true,
-      "worstCaseGas": 47581,
-      "worstCaseTraceGas": 47890,
-      "averageGas": 29774,
-      "worstCaseLocalFeeNano": 3531492,
+      "worstCaseGas": 47538,
+      "worstCaseTraceGas": 47847,
+      "averageGas": 30245,
+      "worstCaseLocalFeeNano": 3528625,
       "worstCasePath": "grouped execution and memory boundaries",
       "hardCeilingPass": true,
       "testnet40PercentPass": null,
