@@ -143,7 +143,7 @@ function initialState(artifact: ArtifactBundle): V2State {
     maxStepsPerAdvance: artifact.limits.maxStepsPerAdvance,
     maxInputRecords: artifact.limits.maxInputRecords,
     maxOutputRecords: artifact.limits.maxOutputRecords,
-  });
+  }, artifact.manifest.entryPc);
   state.ram = artifact.assembly.ram.slice();
   return state;
 }

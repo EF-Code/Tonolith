@@ -30,7 +30,7 @@ export interface V2StateInitDescriptor {
     | "peerRoot"
     | "limitsHash"
     | "staticCommitment"
-  >;
+  > & Partial<Pick<ArtifactManifestV2, "entryPc">>;
   readonly rom: Cell;
   readonly routes: readonly RouteDescriptor[];
   readonly peers: readonly PeerDescriptor[];
@@ -92,7 +92,7 @@ export function buildV2StateInit(code: Cell, descriptor: V2StateInitDescriptor):
     requiredInputs: [],
     maxStepsPerAdvance,
   };
-  const initialState = createInitialState(config);
+  const initialState = createInitialState(config, descriptor.manifest.entryPc);
   initialState.ram = normalizeRam(descriptor.initialRam ?? []);
   if (ramRoot(initialState.ram) !== descriptor.manifest.initialRamRoot) throw new Error("initial RAM root does not match the deployment manifest");
   const coreCell = coreStateCell(initialState);

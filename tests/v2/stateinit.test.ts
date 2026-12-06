@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { beginCell, Cell, contractAddress } from "@ton/core";
 import { buildArtifact } from "../../packages/artifact/src/manifest.js";
+import { runArtifact } from "../../packages/benchmarks/src/runner.js";
 import { buildV2StateInitFromArtifact } from "../../packages/sdk/src/stateinit.js";
 
 const compiler = {
@@ -44,6 +45,22 @@ test("v2 StateInit rejects artifacts outside the selected execution limit", () =
     () => buildV2StateInitFromArtifact(code, artifact),
     /selected single-step limit/,
   );
+});
+
+test("v2 StateInit and local execution start at the declared entry point", () => {
+  const artifact = buildArtifact(".entry start\nHALT\nstart:\nLDI 7\nOUT\nHALT\n", {
+    name: "relocated-entry",
+    compiler,
+  });
+  const code = beginCell().storeUint(1, 1).endCell();
+  const deployment = buildV2StateInitFromArtifact(code, artifact);
+  const result = runArtifact(artifact);
+
+  assert.equal(deployment.initialState.pc, 1);
+  assert.equal(result.frames[0]?.before.pc, 1);
+  assert.equal(result.frames[0]?.before.stateHash, deployment.initialStateHash);
+  assert.deepEqual(result.outputs, [7]);
+  assert.equal(result.executedInstructions, 3);
 });
 
 test("peer addresses are bound to the static commitment and StateInit data", () => {

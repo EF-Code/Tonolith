@@ -98,8 +98,9 @@ export interface V2State {
   outbox: OutputRecord[];
 }
 
-export function createInitialState(config: CoreConfig): V2State {
+export function createInitialState(config: CoreConfig, entryPc = 0): V2State {
   validateConfig(config);
+  assertInteger(entryPc, 0, ROM_WORDS - 1, "entry PC");
   return {
     config,
     advanceCount: 0n,
@@ -108,7 +109,7 @@ export function createInitialState(config: CoreConfig): V2State {
     outputCount: 0n,
     inputCount: 0n,
     epoch: 0n,
-    pc: 0,
+    pc: entryPc,
     accumulator: 0,
     flags: 0,
     status: STATUS.running,

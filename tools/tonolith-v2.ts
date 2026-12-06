@@ -217,7 +217,7 @@ function artifactToInitialState(artifact: ArtifactBundle) {
     routes: artifact.routes,
     requiredInputs: [],
     maxStepsPerAdvance: artifact.limits.maxStepsPerAdvance,
-  });
+  }, artifact.manifest.entryPc);
   state.ram = artifact.assembly.ram.slice();
   return state;
 }
