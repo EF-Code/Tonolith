@@ -50,14 +50,23 @@ test("independent verifier checks StateInit, history, provider agreement, and em
     routeRoot: artifact.manifest.routeRoot,
     staticCommitment: artifact.manifest.staticCommitment,
   };
+  const [identity, , rom, network] = deployment.data.refs;
+  const liveData = beginCell()
+    .storeBits(deployment.data.bits)
+    .storeRef(identity!)
+    .storeRef(coreStateCell(advanced.state))
+    .storeRef(rom!)
+    .storeRef(network!)
+    .endCell();
   const snapshot: RawChainSnapshot = {
     source: "fixture-a",
     network: "testnet",
     account: {
       address: deployment.address.toRawString(),
       codeBoc: deployment.stateInit.code!.toBoc({ idx: false }).toString("base64"),
-      dataBoc: deployment.data.toBoc({ idx: false }).toString("base64"),
+      dataBoc: liveData.toBoc({ idx: false }).toString("base64"),
       stateInitBoc: deployment.stateInitCell.toBoc({ idx: false }).toString("base64"),
+      lastTransaction: { hash: advanceHash, lt: "2" },
     },
     transactions: [
       {
@@ -117,6 +126,14 @@ test("independent verifier checks StateInit, history, provider agreement, and em
   });
   assert.equal(forgedReport.overall, "failed");
   assert.match(forgedReport.errors.join("\n"), /legacy output events differ from replay/);
+
+  const staleAccount = { ...snapshot, account: { ...snapshot.account, dataBoc: deployment.data.toBoc().toString("base64") } };
+  const staleReport = await verifyRunFromSources(expectations.address, expectations, [source("fixture-a", staleAccount), source("fixture-b", staleAccount)], {
+    initialState: deployment.initialState,
+    rom: artifact.assembly.words,
+  });
+  assert.equal(staleReport.overall, "failed");
+  assert.match(staleReport.errors.join("\n"), /final state does not match account data/);
 
   const disagreement = await verifyRunFromSources(
     deployment.address.toRawString(),

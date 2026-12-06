@@ -5,6 +5,7 @@ export interface RawAccountSnapshot {
   readonly address: string;
   readonly balanceNano?: string;
   readonly codeBoc?: string;
+  /** Account storage at the snapshot head. Older fixtures may carry the deployment data here. */
   readonly dataBoc?: string;
   readonly stateInitBoc?: string;
   readonly lastTransaction?: { readonly hash: string; readonly lt: string };
@@ -48,6 +49,7 @@ export interface V2VerificationExpectations {
   readonly address: string;
   readonly network: string;
   readonly codeHash: Hash256;
+  /** Hash of the initial data in the deployment StateInit. */
   readonly dataHash: Hash256;
   readonly stateInitHash: Hash256;
   readonly programId: Hash256;

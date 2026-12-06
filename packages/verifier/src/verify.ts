@@ -60,6 +60,17 @@ export async function verifyRunFromSources(
     replayResult = replayTransactions(first.transactions, replay, expectations);
     errors.push(...replayResult.errors);
     unresolved.push(...replayResult.unresolved);
+    const initialData = loadStateInit(firstCell(first.account.stateInitBoc!).beginParse()).data!;
+    const currentData = firstCell(first.account.dataBoc!);
+    if (!sameHash(initialData.refs[1]!.hash().toString("hex"), stateHash(replay.initialState))) {
+      errors.push("replay initial state does not match deployment StateInit");
+    }
+    // Snapshots without a reported head historically included the deployment data in dataBoc.
+    if (first.account.lastTransaction !== undefined || !currentData.equals(initialData)) {
+      if (!sameHash(currentData.refs[1]!.hash().toString("hex"), stateHash(replayResult.finalState))) {
+        errors.push("replayed final state does not match account data");
+      }
+    }
   } else if (replay === undefined) {
     unresolved.push("independent emulator replay was not supplied");
   }
@@ -101,6 +112,11 @@ export function verifySnapshotIdentity(snapshot: RawChainSnapshot, expectations:
   errors.push(...verifyAccount(snapshot.account, expectations));
   if (snapshot.network !== expectations.network) errors.push(`network mismatch from ${snapshot.source}`);
   if (snapshot.transactions.length === 0) errors.push(`transaction history is empty from ${snapshot.source}`);
+  const head = snapshot.account.lastTransaction;
+  const last = snapshot.transactions.at(-1);
+  if (head !== undefined && last !== undefined && (!sameHash(head.hash, last.hash) || head.lt !== last.lt)) {
+    errors.push(`history does not reach the account head from ${snapshot.source}`);
+  }
   return errors;
 }
 
@@ -122,9 +138,7 @@ export function verifyAccount(account: RawAccountSnapshot, expectations: V2Verif
       const code = firstCell(account.codeBoc);
       const data = firstCell(account.dataBoc);
       const codeHash = code.hash().toString("hex");
-      const dataHash = data.hash().toString("hex");
       if (!sameHash(codeHash, expectations.codeHash)) errors.push("code hash mismatch");
-      if (!sameHash(dataHash, expectations.dataHash)) errors.push("data hash mismatch");
 
       if (account.stateInitBoc === undefined) {
         errors.push("deployment StateInit BOC is missing");
@@ -138,9 +152,13 @@ export function verifyAccount(account: RawAccountSnapshot, expectations: V2Verif
           const stateInitCodeHash = stateInit.code.hash().toString("hex");
           const stateInitDataHash = stateInit.data.hash().toString("hex");
           if (!sameHash(stateInitCodeHash, codeHash)) errors.push("StateInit code does not match account code");
-          if (!sameHash(stateInitDataHash, dataHash)) errors.push("StateInit data does not match account data");
           if (!sameHash(stateInitCodeHash, expectations.codeHash)) errors.push("StateInit code hash mismatch");
           if (!sameHash(stateInitDataHash, expectations.dataHash)) errors.push("StateInit data hash mismatch");
+          // Only the core-state reference can change after deployment.
+          if (stateInit.data.refs.length !== 4 || data.refs.length !== 4 || !stateInit.data.bits.equals(data.bits) ||
+            [0, 2, 3].some((index) => !stateInit.data!.refs[index]!.equals(data.refs[index]!))) {
+            errors.push("account data hash mismatch in immutable storage");
+          }
           const derived = contractAddress(expectedAddress.workChain, stateInit).toRawString();
           if (derived !== expectedAddress.toRawString()) errors.push("StateInit-derived address mismatch");
         }
