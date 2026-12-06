@@ -60,7 +60,7 @@ are all shown in sequence.
 Requirements:
 
 - Acton 1.0.0;
-- Node.js and npm for the TypeScript emulator, assembler, and tooling.
+- Node.js 26 or later and npm for the TypeScript emulator, assembler, and tooling.
 
 Initial local checks:
 
@@ -103,19 +103,36 @@ acknowledgements, retry-aware output dispatch, a permissionless bounded
 and trace files that the [Tonolith Visualizer](https://github.com/EF-Code/tonolith-visualizer)
 can consume.
 
-The current local evidence includes **42/42** Acton tests, **74/74** TypeScript
-tests, deterministic Fibonacci/CRC-4/cellular-automaton vectors, a two-core
-counter pipeline, and a two-core 8-bit carry path. The v2 Fibonacci emulator
-produces `1, 1, 2, 3, 5, 8, 13` in **97 one-step batches** with final state hash
+The local suites cover deterministic Fibonacci, CRC-4 and cellular automaton
+vectors, a two-core counter pipeline, and a two-core 8-bit carry path.
+Acton and the v2 Fibonacci emulator both produce `1, 1, 2, 3, 5, 8, 13` in
+**97 one-step batches** with final state hash
 `8238d6bbcd507f4a3b9cba3b1ad48b2d88fd6ab11f7068b75340a3f0044a9f1f`.
 
-The measured local `V2Advance` worst case is **47,997 gas**. The selected
-`MAX_STEPS_PER_ADVANCE` remains **1** until a real testnet gas reference and
-the remaining action, storage, message-size, coverage, and mutation gates are
-complete. The full [v2 local release record](docs/v2/LOCAL_RELEASE.md),
+### Run v2 Fibonacci locally
+
+```sh
+npm ci
+node dist/tools/tonolith-v2.js assemble programs/v2/fibonacci.tasm --out build/fibonacci
+node dist/tools/tonolith-v2.js verify-artifact build/fibonacci
+node dist/tools/tonolith-v2.js run build/fibonacci --trace build/fibonacci-trace.json
+acton init --stdlib-only
+acton build
+node dist/tools/tonolith-v2.js derive-address build/fibonacci --network testnet \
+  --code build/TonolithCoreV2.json
+acton run deploy-v2-fibonacci-emulation
+```
+
+The `run` command defaults to a 10,000-instruction budget and returns a nonzero
+exit status if the program stops before `HALT`. Its trace uses the
+`tonolith-trace-v2` format. Address derivation reads Acton's build JSON or a
+binary code BOC and computes the testnet address from StateInit.
+
+The selected `MAX_STEPS_PER_ADVANCE` is **1**. The batch benchmark measured a
+worst-case **47,581 gas** for `V2Advance` in the Acton sandbox. Public v2
+testnet execution is pending. See the [v2 local release record](docs/v2/LOCAL_RELEASE.md),
 [batch-selection matrix](benchmarks/v2/batch-selection.json), and
-[testnet validation ledger](docs/v2/TESTNET_VALIDATION.md) keep those evidence
-levels separate. No v2 testnet deployment is claimed by the current branch.
+[testnet validation ledger](docs/v2/TESTNET_VALIDATION.md).
 
 Additional design references:
 

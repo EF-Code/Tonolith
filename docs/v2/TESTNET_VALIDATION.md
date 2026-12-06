@@ -39,6 +39,10 @@ The deployment wallet is selected by the script as
 as `tonolith-keeper-b`. Wallet files, mnemonics, signed messages, provider
 credentials, and API keys stay outside the repository and are never printed.
 
+Use `acton wallet airdrop tonolith-testnet --net testnet` to request testnet
+TON. In an environment with an outbound HTTP proxy, set `ACTON_USE_PROXY=1`
+for Acton's faucet and RPC commands.
+
 ## Single-core Fibonacci deployment
 
 After the local release record is green, run exactly the testnet selector:
@@ -71,6 +75,13 @@ final state hash: <hash>
 The immutable commitments above are the canonical Fibonacci artifact values;
 the address and StateInit hashes still depend on the compiled contract code
 and the complete network cell. Verify them from the actual StateInit BOC.
+
+The script checks each observed batch event and resumes at the latest state of
+the deterministic account after interruption. It prints `OUTPUT` lines from
+`V2LegacyOutputCommitted` (`0x544E4CA5`), whose body contains the ABI version,
+query ID, run ID, core ID, output index, instruction count, value, and output
+commitment in that order. Record the deployment's initial state from its
+StateInit when a resumed invocation begins at a later batch.
 
 ## Transaction and keeper checks
 
