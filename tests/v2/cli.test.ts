@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { beginCell } from "@ton/core";
+import { Address, beginCell } from "@ton/core";
 import { buildArtifact } from "../../packages/artifact/src/manifest.js";
 import { buildV2StateInitFromArtifact } from "../../packages/sdk/src/stateinit.js";
 import { decodeTrace } from "../../packages/trace/src/index.js";
@@ -144,15 +144,29 @@ test("v2 CLI covers artifact inspection, StateInit planning, traces, keeper, and
 
     const derived = await capture((io) => runCli(["derive-address", artifact, "--network", "testnet", "--code-boc", codePath], io));
     assert.equal(derived.code, 0);
-    const derivedJson = JSON.parse(derived.stdout) as { readonly address: string; readonly initialStateHash: string };
-    assert.ok(derivedJson.address.length > 10);
+    const derivedJson = JSON.parse(derived.stdout) as { readonly address: string; readonly rawAddress: string; readonly initialStateHash: string };
+    const friendly = Address.parseFriendly(derivedJson.address);
+    assert.equal(friendly.isTestOnly, true);
+    assert.equal(friendly.address.toRawString(), derivedJson.rawAddress);
     assert.equal(derivedJson.initialStateHash.length, 64);
 
+    const buildPath = join(root, "TonolithCoreV2.json");
+    const build = { code_boc64: code.toBoc().toString("base64"), hash: code.hash().toString("hex").toUpperCase() };
+    await writeFile(buildPath, JSON.stringify(build));
+    const actonDerived = await capture((io) => runCli(["derive-address", artifact, "--network", "testnet", "--code", buildPath], io));
+    assert.equal(actonDerived.code, 0);
+    assert.deepEqual(JSON.parse(actonDerived.stdout), derivedJson);
+
     const deployRun = join(root, "deploy.json");
-    await writeFile(deployRun, JSON.stringify({ artifactDir: artifact, codeBoc: codePath, requiredBalanceNano: "700000000" }), "utf8");
+    await writeFile(deployRun, JSON.stringify({ artifactDir: artifact, codeBoc: buildPath, requiredBalanceNano: "700000000" }), "utf8");
     const deployPlan = await capture((io) => runCli(["deploy-plan", deployRun, "--network", "testnet"], io));
     assert.equal(deployPlan.code, 0);
     assert.equal((JSON.parse(deployPlan.stdout) as { readonly requiredBalanceNano: string }).requiredBalanceNano, "700000000");
+
+    await writeFile(buildPath, JSON.stringify({ ...build, hash: "00".repeat(32) }));
+    const mismatchedCode = await capture((io) => runCli(["derive-address", artifact, "--network", "testnet", "--code", buildPath], io));
+    assert.equal(mismatchedCode.code, 1);
+    assert.match(mismatchedCode.stderr, /code hash mismatch/);
 
     const tracePath = join(root, "trace.json");
     const hash = "0".repeat(64);

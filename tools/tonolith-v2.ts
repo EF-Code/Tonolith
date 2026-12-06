@@ -124,13 +124,13 @@ async function runCommand(args: readonly string[], io: CliIo): Promise<number> {
 async function deriveAddressCommand(args: readonly string[], io: CliIo): Promise<number> {
   const directory = args[0];
   const network = option(args, "--network");
-  const codePath = option(args, "--code-boc");
-  if (directory === undefined || network === undefined || codePath === undefined) return usage(io, 2, "derive-address requires <artifact-dir> --network testnet --code-boc <file>");
+  const codePath = option(args, "--code") ?? option(args, "--code-boc");
+  if (directory === undefined || network === undefined || codePath === undefined) return usage(io, 2, "derive-address requires <artifact-dir> --network testnet --code <acton-build.json|code.boc>");
   assertTestnet(network);
   const artifact = await loadArtifactDirectory(directory);
-  const code = firstCell(await readFile(resolve(codePath)));
+  const code = await loadContractCode(codePath);
   const result = buildV2StateInitFromArtifact(code, artifact);
-  io.stdout(json({ command: "derive-address", network, address: result.address.toString(), codeHash: result.codeHash, dataHash: result.dataHash, stateInitHash: result.stateInitHash, staticCommitment: result.staticCommitment, initialStateHash: result.initialStateHash }));
+  io.stdout(json({ command: "derive-address", network, address: result.address.toString({ testOnly: true }), rawAddress: result.address.toRawString(), codeHash: result.codeHash, dataHash: result.dataHash, stateInitHash: result.stateInitHash, staticCommitment: result.staticCommitment, initialStateHash: result.initialStateHash }));
   return 0;
 }
 
@@ -141,12 +141,13 @@ async function deployPlanCommand(args: readonly string[], io: CliIo): Promise<nu
   assertTestnet(network);
   const run = await readJson<DeployRunConfig>(runPath);
   const artifact = await loadArtifactDirectory(run.artifactDir);
-  const code = firstCell(await readFile(resolve(run.codeBoc)));
+  const code = await loadContractCode(run.codeBoc);
   const stateInit = buildV2StateInitFromArtifact(code, artifact, run.workchain ?? 0);
   io.stdout(json({
     command: "deploy-plan",
     network,
-    address: stateInit.address.toString(),
+    address: stateInit.address.toString({ testOnly: true }),
+    rawAddress: stateInit.address.toRawString(),
     codeHash: stateInit.codeHash,
     dataHash: stateInit.dataHash,
     stateInitHash: stateInit.stateInitHash,
@@ -307,6 +308,20 @@ function firstCell(value: Buffer): Cell {
   const cell = Cell.fromBoc(value)[0];
   if (cell === undefined) throw new Error("BOC did not contain a root cell");
   return cell;
+}
+
+async function loadContractCode(path: string): Promise<Cell> {
+  const contents = await readFile(resolve(path));
+  const text = contents.toString("utf8").trimStart();
+  if (!text.startsWith("{")) return firstCell(contents);
+
+  const build = JSON.parse(text) as { readonly code_boc64?: unknown; readonly hash?: unknown };
+  if (typeof build.code_boc64 !== "string" || typeof build.hash !== "string" || !/^[0-9a-f]{64}$/i.test(build.hash)) {
+    throw new Error("Acton build JSON must contain code_boc64 and a hexadecimal code hash");
+  }
+  const code = firstCell(Buffer.from(build.code_boc64, "base64"));
+  if (code.hash().toString("hex") !== build.hash.toLowerCase()) throw new Error("Acton build code hash mismatch");
+  return code;
 }
 
 async function writeArtifactDirectory(directory: string, artifact: ArtifactBundle): Promise<void> {
