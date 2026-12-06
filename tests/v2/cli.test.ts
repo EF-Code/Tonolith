@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { beginCell } from "@ton/core";
 import { buildArtifact } from "../../packages/artifact/src/manifest.js";
 import { buildV2StateInitFromArtifact } from "../../packages/sdk/src/stateinit.js";
+import { decodeTrace } from "../../packages/trace/src/index.js";
 import { runCli, type CliIo } from "../../tools/tonolith-v2.js";
 
 test("v2 CLI assembles, verifies, and benchmarks a portable artifact", async () => {
@@ -33,6 +34,21 @@ test("v2 CLI assembles, verifies, and benchmarks a portable artifact", async () 
     assert.equal(benchmarkJson.requestedMaxInstructions, 1);
     assert.equal(benchmarkJson.requestedMaxOutputs, 16);
     assert.equal(benchmarkJson.executed, 1);
+
+    const traceFile = join(root, "trace.json");
+    const run = await capture((io) => runCli(["run", artifact, "--trace", traceFile], io));
+    assert.equal(run.code, 0);
+    assert.equal(JSON.parse(run.stdout).executedInstructions, 2);
+    const trace = decodeTrace(await readFile(traceFile, "utf8"));
+    assert.equal(trace.evidence, "local-emulator");
+    assert.equal(trace.frames.length, 2);
+    assert.equal(trace.frames.at(-1)?.after.stateHash, JSON.parse(run.stdout).finalStateHash);
+
+    const limited = await capture((io) => runCli(["run", artifact, "--max-instructions", "1"], io));
+    assert.equal(limited.code, 1);
+    assert.equal(JSON.parse(limited.stdout).executedInstructions, 1);
+    assert.equal((await capture((io) => runCli(["run", artifact, "--trace"], io))).code, 2);
+    assert.equal((await capture((io) => runCli(["run"], io))).code, 2);
   } finally {
     await rm(root, { recursive: true, force: true });
   }

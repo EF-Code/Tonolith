@@ -1,17 +1,18 @@
-import { access, mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
+import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Cell } from "@ton/core";
 import { buildArtifact, canonicalJson, verifyArtifact, type ArtifactBundle } from "../packages/artifact/src/manifest.js";
-import { encodeAdvanceV2 } from "../packages/abi/src/messages.js";
+import { runArtifact } from "../packages/benchmarks/src/runner.js";
 import { advance } from "../packages/emulator/src/executor.js";
 import { stateHash } from "../packages/emulator/src/commitments.js";
-import type { InputRecord, OutputRecord, V2State } from "../packages/emulator/src/model.js";
+import { createInitialState, type InputRecord, type V2State } from "../packages/emulator/src/model.js";
+import { STATUS } from "../packages/isa/src/constants.js";
 import { loadArtifactDirectory } from "../packages/sdk/src/node.js";
 import { buildV2StateInitFromArtifact } from "../packages/sdk/src/stateinit.js";
 import { planNextAction } from "../packages/keeper/src/planner.js";
 import type { KeeperCoreConfig, KeeperCoreObservation } from "../packages/keeper/src/types.js";
-import { decodeTrace } from "../packages/trace/src/index.js";
+import { decodeTrace, encodeTrace, V2_TRACE_SCHEMA } from "../packages/trace/src/index.js";
 import { verifyRunFromSources, type RawChainSnapshot, type ReplayEvidence, type V2VerificationExpectations } from "../packages/verifier/src/index.js";
 
 export interface CliIo {
@@ -29,6 +30,7 @@ export async function runCli(argv: readonly string[], io: CliIo = defaultIo): Pr
       case "assemble": return await assembleCommand(rest, io);
       case "inspect": return await inspectCommand(rest, io);
       case "verify-artifact": return await verifyArtifactCommand(rest, io);
+      case "run": return await runCommand(rest, io);
       case "derive-address": return await deriveAddressCommand(rest, io);
       case "deploy-plan": return await deployPlanCommand(rest, io);
       case "verify-run": return await verifyRunCommand(rest, io);
@@ -86,6 +88,37 @@ async function verifyArtifactCommand(args: readonly string[], io: CliIo): Promis
     io.stdout(json({ command: "verify-artifact", valid: false, errors: [error instanceof Error ? error.message : String(error)] }));
     return 1;
   }
+}
+
+async function runCommand(args: readonly string[], io: CliIo): Promise<number> {
+  const artifactDir = args[0];
+  if (artifactDir === undefined) return usage(io, 2, "run requires <artifact-dir> [--max-instructions <count>] [--trace <file>]");
+  const artifact = await loadArtifactDirectory(artifactDir);
+  const tracePath = option(args, "--trace");
+  const limit = option(args, "--max-instructions");
+  if ((args.includes("--trace") && tracePath === undefined) || (args.includes("--max-instructions") && limit === undefined)) {
+    return usage(io, 2, "run options require a value");
+  }
+  const { frames, ...result } = runArtifact(artifact, limit === undefined ? undefined : Number(limit));
+  const { runId, coreId, programId, romRoot, routeRoot, staticCommitment } = artifact.manifest;
+  if (tracePath !== undefined) {
+    const trace = encodeTrace({
+      schema: V2_TRACE_SCHEMA,
+      evidence: result.evidence,
+      network: "local",
+      runId,
+      coreIds: [coreId],
+      programId,
+      romRoot,
+      routeRoot,
+      staticCommitment,
+      frames,
+      unresolved: [],
+    });
+    await writeFile(resolve(tracePath), `${trace}\n`, "utf8");
+  }
+  io.stdout(json({ command: "run", ...result, tracePath }));
+  return result.finalStatus === STATUS.halted ? 0 : 1;
 }
 
 async function deriveAddressCommand(args: readonly string[], io: CliIo): Promise<number> {
@@ -205,7 +238,6 @@ async function benchmarkCommand(args: readonly string[], io: CliIo): Promise<num
 }
 
 function artifactToInitialState(artifact: ArtifactBundle) {
-  const { createInitialState } = requireEmulatorModel();
   const state = createInitialState({
     runId: artifact.manifest.runId,
     coreId: artifact.manifest.coreId,
@@ -221,13 +253,6 @@ function artifactToInitialState(artifact: ArtifactBundle) {
   state.ram = artifact.assembly.ram.slice();
   return state;
 }
-
-function requireEmulatorModel(): typeof import("../packages/emulator/src/model.js") {
-  // Kept as a function so the browser-safe SDK never inherits this CLI's Node path.
-  return requireModel;
-}
-
-import * as requireModel from "../packages/emulator/src/model.js";
 
 function deserializeReplay(value: RunManifest["replay"]): ReplayEvidence | undefined {
   if (value === undefined) return undefined;
@@ -322,7 +347,7 @@ function json(value: unknown): string {
 
 function usage(io: CliIo, code: number, message?: string): number {
   if (message !== undefined) io.stderr(message);
-  io.stderr("usage: tonolith <assemble|inspect|verify-artifact|derive-address|deploy-plan|replay|verify-run|trace|keeper|benchmark> ...");
+  io.stderr("usage: tonolith <assemble|inspect|verify-artifact|run|derive-address|deploy-plan|replay|verify-run|trace|keeper|benchmark> ...");
   return code;
 }
 
