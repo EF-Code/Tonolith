@@ -1,5 +1,6 @@
 import { Address, Cell, contractAddress, loadStateInit } from "@ton/core";
-import { decodeV2Message, type V2Message } from "../../abi/src/messages.js";
+import { decodeV2Event, decodeV2Message, type LegacyOutputCommittedV2Event, type V2Message } from "../../abi/src/messages.js";
+import { romRoot } from "../../artifact/src/memory.js";
 import {
   acknowledgeOutput,
   advance,
@@ -9,6 +10,7 @@ import {
   type V2AdvanceRequest,
 } from "../../emulator/src/executor.js";
 import { stateHash } from "../../emulator/src/commitments.js";
+import type { LegacyOutput } from "../../emulator/src/model.js";
 import type { Hash256 } from "../../abi/src/messages.js";
 import type {
   RawAccountSnapshot,
@@ -173,10 +175,12 @@ export function verifyHistoryContinuity(transactions: readonly RawTransactionSna
   return errors;
 }
 
-export function parseMessageBody(message: RawMessageSnapshot): { readonly message?: V2Message; readonly error?: string } {
+export function parseMessageBody(message: RawMessageSnapshot): { readonly message?: V2Message; readonly empty?: true; readonly error?: string } {
   if (message.bodyBoc === undefined) return { error: "message body BOC is missing" };
   try {
-    return { message: decodeV2Message(firstCell(message.bodyBoc)) };
+    const body = firstCell(message.bodyBoc);
+    if (body.equals(Cell.EMPTY)) return { empty: true };
+    return { message: decodeV2Message(body) };
   } catch (error) {
     return { error: `invalid v2 message body: ${error instanceof Error ? error.message : String(error)}` };
   }
@@ -210,7 +214,7 @@ function replayTransactions(
     if (transaction.inbound === undefined) continue;
     const parsed = parseMessageBody(transaction.inbound);
     if (parsed.message === undefined) {
-      if (transaction.success) errors.push(`successful transaction ${transaction.hash} has an undecodable inbound message`);
+      if (transaction.success && !parsed.empty) errors.push(`successful transaction ${transaction.hash} has an undecodable inbound message`);
       continue;
     }
     const message = parsed.message;
@@ -231,6 +235,8 @@ function replayTransactions(
             maxOutputs: message.maxOutputs,
           };
           const result = advance(current, { rom: evidence.rom }, request);
+          const outputError = verifyLegacyOutputs(transaction, message, current.config.coreId, result.legacyOutputs);
+          if (outputError !== undefined) errors.push(outputError);
           current = result.state;
           executedInstructions += BigInt(result.executed);
           stateChanged = true;
@@ -310,8 +316,38 @@ function verifyReplayConfiguration(replay: ReplayEvidence, expectations: V2Verif
   if (expectations.maxStepsPerAdvance !== undefined && config.maxStepsPerAdvance !== expectations.maxStepsPerAdvance) {
     errors.push("replay max-steps limit does not match expectations");
   }
-  if (replay.rom.length === 0) errors.push("replay ROM is empty");
+  try {
+    if (replay.rom.length === 0) errors.push("replay ROM is empty");
+    else if (!sameHash(romRoot(replay.rom), expectations.romRoot)) errors.push("replay ROM content does not match expectations");
+  } catch (error) {
+    errors.push(`invalid replay ROM: ${error instanceof Error ? error.message : String(error)}`);
+  }
   return errors;
+}
+
+function verifyLegacyOutputs(
+  transaction: RawTransactionSnapshot,
+  advanceMessage: Extract<V2Message, { kind: "advance" }>,
+  coreId: number,
+  expected: readonly LegacyOutput[],
+): string | undefined {
+  const observed: LegacyOutputCommittedV2Event[] = [];
+  for (const outbound of transaction.outbound) {
+    if (outbound.bodyBoc === undefined) continue;
+    try {
+      const event = decodeV2Event(firstCell(outbound.bodyBoc));
+      if (event.kind === "legacyOutputCommitted") observed.push(event);
+    } catch {
+      // Outbound transactions can also contain internal messages and refunds.
+    }
+  }
+  if (observed.length !== expected.length || observed.some((event, index) => {
+    const output = expected[index]!;
+    return event.queryId !== advanceMessage.queryId || event.runId !== advanceMessage.runId || event.coreId !== coreId ||
+      event.outputIndex !== output.outputIndex || event.instructionCount !== output.instructionCount ||
+      event.value !== output.value || event.outputCommitment !== output.outputCommitment;
+  })) return `legacy output events differ from replay at ${transaction.hash}`;
+  return undefined;
 }
 
 function authenticatedPeerId(source: string | undefined, evidence: ReplayEvidence): number | undefined {

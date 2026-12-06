@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { beginCell } from "@ton/core";
-import { encodeAdvanceV2 } from "../../packages/abi/src/messages.js";
+import { encodeAdvanceV2, encodeLegacyOutputCommittedV2 } from "../../packages/abi/src/messages.js";
 import { encodeDeliverInputV2, encodeInputAcceptedV2 } from "../../packages/abi/src/messages.js";
 import { buildArtifact } from "../../packages/artifact/src/manifest.js";
 import { coreStateCell, stateHash } from "../../packages/emulator/src/commitments.js";
@@ -18,7 +18,7 @@ const compiler = {
 };
 
 test("independent verifier checks StateInit, history, provider agreement, and emulator replay", async () => {
-  const artifact = buildArtifact(".entry start\nstart:\nLDI 1\nHALT\n", { name: "verifier-fixture", compiler });
+  const artifact = buildArtifact(".entry start\nstart:\nOUT\nHALT\n", { name: "verifier-fixture", compiler });
   const deployment = buildV2StateInitFromArtifact(beginCell().storeUint(1, 1).endCell(), artifact);
   const advanced = advance(
     deployment.initialState,
@@ -32,6 +32,24 @@ test("independent verifier checks StateInit, history, provider agreement, and em
   );
   const deploymentHash = "d".repeat(64);
   const advanceHash = "e".repeat(64);
+  const outputEvent = {
+    ...advanced.legacyOutputs[0]!,
+    queryId: 1n,
+    runId: artifact.manifest.runId,
+    coreId: artifact.manifest.coreId,
+  };
+  const expectations = {
+    address: deployment.address.toRawString(),
+    network: "testnet",
+    codeHash: deployment.codeHash,
+    dataHash: deployment.dataHash,
+    stateInitHash: deployment.stateInitHash,
+    programId: artifact.manifest.programId,
+    runId: artifact.manifest.runId,
+    romRoot: artifact.manifest.romRoot,
+    routeRoot: artifact.manifest.routeRoot,
+    staticCommitment: artifact.manifest.staticCommitment,
+  };
   const snapshot: RawChainSnapshot = {
     source: "fixture-a",
     network: "testnet",
@@ -42,7 +60,10 @@ test("independent verifier checks StateInit, history, provider agreement, and em
       stateInitBoc: deployment.stateInitCell.toBoc({ idx: false }).toString("base64"),
     },
     transactions: [
-      { hash: deploymentHash, lt: "1", success: true, outbound: [] },
+      {
+        hash: deploymentHash, lt: "1", success: true, outbound: [],
+        inbound: { direction: "in", bodyBoc: beginCell().endCell().toBoc().toString("base64") },
+      },
       {
         hash: advanceHash,
         lt: "2",
@@ -61,7 +82,7 @@ test("independent verifier checks StateInit, history, provider agreement, and em
             maxOutputs: 1,
           }).toBoc({ idx: false }).toString("base64"),
         },
-        outbound: [],
+        outbound: [{ direction: "out", bodyBoc: encodeLegacyOutputCommittedV2(outputEvent).toBoc().toString("base64") }],
         stateDataBoc: coreStateCell(advanced.state).toBoc({ idx: false }).toString("base64"),
         feesNano: "1000",
       },
@@ -73,18 +94,7 @@ test("independent verifier checks StateInit, history, provider agreement, and em
   });
   const report = await verifyRunFromSources(
     deployment.address.toRawString(),
-    {
-      address: deployment.address.toRawString(),
-      network: "testnet",
-      codeHash: deployment.codeHash,
-      dataHash: deployment.dataHash,
-      stateInitHash: deployment.stateInitHash,
-      programId: artifact.manifest.programId,
-      runId: artifact.manifest.runId,
-      romRoot: artifact.manifest.romRoot,
-      routeRoot: artifact.manifest.routeRoot,
-      staticCommitment: artifact.manifest.staticCommitment,
-    },
+    expectations,
     [source("fixture-a"), source("fixture-b")],
     { initialState: deployment.initialState, rom: artifact.assembly.words },
   );
@@ -93,6 +103,20 @@ test("independent verifier checks StateInit, history, provider agreement, and em
   assert.equal(report.executedInstructions, 1n);
   assert.equal(report.finalStateHash, advanced.nextStateHash);
   assert.equal(report.totalFeesNano, "1000");
+
+  const forged = {
+    ...snapshot,
+    transactions: [snapshot.transactions[0]!, {
+      ...snapshot.transactions[1]!,
+      outbound: [{ direction: "out" as const, bodyBoc: encodeLegacyOutputCommittedV2({ ...outputEvent, value: 1 }).toBoc().toString("base64") }],
+    }],
+  };
+  const forgedReport = await verifyRunFromSources(expectations.address, expectations, [source("fixture-a", forged), source("fixture-b", forged)], {
+    initialState: deployment.initialState,
+    rom: artifact.assembly.words,
+  });
+  assert.equal(forgedReport.overall, "failed");
+  assert.match(forgedReport.errors.join("\n"), /legacy output events differ from replay/);
 
   const disagreement = await verifyRunFromSources(
     deployment.address.toRawString(),
