@@ -659,7 +659,7 @@ get fun `test v2 advance succeeds when the optional refund cannot cover forwardi
     );
     expect(testing.setConfig(originalConfig)).toEqual(true);
     val description = result.tx.load().description.load();
-    if (!(description is TlbTransOrd)) {
+    if (description !is TlbTransOrd) {
         Assert.fail("Expected an ordinary transaction for the advance");
     }
     val action = description.action.unwrap().load();
