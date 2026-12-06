@@ -184,7 +184,7 @@ fun v2ExecuteSys(
         val route = v2FindRoute(routes, coreId, port);
         assert (route != null) throw ErrorsV2.InvalidRoute;
         val sequence = v2GetOutputSequence(core.nextOutputSequence, port);
-        assert (sequence < 255) throw ErrorsV2.InvalidSequence;
+        assert (sequence < route!.maxRecordsPerEpoch) throw ErrorsV2.InvalidSequence;
         val destinationEpoch = core.epoch + route!.delay;
         val outputId = v2OutputId(
             runId,
@@ -240,6 +240,7 @@ fun v2ExecuteSys(
         );
         core.commitments = nextCommitments.toCell();
         core.epoch += 1;
+        core.nextOutputSequence = 0;
         core.status = STATUS_RUNNING_V2;
         return null;
     }

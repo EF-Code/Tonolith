@@ -266,6 +266,7 @@ export function step(state: V2State, environment: V2ExecutionEnvironment): V2Ste
       next.inputCommitment,
     );
     next.epoch += 1n;
+    next.nextOutputSequence.fill(0);
     next.status = isEpochReady(next, next.epoch) ? STATUS.running : STATUS.waitingInput;
   }
 
@@ -585,7 +586,9 @@ function executeSys(
       const route = next.config.routes.find((candidate) => candidate.sourceCoreId === next.config.coreId && candidate.sourcePort === port);
       if (route === undefined) throw new V2ExecutionError("INVALID_ROUTE", `no route configured for output port ${port}`);
       const sequence = next.nextOutputSequence[port];
-      if (sequence === undefined || sequence >= 0xff) throw new V2ExecutionError("INVALID_SEQUENCE", "output sequence exhausted");
+      if (sequence === undefined || sequence >= route.maxRecordsPerEpoch) {
+        throw new V2ExecutionError("INVALID_SEQUENCE", "output sequence exceeds the route's epoch quota");
+      }
       const recordBase: Omit<OutputRecord, "outputId"> = {
         sourceCoreId: next.config.coreId,
         destinationCoreId: route.destinationCoreId,

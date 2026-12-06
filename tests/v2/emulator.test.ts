@@ -173,6 +173,23 @@ test("YIELD closes an epoch, TRAP is architectural, and acknowledgement wakes ba
   assert.equal(acknowledged.state.status, STATUS.running);
 });
 
+test("YIELD renews the routed output quota and preserves pending deliveries", () => {
+  const route = { sourceCoreId: 0, sourcePort: 2, destinationCoreId: 1, destinationPort: 4, delay: 1, maxRecordsPerEpoch: 1 };
+  const out = encodePortInstruction(SYS.OUTP, route.sourcePort);
+  const program = { rom: rom(out, encodeInstruction(Opcode.SYS, SYS.YIELD), out) };
+  const first = step(createInitialState(config({ routes: [route] })), program);
+  assert.equal(first.output?.sequence, 0);
+  assert.throws(() => step(first.state, { rom: rom(out, out) }), /epoch quota/);
+
+  const yielded = step(first.state, program);
+  const second = step(yielded.state, program);
+  assert.equal(second.output?.sequence, 0);
+  assert.equal(second.output?.sourceEpoch, 1n);
+  assert.equal(second.output?.destinationEpoch, 2n);
+  assert.notEqual(first.output?.outputId, second.output?.outputId);
+  assert.deepEqual(second.state.outbox, [first.output, second.output]);
+});
+
 test("batched execution is equivalent to repeated single steps except protocol counters", () => {
   const words = assemble("LDI 1\nINC\nOUT\nHALT\n").words;
   const initial = createInitialState(config({ maxStepsPerAdvance: 4 }));

@@ -1326,3 +1326,50 @@ get fun `test v2 grouped architectural stop paths`() {
 get fun `test v2 architectural stop reason events`() {
     runBatchCaseStopReasons();
 }
+
+get fun `test v2 YIELD renews the route output quota and retains pending deliveries`() {
+    val deployer = testing.treasury("v2-output-quota").address;
+    val routes = v2AppendQueueRoot(
+        emptyV2RecordRoot(),
+        V2Route {
+            domain: DOMAIN_ROUTE_V2,
+            sourceCoreId: 0,
+            sourcePort: 3,
+            destinationCoreId: 1,
+            destinationPort: 4,
+            delay: 1,
+            maxRecordsPerEpoch: 1,
+        }.toCell(),
+    );
+    val rom = v2RomWithFirstLeaf(
+        V2RomLeaf {
+            firstHalf: (0xF03AF00BF03A as uint256) << 208,
+            secondHalf: 0,
+        }.toCell(),
+    );
+    val core = TonolithCoreV2.fromStorage(batchStorage(rom, routes));
+    expect(core.deploy(deployer, { value: ton("1") })).toHaveSuccessfulDeploy({ to: core.address });
+    val first = batchOutputCommittedEvent(batchAdvanceWithQuery(core, deployer, 1));
+    expect(first.sequence).toEqual(0);
+    expect(core.getOutputSequenceV2(3)).toEqual(1);
+    batchAdvance(core, deployer);
+    expect(core.getOutputSequenceV2(3)).toEqual(0);
+    val second = batchOutputCommittedEvent(batchAdvanceWithQuery(core, deployer, 2));
+    expect(second.sequence).toEqual(0);
+    expect(second.epoch).toEqual(1);
+    expect(second.outputId).toNotEqual(first.outputId);
+    expect(core.getOutboxCountV2()).toEqual(2);
+
+    var fullStorage = batchStorage(batchRom(0xF03A), routes);
+    var fullCore = fullStorage.core.load();
+    fullCore.nextOutputSequence = (1 as uint128) << 24;
+    fullStorage.core = fullCore.toCell();
+    val atQuota = TonolithCoreV2.fromStorage(fullStorage);
+    expect(
+        atQuota.deploy(deployer, { value: ton("1") }),
+    ).toHaveSuccessfulDeploy({ to: atQuota.address });
+    expect(
+        batchAdvanceWithQuery(atQuota, deployer, 3),
+    ).toHaveFailedTx({ exitCode: ErrorsV2.InvalidSequence });
+    expect(atQuota.getOutboxCountV2()).toEqual(0);
+}
