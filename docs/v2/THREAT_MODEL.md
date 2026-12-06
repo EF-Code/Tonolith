@@ -50,7 +50,7 @@ or gate-level execution and it does not claim Intel 4004 compatibility.
 | forged delivery | immutable run/route/peer checks and authenticated sender | first-delivery, wrong-peer, and conflict tests |
 | replay | output ID binding, destination slot uniqueness, exact duplicate ACK | duplicate and conflicting-replay tests |
 | lost output | pending outbox remains until authenticated ACK; bounce does not erase it | retry/bounce tests |
-| queue exhaustion | fixed queue bounds and explicit backpressure | full-queue tests |
+| queue exhaustion | fixed queue bounds, closed-epoch inbox cleanup, explicit backpressure | full-queue and `YIELD` tests |
 | epoch confusion | route delay, epoch window, sequence and quota checks | stale-epoch tests |
 | artifact substitution | canonical files and recomputed commitments | artifact tamper tests |
 | StateInit substitution | code/data/StateInit/address recomputation | SDK and raw verifier tests |
@@ -64,8 +64,11 @@ or gate-level execution and it does not claim Intel 4004 compatibility.
 - No keeper identity occurs in static commitments or authorization rules.
 - A stale request cannot mutate architectural or protocol state.
 - An output remains retryable until its matching authenticated acknowledgement.
-- An exact duplicate delivery is idempotent; a conflicting duplicate fails.
+- An exact duplicate delivery in the accepted epoch window is idempotent.
+  Conflicting and expired deliveries fail.
 - A route, peer, epoch, sequence, and output ID are jointly consistent.
+- Closing an epoch renews the route output quotas and reclaims expired inbox
+  slots. Pending outbox records remain available for retry.
 - A bounded request cannot create an unbounded queue, action list, cell graph, or
   message body.
 - A verifier never returns `verified` when history, code, StateInit, BOCs, or
@@ -75,9 +78,9 @@ or gate-level execution and it does not claim Intel 4004 compatibility.
 
 ## Residual risks and release gates
 
-The design still requires local-validator evidence for action rollback, bounce
-semantics, and final balance reconciliation; public testnet evidence for real
-inclusion, finality, fees, and independent keepers; and external review before
-any production or mainnet claim. A verifier/provider outage is an incomplete
-result, not permission to skip history. A keeper wallet compromise can still
-burn its own funds and must be contained by external spend limits.
+The local validator exercises action rollback, bounce and retry, direct external
+rejection, and balance reconciliation. Public inclusion, finality, fees, and
+independent keepers still require testnet evidence. Production and mainnet
+claims require external review. A provider outage leaves verification
+incomplete. External spend limits constrain losses from a compromised keeper
+wallet. [Local validator evidence](LOCAL_VALIDATOR.md)

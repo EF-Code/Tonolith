@@ -12,11 +12,10 @@ candidate must first pass formatting, checking, compilation, all Acton and
 TypeScript tests, reproducibility, coverage, mutation, and the gas/action/
 storage/message-size checks. Mainnet is out of scope.
 
-The current status is **not deployed**. Functional tests, TypeScript coverage,
-source-line/blended coverage, and the release-delta mutation gate pass, but the
-raw contract branch threshold, full dependency mutation survivors, and
-local-validator boundary remain open. This record contains no fabricated
-address or transaction.
+Public deployment is pending. Functional tests, TypeScript coverage,
+source-line and blended contract coverage, and the release-delta mutation gate
+pass. The raw contract branch threshold and full dependency mutation audit
+remain open. [Native validator evidence](LOCAL_VALIDATOR.md)
 
 ## Preflight
 

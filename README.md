@@ -129,9 +129,9 @@ exit status if the program stops before `HALT`. Its trace uses the
 binary code BOC and computes the testnet address from StateInit.
 
 The selected `MAX_STEPS_PER_ADVANCE` is **1**. The batch benchmark measured a
-worst-case **47,581 gas** for `V2Advance` in the Acton sandbox. Public v2
+worst-case **47,538 gas** for `V2Advance` in the Acton sandbox. Public v2
 testnet execution is pending. See the [v2 local release record](docs/v2/LOCAL_RELEASE.md),
-[batch-selection matrix](benchmarks/v2/batch-selection.json), and
+[native validator smoke test](docs/v2/LOCAL_VALIDATOR.md), [batch-selection matrix](benchmarks/v2/batch-selection.json), and
 [testnet validation ledger](docs/v2/TESTNET_VALIDATION.md).
 
 Additional design references:
