@@ -1,6 +1,7 @@
 import "@acton/emulation/network"
 import "@acton/emulation/testing"
 import "@acton/testing/expect"
+import "@acton/types/transaction"
 
 import "@contracts/TonolithCoreV2"
 import "@wrappers/TonolithCoreV2.gen"
@@ -1713,6 +1714,32 @@ get fun `test v2 YIELD reclaims a full inbox and preserves inputs for the next e
     ).toHaveSuccessfulTx<V2DeliverInput>();
     expect(core.getInboxSlotV2(2, 2, 1)).toEqual(0x107);
     expect(core.getInputCountV2()).toEqual(17);
+}
+
+get fun `test v2 YIELD preserves a full future inbox within its gas budget`() {
+    val deployer = testing.treasury("v2-future-inbox-gas").address;
+    var storage = makeV2StorageForTest(romWithFirstWordV2(0xF00B));
+    var initial = storage.core.load();
+    var queues = initial.queues.load();
+    var sequence: uint8 = 0;
+    repeat (16) {
+        queues.inboxRoot = v2AppendQueueRoot(
+            queues.inboxRoot,
+            inputRecordV2ForTest(1, 2, sequence, (sequence + 100) as uint256),
+        );
+        sequence += 1;
+    }
+    initial.queues = queues.toCell();
+    storage.core = initial.toCell();
+    val core = TonolithCoreV2.fromStorage(storage);
+    expect(core.deploy(deployer, { value: ton("1") })).toHaveSuccessfulDeploy({ to: core.address });
+
+    val result = advanceV2OnceForTest(core, deployer);
+    val tx = result.findTransaction<V2Advance>({ to: core.address, success: true })!;
+    expect(tx.getUsedGas()).toBeLess(60000);
+    expect(core.getEpochV2()).toEqual(1);
+    expect(core.getInboxCountV2()).toEqual(16);
+    expect(core.getInboxSlotV2(1, 2, 15)).toEqual(0x101);
 }
 
 get fun `test v2 inherited opcode families execute through the contract`() {
