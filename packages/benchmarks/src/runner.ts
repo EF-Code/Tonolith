@@ -35,6 +35,9 @@ export function makeBenchmarkArtifact(source: string, name: string, options: Omi
 }
 
 export function runArtifact(artifact: ArtifactBundle, maxInstructions = 10_000): BenchmarkResult {
+  if (!Number.isSafeInteger(maxInstructions) || maxInstructions < 1) {
+    throw new RangeError("instruction budget must be a positive safe integer");
+  }
   let state = initialState(artifact);
   let executedInstructions = 0;
   const outputs: number[] = [];
@@ -51,7 +54,17 @@ export function runArtifact(artifact: ArtifactBundle, maxInstructions = 10_000):
       maxInstructions: requestedSteps,
       maxOutputs: artifact.limits.maxOutputsPerAdvance,
     });
-    if (batch.executed === 0) break;
+    if (batch.executed === 0) {
+      frames.push({
+        index: frames.length,
+        coreId: artifact.manifest.coreId,
+        before: snapshot(beforeBatch),
+        after: snapshot(batch.state),
+        phase: "none",
+      });
+      state = batch.state;
+      break;
+    }
 
     // Reconstruct instruction-level frames independently for the visualizer,
     // while taking the accepted state and protocol counters from Advance.

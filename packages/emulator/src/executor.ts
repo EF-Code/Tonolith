@@ -301,7 +301,7 @@ export function advance(
     throw new V2ExecutionError("INVALID_STATUS", "a halted or faulted core cannot advance");
   }
   assertStepLimit(request.maxInstructions, state.config.maxStepsPerAdvance);
-  assertOutputLimit(request.maxOutputs, state.config.maxOutputRecords ?? MAX_OUTPUT_RECORDS);
+  assertOutputLimit(request.maxOutputs, MAX_OUTPUT_RECORDS);
 
   let current = cloneState(state);
   if (current.status === STATUS.waitingInput || current.status === STATUS.backpressured) {

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { makeBenchmarkArtifact, runArtifact, runTwoCorePipeline } from "../../packages/benchmarks/src/index.js";
+import { STATUS } from "../../packages/isa/src/constants.js";
 
 const compiler = { name: "tonolith-assembler", version: "2.0.0-test", gitCommit: "f".repeat(40), node: "v26.7.0" };
 const sameRunId = "aa".repeat(32);
@@ -25,6 +26,27 @@ test("v2 bounded checksum and cellular automaton terminate with deterministic ou
   assert.deepEqual(checksum.outputs, [5]);
   assert.equal(automaton.outputs.length, 1);
   assert.ok(automaton.executedInstructions > checksum.executedInstructions);
+});
+
+test("v2 local runs preserve an accepted batch that blocks without executing", () => {
+  const routes = [{ sourceCoreId: 0, sourcePort: 0, destinationCoreId: 1, destinationPort: 0, delay: 1, maxRecordsPerEpoch: 4 }];
+  const artifact = makeBenchmarkArtifact("LDI 7\nOUTP 0\nOUTP 0\nHALT\n", "backpressure", {
+    compiler,
+    routes,
+    limits: { maxOutputRecords: 1, maxOutputsPerAdvance: 2 },
+  });
+  const result = runArtifact(artifact);
+  const blocked = result.frames.at(-1);
+
+  assert.equal(result.executedInstructions, 2);
+  assert.deepEqual(result.outputs, [7]);
+  assert.equal(result.finalStatus, STATUS.backpressured);
+  assert.equal(result.frames.length, 3);
+  assert.equal(blocked?.instructionWord, undefined);
+  assert.equal(blocked?.before.instructionCount, blocked?.after.instructionCount);
+  assert.equal(blocked?.after.advanceCount, "3");
+  assert.equal(blocked?.after.stateHash, result.finalStateHash);
+  assert.throws(() => runArtifact(artifact, 0), /positive safe integer/);
 });
 
 test("two-core counter pipeline authenticates delivery, deduplicates through ACK, and preserves outputs", async () => {
