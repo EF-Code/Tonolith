@@ -1,6 +1,6 @@
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 
@@ -43,7 +43,9 @@ function parseCoverageReport(path: string): {
 
     for (const rawLine of readFileSync(path, "utf8").split("\n")) {
         if (rawLine.startsWith("File: ")) {
-            currentFile = rawLine.slice("File: ".length).trim();
+            const reportedFile = rawLine.slice("File: ".length).trim();
+            const projectFile = relative(projectRoot, resolve(projectRoot, reportedFile));
+            currentFile = projectFile.startsWith(`contracts${sep}`) ? projectFile : null;
             continue;
         }
         if (
