@@ -17,6 +17,15 @@ test("Node SDK loads and independently verifies a canonical artifact directory",
     assert.equal(loaded.manifest.staticCommitment, artifact.manifest.staticCommitment);
     assert.deepEqual(loaded.assembly.words, artifact.assembly.words);
     assert.deepEqual(Array.from(loaded.assembly.ram), Array.from(artifact.assembly.ram));
+
+    await writeFile(join(directory, "program.tasm"), "HALT\n", "utf8");
+    await assert.rejects(loadArtifactDirectory(directory), /program\.tasm does not match/);
+    await writeFile(join(directory, "program.tasm"), artifact.source, "utf8");
+
+    const assembly = JSON.parse(artifact.files["assembly.json"]!);
+    assembly.ram[0] = 256;
+    await writeFile(join(directory, "assembly.json"), JSON.stringify(assembly), "utf8");
+    await assert.rejects(loadArtifactDirectory(directory), /non-nibble/);
   } finally {
     await rm(directory, { recursive: true, force: true });
   }

@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { ABI_VERSION, ISA_VERSION, PROTOCOL_VERSION, RAM_NIBBLES, ROM_WORDS, SCHEMA_VERSION, WORD_BITS } from "../../isa/src/constants.js";
 import { assembleV2, type V2AssemblyResult } from "./assembler.js";
 import { deriveRunId, limitsHash, programId, protocolVersions, staticCommitment, type Hash256, type LimitsV2 } from "./commitments.js";
-import { normalizeRam, normalizeRom, ramRoot, ramRootCell, romRoot, romRootCell } from "./memory.js";
+import { ramRoot, ramRootCell, romRoot, romRootCell } from "./memory.js";
 import { normalizePeers, peerRoot, type PeerDescriptor } from "./peers.js";
 import { normalizeRoutes, routeRoot, type RouteDescriptor } from "./routes.js";
 
@@ -161,11 +161,17 @@ export function verifyArtifact(bundle: ArtifactBundle): ArtifactVerificationRepo
   if (manifest.isaVersion !== versions.isaVersion) errors.push("unsupported isaVersion");
   if (manifest.abiVersion !== versions.abiVersion) errors.push("unsupported abiVersion");
   if (manifest.protocolVersion !== versions.protocolVersion) errors.push("unsupported protocolVersion");
+  if (manifest.wordBits !== WORD_BITS || manifest.romWords !== ROM_WORDS || manifest.ramNibbles !== RAM_NIBBLES) {
+    errors.push("unsupported artifact memory layout");
+  }
   for (const field of ["runId", "runSalt", "romRoot", "initialRamRoot", "routeRoot", "peerRoot", "programId", "limitsHash", "staticCommitment", "sourceHash"] as const) {
     if (!/^[0-9a-f]{64}$/.test(manifest[field])) errors.push(`${field} is not canonical lowercase uint256 hex`);
   }
   if (manifest.coreId < 0 || manifest.coreId > 0xffff || !Number.isInteger(manifest.coreId)) errors.push("coreId is out of range");
   try {
+    const rebuilt = assembleV2(bundle.source, bundle.assembly.sourceMap[0]?.file);
+    if (rebuilt.canonicalSource !== bundle.assembly.canonicalSource) errors.push("program.tasm does not match canonical source");
+    if (canonicalJson(rebuilt) !== canonicalJson(bundle.assembly)) errors.push("assembly does not match reassembled program.tasm");
     const computedRomRoot = romRoot(bundle.assembly.words);
     const computedRamRoot = ramRoot(bundle.assembly.ram);
     const computedRouteRoot = routeRoot(bundle.routes);
@@ -204,7 +210,7 @@ export function verifyArtifact(bundle: ArtifactBundle): ArtifactVerificationRepo
       limitsHash: computedLimitsHash,
       staticCommitment: computedStatic,
       derivedRunId: computedRunId,
-      sourceHash: sha256(bundle.assembly.canonicalSource),
+      sourceHash: sha256(rebuilt.canonicalSource),
     };
     computedValues = computed;
     for (const [field, value] of Object.entries(computed)) {
@@ -213,8 +219,7 @@ export function verifyArtifact(bundle: ArtifactBundle): ArtifactVerificationRepo
       // not reject a valid externally supplied run ID merely because it does
       // not equal the single-core derivation.
       if (field === "derivedRunId") continue;
-      const manifestField = field === "derivedRunId" ? "runId" : field;
-      if (manifest[manifestField as keyof ArtifactManifestV2] !== value) errors.push(`${manifestField} does not match recomputed commitment`);
+      if (manifest[field as keyof ArtifactManifestV2] !== value) errors.push(`${field} does not match recomputed commitment`);
     }
     if (manifest.entryPc !== bundle.assembly.entryPc) errors.push("entryPc does not match assembly");
     validateCompiler(manifest.compiler);

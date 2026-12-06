@@ -60,6 +60,9 @@ function finishBundle(files: Record<string, string>): ArtifactBundle {
   const limits = parseJson<LimitsV2>(files["limits.json"], "limits.json");
   const routes = normalizeRoutes(parseJson<RouteDescriptor[]>(files["routes.json"], "routes.json"));
   const peers = normalizePeers(parseJson<PeerDescriptor[]>(files["peers.json"], "peers.json"));
+  if (assemblyJson.ram.some((nibble) => !Number.isInteger(nibble) || nibble < 0 || nibble > 15)) {
+    throw new Error("assembly.json RAM contains a non-nibble value");
+  }
   const assembly: V2AssemblyResult = {
     words: [...assemblyJson.words],
     ram: Uint8Array.from(assemblyJson.ram),
