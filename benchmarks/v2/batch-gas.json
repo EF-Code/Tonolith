@@ -1,5 +1,5 @@
 {
-  "timestamp": 1787001918,
+  "timestamp": 1796585963,
   "opcodes": {
     "V2DispatchOutput": {
       "min_gas": 10815,
@@ -12,67 +12,67 @@
     },
     "V2Advance": {
       "min_gas": 13315,
-      "max_gas": 47182,
-      "avg_gas": 29288,
+      "max_gas": 47581,
+      "avg_gas": 29774,
       "samples": 84,
       "all_values": [
-        28614,
-        26201,
-        46612,
-        32229,
-        29167,
-        29674,
-        29027,
-        25504,
-        27631,
-        29167,
-        29674,
-        29027,
-        32229,
-        26201,
-        26201,
-        26201,
-        26219,
-        26201,
-        26201,
-        26325,
-        26389,
-        26389,
-        25504,
-        26201,
-        26927,
-        27708,
-        27719,
-        27897,
-        27789,
-        27907,
-        27977,
-        28055,
-        28403,
-        30385,
-        26734,
-        26987,
-        26961,
-        27075,
-        27049,
-        29744,
-        29914,
-        29620,
-        29664,
-        29508,
-        28694,
-        28614,
-        27719,
-        27897,
-        27719,
-        27789,
-        26201,
-        26927,
-        28591,
-        30811,
-        26734,
-        26987,
-        27075,
+        29145,
+        26732,
+        47011,
+        32760,
+        29698,
+        30165,
+        29518,
+        26035,
+        28162,
+        29698,
+        30165,
+        29518,
+        32760,
+        26732,
+        26732,
+        26732,
+        26750,
+        26732,
+        26732,
+        26856,
+        26920,
+        26920,
+        26035,
+        26732,
+        27458,
+        28239,
+        28250,
+        28428,
+        28320,
+        28438,
+        28508,
+        28586,
+        28934,
+        30916,
+        27265,
+        27518,
+        27492,
+        27606,
+        27580,
+        30275,
+        30445,
+        30151,
+        30195,
+        30039,
+        29225,
+        29145,
+        28250,
+        28428,
+        28250,
+        28320,
+        26732,
+        27458,
+        29122,
+        31342,
+        27265,
+        27518,
+        27606,
         13315,
         13315,
         13567,
@@ -80,26 +80,26 @@
         13905,
         13905,
         14619,
-        28527,
-        28591,
-        25504,
-        46726,
-        46919,
-        47094,
-        47164,
-        46744,
-        46937,
-        47112,
-        47182,
-        46734,
-        46927,
-        25504,
-        25504,
-        29332,
-        26201,
-        26389,
+        29058,
+        29122,
+        26035,
+        47125,
+        47318,
+        47493,
+        47563,
+        47143,
+        47336,
+        47511,
+        47581,
+        47133,
+        47326,
+        26035,
+        26035,
+        32103,
+        26732,
+        26920,
         23663,
-        46612
+        47011
       ]
     },
     "V2DeliverInput": {
@@ -120,19 +120,19 @@
       "test_name": "test v2 grouped architectural stop paths",
       "trace_name": "Trace 6",
       "tx_count": 2,
-      "total_gas_used": 26510,
-      "total_gas_fees": 1767335,
+      "total_gas_used": 27041,
+      "total_gas_fees": 1802735,
       "total_forward_fees": 124981,
-      "total_fees": 1966424
+      "total_fees": 2001824
     },
     "test v2 grouped ROM and ISA boundaries::trace#36": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 36",
       "tx_count": 2,
-      "total_gas_used": 28216,
-      "total_gas_fees": 1881069,
+      "total_gas_used": 28747,
+      "total_gas_fees": 1916469,
       "total_forward_fees": 124981,
-      "total_fees": 2080158
+      "total_fees": 2115558
     },
     "test v2 grouped ROM and ISA boundaries::trace#39": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -140,17 +140,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#81": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 81",
       "tx_count": 2,
-      "total_gas_used": 27236,
-      "total_gas_fees": 1815735,
+      "total_gas_used": 27767,
+      "total_gas_fees": 1851135,
       "total_forward_fees": 124981,
-      "total_fees": 2014824
+      "total_fees": 2050224
     },
     "test v2 grouped ROM and ISA boundaries::trace#8": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -158,7 +158,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4290567,
+      "total_forward_fees": 4327724,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#109": {
@@ -167,7 +167,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4129855,
+      "total_forward_fees": 4167011,
       "total_fees": 70068
     },
     "test v2 grouped execution and memory boundaries::trace#9": {
@@ -176,7 +176,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4386701,
+      "total_forward_fees": 4423858,
       "total_fees": 70068
     },
     "test v2 grouped execution and memory boundaries::trace#11": {
@@ -185,7 +185,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4426168,
+      "total_forward_fees": 4463325,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#1": {
@@ -201,10 +201,10 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 13",
       "tx_count": 2,
-      "total_gas_used": 26510,
-      "total_gas_fees": 1767335,
+      "total_gas_used": 27041,
+      "total_gas_fees": 1802735,
       "total_forward_fees": 124981,
-      "total_fees": 1966424
+      "total_fees": 2001824
     },
     "test v2 architectural stop reason events::trace#2": {
       "test_name": "test v2 architectural stop reason events",
@@ -212,17 +212,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4077944,
+      "total_forward_fees": 4115099,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#77": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 77",
       "tx_count": 2,
-      "total_gas_used": 28098,
-      "total_gas_fees": 1873202,
+      "total_gas_used": 28629,
+      "total_gas_fees": 1908602,
       "total_forward_fees": 124981,
-      "total_fees": 2072291
+      "total_fees": 2107691
     },
     "test v2 grouped ROM and ISA boundaries::trace#82": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -230,7 +230,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4129855,
+      "total_forward_fees": 4167011,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#86": {
@@ -239,26 +239,26 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#11": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 11",
       "tx_count": 2,
-      "total_gas_used": 26510,
-      "total_gas_fees": 1767335,
+      "total_gas_used": 27041,
+      "total_gas_fees": 1802735,
       "total_forward_fees": 124981,
-      "total_fees": 1966424
+      "total_fees": 2001824
     },
     "test v2 grouped ROM and ISA boundaries::trace#44": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 44",
       "tx_count": 2,
-      "total_gas_used": 30694,
-      "total_gas_fees": 2046269,
+      "total_gas_used": 31225,
+      "total_gas_fees": 2081669,
       "total_forward_fees": 124981,
-      "total_fees": 2245358
+      "total_fees": 2280758
     },
     "test v2 grouped ROM and ISA boundaries::trace#64": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -266,17 +266,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#91": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 91",
       "tx_count": 2,
-      "total_gas_used": 27384,
-      "total_gas_fees": 1825602,
+      "total_gas_used": 27915,
+      "total_gas_fees": 1861002,
       "total_forward_fees": 124981,
-      "total_fees": 2024691
+      "total_fees": 2060091
     },
     "test v2 architectural stop reason events::trace#11": {
       "test_name": "test v2 architectural stop reason events",
@@ -284,17 +284,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#5": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 5",
       "tx_count": 2,
-      "total_gas_used": 26510,
-      "total_gas_fees": 1767335,
+      "total_gas_used": 27041,
+      "total_gas_fees": 1802735,
       "total_forward_fees": 124981,
-      "total_fees": 1966424
+      "total_fees": 2001824
     },
     "test v2 grouped ROM and ISA boundaries::trace#90": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -302,7 +302,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped architectural stop paths::trace#19": {
@@ -311,26 +311,26 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4167189,
+      "total_forward_fees": 4204345,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#26": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 26",
       "tx_count": 2,
-      "total_gas_used": 27236,
-      "total_gas_fees": 1815735,
+      "total_gas_used": 27767,
+      "total_gas_fees": 1851135,
       "total_forward_fees": 124981,
-      "total_fees": 2014824
+      "total_fees": 2050224
     },
     "test v2 grouped architectural stop paths::trace#20": {
       "test_name": "test v2 grouped architectural stop paths",
       "trace_name": "Trace 20",
       "tx_count": 2,
-      "total_gas_used": 29336,
-      "total_gas_fees": 1955735,
+      "total_gas_used": 29827,
+      "total_gas_fees": 1988469,
       "total_forward_fees": 124981,
-      "total_fees": 2154824
+      "total_fees": 2187558
     },
     "test v2 grouped architectural stop paths::trace#11": {
       "test_name": "test v2 grouped architectural stop paths",
@@ -338,7 +338,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped execution and memory boundaries::trace#4": {
@@ -354,19 +354,19 @@
       "test_name": "test v2 grouped architectural stop paths",
       "trace_name": "Trace 14",
       "tx_count": 2,
-      "total_gas_used": 29476,
-      "total_gas_fees": 1965069,
+      "total_gas_used": 30007,
+      "total_gas_fees": 2000469,
       "total_forward_fees": 124981,
-      "total_fees": 2164158
+      "total_fees": 2199558
     },
     "test v2 grouped execution and memory boundaries::trace#6": {
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 6",
       "tx_count": 2,
-      "total_gas_used": 47035,
-      "total_gas_fees": 3135669,
+      "total_gas_used": 47434,
+      "total_gas_fees": 3162269,
       "total_forward_fees": 124981,
-      "total_fees": 3474492
+      "total_fees": 3501092
     },
     "test v2 grouped execution and memory boundaries::trace#7": {
       "test_name": "test v2 grouped execution and memory boundaries",
@@ -374,7 +374,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4347234,
+      "total_forward_fees": 4384391,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#104": {
@@ -383,17 +383,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#32": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 32",
       "tx_count": 2,
-      "total_gas_used": 28206,
-      "total_gas_fees": 1880402,
+      "total_gas_used": 28737,
+      "total_gas_fees": 1915802,
       "total_forward_fees": 124981,
-      "total_fees": 2079491
+      "total_fees": 2114891
     },
     "test v2 grouped ROM and ISA boundaries::trace#68": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -401,7 +401,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped execution and memory boundaries::trace#31": {
@@ -417,10 +417,10 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 85",
       "tx_count": 2,
-      "total_gas_used": 31120,
-      "total_gas_fees": 2074669,
+      "total_gas_used": 31651,
+      "total_gas_fees": 2110069,
       "total_forward_fees": 124981,
-      "total_fees": 2273758
+      "total_fees": 2309158
     },
     "test v2 grouped ROM and ISA boundaries::trace#23": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -428,7 +428,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#60": {
@@ -437,35 +437,35 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 architectural stop reason events::trace#6": {
       "test_name": "test v2 architectural stop reason events",
       "trace_name": "Trace 6",
       "tx_count": 2,
-      "total_gas_used": 27940,
-      "total_gas_fees": 1862669,
+      "total_gas_used": 28471,
+      "total_gas_fees": 1898069,
       "total_forward_fees": 124981,
-      "total_fees": 2061758
+      "total_fees": 2097158
     },
     "test v2 grouped ROM and ISA boundaries::trace#30": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 30",
       "tx_count": 2,
-      "total_gas_used": 28028,
-      "total_gas_fees": 1868535,
+      "total_gas_used": 28559,
+      "total_gas_fees": 1903935,
       "total_forward_fees": 124981,
-      "total_fees": 2067624
+      "total_fees": 2103024
     },
     "test v2 grouped architectural stop paths::trace#9": {
       "test_name": "test v2 grouped architectural stop paths",
       "trace_name": "Trace 9",
       "tx_count": 2,
-      "total_gas_used": 46921,
-      "total_gas_fees": 3128069,
+      "total_gas_used": 47320,
+      "total_gas_fees": 3154669,
       "total_forward_fees": 124981,
-      "total_fees": 3466892
+      "total_fees": 3493492
     },
     "test v2 grouped execution and memory boundaries::trace#21": {
       "test_name": "test v2 grouped execution and memory boundaries",
@@ -473,7 +473,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4628081,
+      "total_forward_fees": 4665237,
       "total_fees": 70068
     },
     "test v2 grouped execution and memory boundaries::trace#32": {
@@ -482,7 +482,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped route and delivery guards::trace#4": {
@@ -500,7 +500,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4163766,
+      "total_forward_fees": 4200923,
       "total_fees": 70068
     },
     "test v2 grouped route and delivery guards::trace#17": {
@@ -516,28 +516,28 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 108",
       "tx_count": 2,
-      "total_gas_used": 28836,
-      "total_gas_fees": 1922402,
+      "total_gas_used": 29367,
+      "total_gas_fees": 1957802,
       "total_forward_fees": 124981,
-      "total_fees": 2121491
+      "total_fees": 2156891
     },
     "test v2 grouped architectural stop paths::trace#17": {
       "test_name": "test v2 grouped architectural stop paths",
       "trace_name": "Trace 17",
       "tx_count": 2,
-      "total_gas_used": 29983,
-      "total_gas_fees": 1998869,
+      "total_gas_used": 30474,
+      "total_gas_fees": 2031602,
       "total_forward_fees": 124981,
-      "total_fees": 2197958
+      "total_fees": 2230691
     },
     "test v2 grouped ROM and ISA boundaries::trace#67": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 67",
       "tx_count": 2,
-      "total_gas_used": 29003,
-      "total_gas_fees": 1933535,
+      "total_gas_used": 29534,
+      "total_gas_fees": 1968935,
       "total_forward_fees": 124981,
-      "total_fees": 2132624
+      "total_fees": 2168024
     },
     "test v2 grouped architectural stop paths::trace#1": {
       "test_name": "test v2 grouped architectural stop paths",
@@ -554,17 +554,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#28": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 28",
       "tx_count": 2,
-      "total_gas_used": 28017,
-      "total_gas_fees": 1867802,
+      "total_gas_used": 28548,
+      "total_gas_fees": 1903202,
       "total_forward_fees": 124981,
-      "total_fees": 2066891
+      "total_fees": 2102291
     },
     "test v2 architectural stop reason events::trace#16": {
       "test_name": "test v2 architectural stop reason events",
@@ -597,10 +597,10 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 79",
       "tx_count": 2,
-      "total_gas_used": 26510,
-      "total_gas_fees": 1767335,
+      "total_gas_used": 27041,
+      "total_gas_fees": 1802735,
       "total_forward_fees": 124981,
-      "total_fees": 1966424
+      "total_fees": 2001824
     },
     "test v2 grouped architectural stop paths::trace#8": {
       "test_name": "test v2 grouped architectural stop paths",
@@ -608,7 +608,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4136077,
+      "total_forward_fees": 4173233,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#95": {
@@ -624,10 +624,10 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 46",
       "tx_count": 2,
-      "total_gas_used": 27043,
-      "total_gas_fees": 1802869,
+      "total_gas_used": 27574,
+      "total_gas_fees": 1838269,
       "total_forward_fees": 124981,
-      "total_fees": 2001958
+      "total_fees": 2037358
     },
     "test v2 grouped ROM and ISA boundaries::trace#72": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -635,7 +635,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 architectural stop reason events::trace#7": {
@@ -653,17 +653,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4290567,
+      "total_forward_fees": 4327724,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#61": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 61",
       "tx_count": 2,
-      "total_gas_used": 29929,
-      "total_gas_fees": 1995269,
+      "total_gas_used": 30460,
+      "total_gas_fees": 2030669,
       "total_forward_fees": 124981,
-      "total_fees": 2194358
+      "total_fees": 2229758
     },
     "test v2 grouped ROM and ISA boundaries::trace#97": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -687,10 +687,10 @@
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 3",
       "tx_count": 2,
-      "total_gas_used": 25813,
-      "total_gas_fees": 1720869,
+      "total_gas_used": 26344,
+      "total_gas_fees": 1756269,
       "total_forward_fees": 124981,
-      "total_fees": 1919958
+      "total_fees": 1955358
     },
     "test v2 grouped ROM and ISA boundaries::trace#55": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -707,7 +707,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped execution and memory boundaries::trace#37": {
@@ -725,7 +725,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4129855,
+      "total_forward_fees": 4167011,
       "total_fees": 70068
     },
     "test v2 grouped route and delivery guards::trace#11": {
@@ -734,17 +734,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4163766,
+      "total_forward_fees": 4200923,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#15": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 15",
       "tx_count": 2,
-      "total_gas_used": 26634,
-      "total_gas_fees": 1775602,
+      "total_gas_used": 27165,
+      "total_gas_fees": 1811002,
       "total_forward_fees": 124981,
-      "total_fees": 1974691
+      "total_fees": 2010091
     },
     "test v2 grouped architectural stop paths::trace#16": {
       "test_name": "test v2 grouped architectural stop paths",
@@ -752,7 +752,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 architectural stop reason events::trace#10": {
@@ -768,10 +768,10 @@
       "test_name": "test v2 grouped architectural stop paths",
       "trace_name": "Trace 3",
       "tx_count": 2,
-      "total_gas_used": 28923,
-      "total_gas_fees": 1928202,
+      "total_gas_used": 29454,
+      "total_gas_fees": 1963602,
       "total_forward_fees": 124981,
-      "total_fees": 2127291
+      "total_fees": 2162691
     },
     "test v2 grouped execution and memory boundaries::trace#23": {
       "test_name": "test v2 grouped execution and memory boundaries",
@@ -779,7 +779,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4672126,
+      "total_forward_fees": 4709282,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#29": {
@@ -788,17 +788,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#50": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 50",
       "tx_count": 2,
-      "total_gas_used": 27270,
-      "total_gas_fees": 1818002,
+      "total_gas_used": 27801,
+      "total_gas_fees": 1853402,
       "total_forward_fees": 124981,
-      "total_fees": 2017091
+      "total_fees": 2052491
     },
     "test v2 grouped architectural stop paths::trace#18": {
       "test_name": "test v2 grouped architectural stop paths",
@@ -822,19 +822,19 @@
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 14",
       "tx_count": 2,
-      "total_gas_used": 47053,
-      "total_gas_fees": 3136869,
+      "total_gas_used": 47452,
+      "total_gas_fees": 3163469,
       "total_forward_fees": 124981,
-      "total_fees": 3475692
+      "total_fees": 3502292
     },
     "test v2 grouped ROM and ISA boundaries::trace#110": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 110",
       "tx_count": 2,
-      "total_gas_used": 28900,
-      "total_gas_fees": 1926669,
+      "total_gas_used": 29431,
+      "total_gas_fees": 1962069,
       "total_forward_fees": 124981,
-      "total_fees": 2125758
+      "total_fees": 2161158
     },
     "test v2 grouped execution and memory boundaries::trace#13": {
       "test_name": "test v2 grouped execution and memory boundaries",
@@ -842,7 +842,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4465635,
+      "total_forward_fees": 4502792,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#49": {
@@ -851,7 +851,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#62": {
@@ -860,7 +860,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#78": {
@@ -869,7 +869,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#43": {
@@ -878,7 +878,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#51": {
@@ -887,26 +887,26 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#89": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 89",
       "tx_count": 2,
-      "total_gas_used": 27296,
-      "total_gas_fees": 1819735,
+      "total_gas_used": 27827,
+      "total_gas_fees": 1855135,
       "total_forward_fees": 124981,
-      "total_fees": 2018824
+      "total_fees": 2054224
     },
     "test v2 grouped execution and memory boundaries::trace#10": {
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 10",
       "tx_count": 2,
-      "total_gas_used": 47403,
-      "total_gas_fees": 3160202,
+      "total_gas_used": 47802,
+      "total_gas_fees": 3186802,
       "total_forward_fees": 124981,
-      "total_fees": 3499025
+      "total_fees": 3525625
     },
     "test v2 grouped execution and memory boundaries::trace#2": {
       "test_name": "test v2 grouped execution and memory boundaries",
@@ -914,7 +914,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4077944,
+      "total_forward_fees": 4115099,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#6": {
@@ -923,7 +923,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4290567,
+      "total_forward_fees": 4327724,
       "total_fees": 70068
     },
     "test v2 grouped execution and memory boundaries::trace#34": {
@@ -939,10 +939,10 @@
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 36",
       "tx_count": 2,
-      "total_gas_used": 26510,
-      "total_gas_fees": 1767335,
+      "total_gas_used": 27041,
+      "total_gas_fees": 1802735,
       "total_forward_fees": 124981,
-      "total_fees": 1966424
+      "total_fees": 2001824
     },
     "test v2 grouped ROM and ISA boundaries::trace#25": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -950,7 +950,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#88": {
@@ -959,7 +959,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped route and delivery guards::trace#3": {
@@ -977,7 +977,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4290567,
+      "total_forward_fees": 4327724,
       "total_fees": 70068
     },
     "test v2 grouped route and delivery guards::trace#1": {
@@ -993,28 +993,28 @@
       "test_name": "test v2 grouped route and delivery guards",
       "trace_name": "Trace 16",
       "tx_count": 2,
-      "total_gas_used": 46921,
-      "total_gas_fees": 3128069,
+      "total_gas_used": 47320,
+      "total_gas_fees": 3154669,
       "total_forward_fees": 124981,
-      "total_fees": 3466892
+      "total_fees": 3493492
     },
     "test v2 grouped ROM and ISA boundaries::trace#54": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 54",
       "tx_count": 2,
-      "total_gas_used": 27358,
-      "total_gas_fees": 1823869,
+      "total_gas_used": 27889,
+      "total_gas_fees": 1859269,
       "total_forward_fees": 124981,
-      "total_fees": 2022958
+      "total_fees": 2058358
     },
     "test v2 grouped ROM and ISA boundaries::trace#75": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 75",
       "tx_count": 2,
-      "total_gas_used": 28028,
-      "total_gas_fees": 1868535,
+      "total_gas_used": 28559,
+      "total_gas_fees": 1903935,
       "total_forward_fees": 124981,
-      "total_fees": 2067624
+      "total_fees": 2103024
     },
     "test v2 grouped ROM and ISA boundaries::trace#92": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -1022,17 +1022,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#24": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 24",
       "tx_count": 2,
-      "total_gas_used": 26510,
-      "total_gas_fees": 1767335,
+      "total_gas_used": 27041,
+      "total_gas_fees": 1802735,
       "total_forward_fees": 124981,
-      "total_fees": 1966424
+      "total_fees": 2001824
     },
     "test v2 grouped ROM and ISA boundaries::trace#41": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -1040,17 +1040,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4129855,
+      "total_forward_fees": 4167011,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#52": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 52",
       "tx_count": 2,
-      "total_gas_used": 27384,
-      "total_gas_fees": 1825602,
+      "total_gas_used": 27915,
+      "total_gas_fees": 1861002,
       "total_forward_fees": 124981,
-      "total_fees": 2024691
+      "total_fees": 2060091
     },
     "test v2 architectural stop reason events::trace#17": {
       "test_name": "test v2 architectural stop reason events",
@@ -1058,7 +1058,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#70": {
@@ -1067,7 +1067,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped architectural stop paths::trace#15": {
@@ -1083,10 +1083,10 @@
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 16",
       "tx_count": 2,
-      "total_gas_used": 47246,
-      "total_gas_fees": 3149735,
+      "total_gas_used": 47645,
+      "total_gas_fees": 3176335,
       "total_forward_fees": 124981,
-      "total_fees": 3488558
+      "total_fees": 3515158
     },
     "test v2 grouped execution and memory boundaries::trace#25": {
       "test_name": "test v2 grouped execution and memory boundaries",
@@ -1110,19 +1110,19 @@
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 24",
       "tx_count": 2,
-      "total_gas_used": 47236,
-      "total_gas_fees": 3149069,
+      "total_gas_used": 47635,
+      "total_gas_fees": 3175669,
       "total_forward_fees": 124981,
-      "total_fees": 3487892
+      "total_fees": 3514492
     },
     "test v2 grouped execution and memory boundaries::trace#33": {
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 33",
       "tx_count": 2,
-      "total_gas_used": 29641,
-      "total_gas_fees": 1976069,
+      "total_gas_used": 32412,
+      "total_gas_fees": 2160802,
       "total_forward_fees": 124981,
-      "total_fees": 2175158
+      "total_fees": 2484692
     },
     "test v2 grouped route and delivery guards::trace#5": {
       "test_name": "test v2 grouped route and delivery guards",
@@ -1130,17 +1130,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4163766,
+      "total_forward_fees": 4200923,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#63": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 63",
       "tx_count": 2,
-      "total_gas_used": 29973,
-      "total_gas_fees": 1998202,
+      "total_gas_used": 30504,
+      "total_gas_fees": 2033602,
       "total_forward_fees": 124981,
-      "total_fees": 2197291
+      "total_fees": 2232691
     },
     "test v2 grouped ROM and ISA boundaries::trace#14": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -1148,17 +1148,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4290567,
+      "total_forward_fees": 4327724,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#83": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 83",
       "tx_count": 2,
-      "total_gas_used": 28900,
-      "total_gas_fees": 1926669,
+      "total_gas_used": 29431,
+      "total_gas_fees": 1962069,
       "total_forward_fees": 124981,
-      "total_fees": 2125758
+      "total_fees": 2161158
     },
     "test v2 grouped ROM and ISA boundaries::trace#84": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -1166,26 +1166,26 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#71": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 71",
       "tx_count": 2,
-      "total_gas_used": 28028,
-      "total_gas_fees": 1868535,
+      "total_gas_used": 28559,
+      "total_gas_fees": 1903935,
       "total_forward_fees": 124981,
-      "total_fees": 2067626
+      "total_fees": 2103024
     },
     "test v2 grouped execution and memory boundaries::trace#30": {
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 30",
       "tx_count": 2,
-      "total_gas_used": 25813,
-      "total_gas_fees": 1720869,
+      "total_gas_used": 26344,
+      "total_gas_fees": 1756269,
       "total_forward_fees": 124981,
-      "total_fees": 1919958
+      "total_fees": 1955358
     },
     "test v2 grouped ROM and ISA boundaries::trace#66": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -1193,7 +1193,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped architectural stop paths::trace#4": {
@@ -1220,7 +1220,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4588614,
+      "total_forward_fees": 4625770,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#106": {
@@ -1245,10 +1245,10 @@
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 39",
       "tx_count": 2,
-      "total_gas_used": 26698,
-      "total_gas_fees": 1779869,
+      "total_gas_used": 27229,
+      "total_gas_fees": 1815269,
       "total_forward_fees": 124981,
-      "total_fees": 1978958
+      "total_fees": 2014358
     },
     "test v2 grouped route and delivery guards::trace#2": {
       "test_name": "test v2 grouped route and delivery guards",
@@ -1256,7 +1256,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4136077,
+      "total_forward_fees": 4173233,
       "total_fees": 70068
     },
     "test v2 grouped route and delivery guards::trace#8": {
@@ -1274,7 +1274,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 architectural stop reason events::trace#8": {
@@ -1283,26 +1283,26 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 architectural stop reason events::trace#15": {
       "test_name": "test v2 architectural stop reason events",
       "trace_name": "Trace 15",
       "tx_count": 2,
-      "total_gas_used": 29336,
-      "total_gas_fees": 1955735,
+      "total_gas_used": 29827,
+      "total_gas_fees": 1988469,
       "total_forward_fees": 124981,
-      "total_fees": 2154824
+      "total_fees": 2187558
     },
     "test v2 grouped ROM and ISA boundaries::trace#38": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 38",
       "tx_count": 2,
-      "total_gas_used": 28286,
-      "total_gas_fees": 1885735,
+      "total_gas_used": 28817,
+      "total_gas_fees": 1921135,
       "total_forward_fees": 124981,
-      "total_fees": 2084824
+      "total_fees": 2120224
     },
     "test v2 grouped ROM and ISA boundaries::trace#12": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -1310,7 +1310,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4290567,
+      "total_forward_fees": 4327724,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#105": {
@@ -1337,7 +1337,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#102": {
@@ -1346,17 +1346,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped execution and memory boundaries::trace#8": {
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 8",
       "tx_count": 2,
-      "total_gas_used": 47228,
-      "total_gas_fees": 3148535,
+      "total_gas_used": 47627,
+      "total_gas_fees": 3175135,
       "total_forward_fees": 124981,
-      "total_fees": 3487358
+      "total_fees": 3513958
     },
     "test v2 grouped execution and memory boundaries::trace#15": {
       "test_name": "test v2 grouped execution and memory boundaries",
@@ -1364,7 +1364,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4509680,
+      "total_forward_fees": 4546836,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#56": {
@@ -1373,26 +1373,26 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 architectural stop reason events::trace#9": {
       "test_name": "test v2 architectural stop reason events",
       "trace_name": "Trace 9",
       "tx_count": 2,
-      "total_gas_used": 29476,
-      "total_gas_fees": 1965069,
+      "total_gas_used": 30007,
+      "total_gas_fees": 2000469,
       "total_forward_fees": 124981,
-      "total_fees": 2164158
+      "total_fees": 2199558
     },
     "test v2 grouped execution and memory boundaries::trace#20": {
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 20",
       "tx_count": 2,
-      "total_gas_used": 47491,
-      "total_gas_fees": 3166069,
+      "total_gas_used": 47890,
+      "total_gas_fees": 3192669,
       "total_forward_fees": 124981,
-      "total_fees": 3504892
+      "total_fees": 3531492
     },
     "test v2 grouped ROM and ISA boundaries::trace#98": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -1400,7 +1400,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped architectural stop paths::trace#2": {
@@ -1409,26 +1409,26 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped execution and memory boundaries::trace#18": {
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 18",
       "tx_count": 2,
-      "total_gas_used": 47421,
-      "total_gas_fees": 3161402,
+      "total_gas_used": 47820,
+      "total_gas_fees": 3188002,
       "total_forward_fees": 124981,
-      "total_fees": 3500225
+      "total_fees": 3526825
     },
     "test v2 architectural stop reason events::trace#12": {
       "test_name": "test v2 architectural stop reason events",
       "trace_name": "Trace 12",
       "tx_count": 2,
-      "total_gas_used": 29983,
-      "total_gas_fees": 1998869,
+      "total_gas_used": 30474,
+      "total_gas_fees": 2031602,
       "total_forward_fees": 124981,
-      "total_fees": 2197958
+      "total_fees": 2230691
     },
     "test v2 grouped ROM and ISA boundaries::trace#35": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -1436,7 +1436,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#47": {
@@ -1445,7 +1445,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped execution and memory boundaries::trace#26": {
@@ -1454,7 +1454,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4077944,
+      "total_forward_fees": 4115099,
       "total_fees": 70068
     },
     "test v2 grouped execution and memory boundaries::trace#29": {
@@ -1463,7 +1463,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#33": {
@@ -1472,7 +1472,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped execution and memory boundaries::trace#38": {
@@ -1481,7 +1481,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped execution and memory boundaries::trace#28": {
@@ -1497,10 +1497,10 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 3",
       "tx_count": 2,
-      "total_gas_used": 26510,
-      "total_gas_fees": 1767335,
+      "total_gas_used": 27041,
+      "total_gas_fees": 1802735,
       "total_forward_fees": 124981,
-      "total_fees": 1966424
+      "total_fees": 2001824
     },
     "test v2 grouped ROM and ISA boundaries::trace#99": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -1515,28 +1515,28 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 17",
       "tx_count": 2,
-      "total_gas_used": 26698,
-      "total_gas_fees": 1779869,
+      "total_gas_used": 27229,
+      "total_gas_fees": 1815269,
       "total_forward_fees": 124981,
-      "total_fees": 1978958
+      "total_fees": 2014358
     },
     "test v2 grouped ROM and ISA boundaries::trace#73": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 73",
       "tx_count": 2,
-      "total_gas_used": 28206,
-      "total_gas_fees": 1880402,
+      "total_gas_used": 28737,
+      "total_gas_fees": 1915802,
       "total_forward_fees": 124981,
-      "total_fees": 2079491
+      "total_fees": 2114891
     },
     "test v2 grouped ROM and ISA boundaries::trace#48": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 48",
       "tx_count": 2,
-      "total_gas_used": 27296,
-      "total_gas_fees": 1819735,
+      "total_gas_used": 27827,
+      "total_gas_fees": 1855135,
       "total_forward_fees": 124981,
-      "total_fees": 2018824
+      "total_fees": 2054224
     },
     "test v2 grouped ROM and ISA boundaries::trace#100": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -1544,7 +1544,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped architectural stop paths::trace#7": {
@@ -1571,7 +1571,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped execution and memory boundaries::trace#35": {
@@ -1580,26 +1580,26 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#9": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 9",
       "tx_count": 2,
-      "total_gas_used": 26528,
-      "total_gas_fees": 1768535,
+      "total_gas_used": 27059,
+      "total_gas_fees": 1803935,
       "total_forward_fees": 124981,
-      "total_fees": 1967624
+      "total_fees": 2003024
     },
     "test v2 grouped ROM and ISA boundaries::trace#19": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 19",
       "tx_count": 2,
-      "total_gas_used": 26698,
-      "total_gas_fees": 1779869,
+      "total_gas_used": 27229,
+      "total_gas_fees": 1815269,
       "total_forward_fees": 124981,
-      "total_fees": 1978958
+      "total_fees": 2014358
     },
     "test v2 grouped ROM and ISA boundaries::trace#21": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -1607,17 +1607,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4077944,
+      "total_forward_fees": 4115099,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#22": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 22",
       "tx_count": 2,
-      "total_gas_used": 25813,
-      "total_gas_fees": 1720869,
+      "total_gas_used": 26344,
+      "total_gas_fees": 1756269,
       "total_forward_fees": 124981,
-      "total_fees": 1919958
+      "total_fees": 1955358
     },
     "test v2 grouped ROM and ISA boundaries::trace#27": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -1625,17 +1625,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#57": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 57",
       "tx_count": 2,
-      "total_gas_used": 30053,
-      "total_gas_fees": 2003535,
+      "total_gas_used": 30584,
+      "total_gas_fees": 2038935,
       "total_forward_fees": 124981,
-      "total_fees": 2202624
+      "total_fees": 2238024
     },
     "test v2 grouped ROM and ISA boundaries::trace#74": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -1643,7 +1643,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#31": {
@@ -1652,17 +1652,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#87": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 87",
       "tx_count": 2,
-      "total_gas_used": 27043,
-      "total_gas_fees": 1802869,
+      "total_gas_used": 27574,
+      "total_gas_fees": 1838269,
       "total_forward_fees": 124981,
-      "total_fees": 2001958
+      "total_fees": 2037358
     },
     "test v2 grouped route and delivery guards::trace#12": {
       "test_name": "test v2 grouped route and delivery guards",
@@ -1679,7 +1679,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4290567,
+      "total_forward_fees": 4327724,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#76": {
@@ -1688,35 +1688,35 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 architectural stop reason events::trace#3": {
       "test_name": "test v2 architectural stop reason events",
       "trace_name": "Trace 3",
       "tx_count": 2,
-      "total_gas_used": 25813,
-      "total_gas_fees": 1720869,
+      "total_gas_used": 26344,
+      "total_gas_fees": 1756269,
       "total_forward_fees": 124981,
-      "total_fees": 1919958
+      "total_fees": 1955358
     },
     "test v2 grouped ROM and ISA boundaries::trace#65": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 65",
       "tx_count": 2,
-      "total_gas_used": 29817,
-      "total_gas_fees": 1987802,
+      "total_gas_used": 30348,
+      "total_gas_fees": 2023202,
       "total_forward_fees": 124981,
-      "total_fees": 2186891
+      "total_fees": 2222291
     },
     "test v2 grouped ROM and ISA boundaries::trace#42": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 42",
       "tx_count": 2,
-      "total_gas_used": 28712,
-      "total_gas_fees": 1914135,
+      "total_gas_used": 29243,
+      "total_gas_fees": 1949535,
       "total_forward_fees": 124981,
-      "total_fees": 2113224
+      "total_fees": 2148624
     },
     "test v2 grouped ROM and ISA boundaries::trace#96": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -1724,26 +1724,26 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped execution and memory boundaries::trace#22": {
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 22",
       "tx_count": 2,
-      "total_gas_used": 47043,
-      "total_gas_fees": 3136202,
+      "total_gas_used": 47442,
+      "total_gas_fees": 3162802,
       "total_forward_fees": 124981,
-      "total_fees": 3475025
+      "total_fees": 3501625
     },
     "test v2 grouped execution and memory boundaries::trace#27": {
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 27",
       "tx_count": 2,
-      "total_gas_used": 25813,
-      "total_gas_fees": 1720869,
+      "total_gas_used": 26344,
+      "total_gas_fees": 1756269,
       "total_forward_fees": 124981,
-      "total_fees": 1919958
+      "total_fees": 1955358
     },
     "test v2 grouped ROM and ISA boundaries::trace#16": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -1751,7 +1751,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4290567,
+      "total_forward_fees": 4327724,
       "total_fees": 70068
     },
     "test v2 grouped route and delivery guards::trace#13": {
@@ -1767,19 +1767,19 @@
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 34",
       "tx_count": 2,
-      "total_gas_used": 28098,
-      "total_gas_fees": 1873202,
+      "total_gas_used": 28629,
+      "total_gas_fees": 1908602,
       "total_forward_fees": 124981,
-      "total_fees": 2072291
+      "total_fees": 2107691
     },
     "test v2 grouped execution and memory boundaries::trace#12": {
       "test_name": "test v2 grouped execution and memory boundaries",
       "trace_name": "Trace 12",
       "tx_count": 2,
-      "total_gas_used": 47473,
-      "total_gas_fees": 3164869,
+      "total_gas_used": 47872,
+      "total_gas_fees": 3191469,
       "total_forward_fees": 124981,
-      "total_fees": 3503692
+      "total_fees": 3530294
     },
     "test v2 grouped ROM and ISA boundaries::trace#94": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -1787,17 +1787,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped architectural stop paths::trace#12": {
       "test_name": "test v2 grouped architectural stop paths",
       "trace_name": "Trace 12",
       "tx_count": 2,
-      "total_gas_used": 32538,
-      "total_gas_fees": 2169202,
+      "total_gas_used": 33069,
+      "total_gas_fees": 2204602,
       "total_forward_fees": 124981,
-      "total_fees": 2368291
+      "total_fees": 2403691
     },
     "test v2 grouped route and delivery guards::trace#15": {
       "test_name": "test v2 grouped route and delivery guards",
@@ -1805,7 +1805,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4163766,
+      "total_forward_fees": 4200923,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#45": {
@@ -1814,7 +1814,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped architectural stop paths::trace#10": {
@@ -1841,7 +1841,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#93": {
@@ -1857,10 +1857,10 @@
       "test_name": "test v2 architectural stop reason events",
       "trace_name": "Trace 18",
       "tx_count": 2,
-      "total_gas_used": 32538,
-      "total_gas_fees": 2169202,
+      "total_gas_used": 33069,
+      "total_gas_fees": 2204602,
       "total_forward_fees": 124981,
-      "total_fees": 2368291
+      "total_fees": 2403691
     },
     "test v2 grouped ROM and ISA boundaries::trace#101": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -1877,26 +1877,26 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4167189,
+      "total_forward_fees": 4204345,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#7": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 7",
       "tx_count": 2,
-      "total_gas_used": 26510,
-      "total_gas_fees": 1767335,
+      "total_gas_used": 27041,
+      "total_gas_fees": 1802735,
       "total_forward_fees": 124981,
-      "total_fees": 1966424
+      "total_fees": 2001824
     },
     "test v2 grouped ROM and ISA boundaries::trace#40": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 40",
       "tx_count": 2,
-      "total_gas_used": 28364,
-      "total_gas_fees": 1890935,
+      "total_gas_used": 28895,
+      "total_gas_fees": 1926335,
       "total_forward_fees": 124981,
-      "total_fees": 2090024
+      "total_fees": 2125424
     },
     "test v2 grouped execution and memory boundaries::trace#5": {
       "test_name": "test v2 grouped execution and memory boundaries",
@@ -1904,7 +1904,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4303190,
+      "total_forward_fees": 4340346,
       "total_fees": 70068
     },
     "test v2 grouped execution and memory boundaries::trace#17": {
@@ -1913,7 +1913,7 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4549147,
+      "total_forward_fees": 4586303,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#18": {
@@ -1922,17 +1922,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4290567,
+      "total_forward_fees": 4327724,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#59": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 59",
       "tx_count": 2,
-      "total_gas_used": 30223,
-      "total_gas_fees": 2014869,
+      "total_gas_used": 30754,
+      "total_gas_fees": 2050269,
       "total_forward_fees": 124981,
-      "total_fees": 2213958
+      "total_fees": 2249358
     },
     "test v2 grouped ROM and ISA boundaries::trace#37": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -1940,17 +1940,17 @@
       "tx_count": 1,
       "total_gas_used": 1051,
       "total_gas_fees": 70068,
-      "total_forward_fees": 4114033,
+      "total_forward_fees": 4151189,
       "total_fees": 70068
     },
     "test v2 grouped ROM and ISA boundaries::trace#69": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
       "trace_name": "Trace 69",
       "tx_count": 2,
-      "total_gas_used": 28923,
-      "total_gas_fees": 1928202,
+      "total_gas_used": 29454,
+      "total_gas_fees": 1963602,
       "total_forward_fees": 124981,
-      "total_fees": 2127291
+      "total_fees": 2162691
     }
   }
 }
