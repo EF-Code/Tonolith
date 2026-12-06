@@ -1,6 +1,9 @@
 import "@acton/io"
 import "@acton/emulation/network"
 import "@acton/emulation/scripts"
+import "@acton/testing/assert"
+import "@acton/tlb/either"
+import "@acton/types/transaction"
 import "@wrappers/TonolithCoreV2.gen"
 import "@contracts/v2/memory"
 import "@contracts/v2/rom"
@@ -13,16 +16,18 @@ const V2_RAM_ROOT: uint256 = 0xed807133df392920f6ed73d30ab7e67ecaee528d940e1be1e
 const V2_ROUTE_ROOT: uint256 = 0x9e548d24c3c980ff9fe617f92286289613d6deae0b0da0cbe88aa8a51e6d9bcb
 const V2_LIMITS_HASH: uint256 = 0xf8d3ee4ee34e55e437aa1decfa2742d81aa6d623beec67c9394d736376beb1fb
 const V2_STATIC_COMMITMENT: uint256 = 0x2c5978dc7ca91a1899cd345f5e9232500f50670ac7612fddb30f64eb879677f9
+const V2_FINAL_STATE: uint256 = 0x8238d6bbcd507f4a3b9cba3b1ad48b2d88fd6ab11f7068b75340a3f0044a9f1f
 
 fun main() {
     val deployer = scripts.wallet("tonolith-testnet");
     val core = TonolithCoreV2.fromStorage(fibonacciStorage());
-    val deploy = core.deploy(deployer.address, { value: ton("1") });
-    println(deploy.waitForTrace());
     val init = core.stateInit;
     if (init != null) {
         println("INIT|{}|{}|{}", core.address, init.code.hash(), init.data.hash());
     }
+    ensureFibonacciDeployed(core, deployer.address);
+    Assert.equal(core.getRunIdV2(), V2_RUN_ID, "Fibonacci run identity");
+    Assert.equal(core.getStaticCommitmentV2(), V2_STATIC_COMMITMENT, "Fibonacci static commitment");
     println("DEPLOY|{}|{}|{}", core.address, core.getProgramIdV2(), core.getRomRootV2());
     println(
         "COMMIT|{}|{}|{}",
@@ -31,33 +36,11 @@ fun main() {
         core.getCoreStateHashV2(),
     );
 
-    var ticks = 0;
-    while (core.getStatusV2() == STATUS_RUNNING_V2 && ticks < 200) {
-        val advanceCount = core.getAdvanceCountV2();
-        val stateHash = core.getCoreStateHashV2();
-        val tick = core.sendV2Advance(
-            deployer.address,
-            ABI_VERSION_V2,
-            ticks,
-            V2_RUN_ID,
-            advanceCount,
-            stateHash,
-            MAX_STEPS_PER_ADVANCE_V2,
-            MAX_OUTPUT_RECORDS_V2,
-            { value: ton("0.01") },
-        );
-        println(tick.waitForTrace());
-        println(
-            "STATE|{}|{}|{}|{}|{}",
-            ticks + 1,
-            core.getAdvanceCountV2(),
-            core.getInstructionCountV2(),
-            core.getPcV2(),
-            core.getAccumulatorV2(),
-        );
-        println("STATE2|{}|{}", core.getOutputCountV2(), core.getCoreStateHashV2());
-        ticks += 1;
-    }
+    runFibonacciTicks(core, deployer.address, 97);
+    Assert.equal(core.getStatusV2(), STATUS_HALTED_V2, "Fibonacci must halt");
+    Assert.equal(core.getOutputCountV2(), 7, "Fibonacci output count");
+    Assert.equal(core.getInstructionCountV2(), 97, "Fibonacci instruction count");
+    Assert.equal(core.getCoreStateHashV2(), V2_FINAL_STATE, "Fibonacci final state commitment");
     println(
         "FINAL|{}|{}|{}|{}",
         core.getStatusV2(),
@@ -65,6 +48,90 @@ fun main() {
         core.getInstructionCountV2(),
         core.getCoreStateHashV2(),
     );
+}
+
+fun ensureFibonacciDeployed(core: TonolithCoreV2, sender: address) {
+    val account = scripts.fetchAccountState(core.address);
+    if (account != null) {
+        val state = account.storage.state;
+        if (state is TlbAccountStateActive) {
+            Assert.equal(
+                state.stateInit.code!.hash(),
+                core.stateInit!.code.hash(),
+                "Fibonacci code hash",
+            );
+            return;
+        }
+        if (state is TlbAccountStateFrozen) {
+            Assert.fail("Fibonacci account is frozen");
+        }
+    }
+    val deployed = core.deploy(sender, { value: ton("1") }).waitForTrace();
+    if (deployed == null || deployed.findTransaction({ to: core.address, success: true }) == null) {
+        Assert.fail("Fibonacci deployment was not observed as successful");
+    }
+    println(deployed);
+}
+
+fun runFibonacciTicks(core: TonolithCoreV2, sender: address, maxTicks: int) {
+    var ticks = 0;
+    while (core.getStatusV2() == STATUS_RUNNING_V2 && ticks < maxTicks) {
+        val advanceCount = core.getAdvanceCountV2();
+        val stateHash = core.getCoreStateHashV2();
+        val tick = core
+            .sendV2Advance(
+                sender,
+                ABI_VERSION_V2,
+                advanceCount,
+                V2_RUN_ID,
+                advanceCount,
+                stateHash,
+                MAX_STEPS_PER_ADVANCE_V2,
+                MAX_OUTPUT_RECORDS_V2,
+                { value: ton("0.01") },
+            )
+            .waitForTrace();
+        if (
+            tick == null || tick.findTransaction<V2Advance>({ to: core.address, success: true }) ==
+            null
+        ) {
+            Assert.fail("Fibonacci advance was not observed as successful");
+        }
+        println(tick);
+        val batchMessage = tick.findExternalOutMessage<V2BatchAdvanced>({ from: core.address });
+        if (batchMessage == null) {
+            Assert.fail("Fibonacci advance did not emit its batch event");
+        }
+        val batch = match (batchMessage.body) {
+            TlbEitherLeft => batchMessage.body.value,
+            TlbEitherRight => batchMessage.body.value.load(),
+        };
+        val detail = batch.detail.load();
+        val nextHash = core.getCoreStateHashV2();
+        Assert.equal(batch.advanceCount, advanceCount + 1, "Fibonacci batch counter");
+        Assert.equal(batch.stepsExecuted, 1, "Fibonacci steps per batch");
+        Assert.equal(detail.previousStateHash, stateHash, "Fibonacci previous state commitment");
+        Assert.equal(detail.nextStateHash, nextHash, "Fibonacci next state commitment");
+        Assert.equal(core.getAdvanceCountV2(), advanceCount + 1, "Fibonacci live advance counter");
+        val output = tick.findExternalOutMessage<V2OutputCommitted>({ from: core.address });
+        if (output != null) {
+            val value = match (output.body) {
+                TlbEitherLeft => output.body.value.value,
+                TlbEitherRight => output.body.value.load().value,
+            };
+            println("OUTPUT|{}|{}", batch.advanceCount, value);
+        }
+        println(
+            "STATE|{}|{}|{}|{}|{}",
+            batch.advanceCount,
+            batch.advanceCount,
+            core.getInstructionCountV2(),
+            core.getPcV2(),
+            core.getAccumulatorV2(),
+        );
+        println("STATE2|{}|{}", core.getOutputCountV2(), nextHash);
+        ticks += 1;
+    }
 }
 
 fun fibonacciStorage(): V2Storage {
