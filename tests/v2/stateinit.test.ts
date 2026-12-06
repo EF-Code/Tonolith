@@ -3,7 +3,7 @@ import test from "node:test";
 import { beginCell, Cell, contractAddress } from "@ton/core";
 import { buildArtifact } from "../../packages/artifact/src/manifest.js";
 import { runArtifact } from "../../packages/benchmarks/src/runner.js";
-import { buildV2StateInitFromArtifact } from "../../packages/sdk/src/stateinit.js";
+import { buildV2StateInit, buildV2StateInitFromArtifact } from "../../packages/sdk/src/stateinit.js";
 
 const compiler = {
   name: "tonolith-assembler",
@@ -45,6 +45,17 @@ test("v2 StateInit rejects artifacts outside the selected execution limit", () =
     () => buildV2StateInitFromArtifact(code, artifact),
     /selected single-step limit/,
   );
+});
+
+test("v2 StateInit rejects a ROM cell that differs from the deployment manifest", () => {
+  const artifact = buildArtifact("HALT\n", { name: "rom-mismatch", compiler });
+  const code = beginCell().storeUint(1, 1).endCell();
+  assert.throws(() => buildV2StateInit(code, {
+    manifest: artifact.manifest,
+    rom: beginCell().endCell(),
+    routes: artifact.routes,
+    peers: artifact.peers,
+  }), /ROM root does not match/);
 });
 
 test("v2 StateInit and local execution start at the declared entry point", () => {

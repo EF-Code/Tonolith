@@ -95,6 +95,7 @@ export function buildV2StateInit(code: Cell, descriptor: V2StateInitDescriptor):
   const initialState = createInitialState(config, descriptor.manifest.entryPc);
   initialState.ram = normalizeRam(descriptor.initialRam ?? []);
   if (ramRoot(initialState.ram) !== descriptor.manifest.initialRamRoot) throw new Error("initial RAM root does not match the deployment manifest");
+  if (descriptor.rom.hash().toString("hex") !== descriptor.manifest.romRoot) throw new Error("ROM root does not match the deployment manifest");
   const coreCell = coreStateCell(initialState);
   const routesCell = routeRootCell(normalizedRoutes);
   const peersCell = peerRootCell(normalizedPeers);
