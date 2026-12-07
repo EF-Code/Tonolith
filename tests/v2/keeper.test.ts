@@ -67,6 +67,25 @@ test("keeper runner is read-only without a wallet and never retries unknown subm
   assert.match(result.errors[0] ?? "", /no retry/);
 });
 
+test("keeper reports the action and accepted transaction when finality lookup fails", async () => {
+  const provider = { id: "fixture-a", readCore: async () => observation() };
+  const submission = { acceptedByRpc: true, transactionHash: "56".repeat(32) };
+  let submitted = 0;
+  const result = await runKeeperOnce(base, provider, {
+    id: "wallet-fixture",
+    submitInternal: async () => { submitted += 1; return submission; },
+    waitForFinality: async (hash) => {
+      assert.equal(hash, submission.transactionHash);
+      throw new Error("finality lookup timed out");
+    },
+  });
+  assert.equal(submitted, 1);
+  assert.equal(result.action?.kind, "advance");
+  assert.deepEqual(result.submission, submission);
+  assert.equal(result.finalized, undefined);
+  assert.deepEqual(result.errors, ["finality lookup timed out"]);
+});
+
 test("Toncenter provider plans against the code and data from one testnet response", async () => {
   const code = beginCell().storeUint(1, 1).endCell();
   const deployment = buildV2StateInitFromArtifact(code, artifact);
