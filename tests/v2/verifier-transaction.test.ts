@@ -1,13 +1,20 @@
 import assert from "node:assert/strict";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
 import { Address, beginCell, Cell, Dictionary, storeMessage, storeTransaction, type Message, type Transaction } from "@ton/core";
+import { encodeAdvanceV2, encodeBatchAdvancedV2, encodeLegacyOutputCommittedV2 } from "../../packages/abi/src/messages.js";
 import { buildArtifact } from "../../packages/artifact/src/manifest.js";
+import { batchCommitment, coreStateCell } from "../../packages/emulator/src/commitments.js";
+import { advance } from "../../packages/emulator/src/executor.js";
+import { STOP_REASON } from "../../packages/isa/src/constants.js";
 import { buildV2StateInitFromArtifact } from "../../packages/sdk/src/stateinit.js";
 import { createTestnetHistorySource, decodeTonTransaction, verifyRunFromSources, type RawChainSnapshot } from "../../packages/verifier/src/index.js";
 import { runCli } from "../../tools/tonolith-v2.js";
 
 const code = beginCell().storeBit(true).endCell();
-const artifact = buildArtifact("NOP\n", { name: "transaction-fixture" });
+const artifact = buildArtifact("OUT\nHALT\n", { name: "transaction-fixture" });
 const deployment = buildV2StateInitFromArtifact(code, artifact);
 const owner = new Address(0, Buffer.alloc(32, 1));
 const address = deployment.address.toRawString();
@@ -23,17 +30,17 @@ const credit: Message = {
   body: code,
 };
 
-function makeTransaction(overrides: Partial<Transaction> = {}): Cell {
+function makeTransaction(overrides: Partial<Transaction> = {}, messages: readonly Message[] = [outbound]): Cell {
   // storeTransaction serializes the dictionary with its configured value codec.
   const outMessages = Dictionary.empty<number, Message>(Dictionary.Keys.Uint(15), {
     serialize(message, builder) { builder.storeRef(beginCell().store(storeMessage(message)).endCell()); },
     parse() { throw new Error("test dictionary is write-only"); },
   });
-  outMessages.set(0, outbound);
+  for (const [index, message] of messages.entries()) outMessages.set(index, message);
   return beginCell().store(storeTransaction({
     address: BigInt(`0x${deployment.address.hash.toString("hex")}`),
     lt: 12n, prevTransactionHash: 0n, prevTransactionLt: 0n, now: 123,
-    oldStatus: "uninitialized", endStatus: "active", inMessage: deployMessage, outMessagesCount: 1, outMessages,
+    oldStatus: "uninitialized", endStatus: "active", inMessage: deployMessage, outMessagesCount: messages.length, outMessages,
     totalFees: { coins: 3n }, stateUpdate: { oldHash: Buffer.alloc(32), newHash: Buffer.alloc(32, 2) },
     description: {
       type: "generic", creditFirst: false, aborted: false, destroyed: false,
@@ -97,6 +104,52 @@ test("raw history verifies deployment provenance and rejects fabricated normaliz
   assert.match(tampered.errors.join("\n"), /does not start at the account's first transaction/);
   assert.match(tampered.errors.join("\n"), /successful deployment StateInit/);
   assert.match(tampered.errors.join("\n"), /decoded transaction differs/);
+});
+
+test("native batch logs prove each advance alongside the final account state", async () => {
+  const initial = deployment.initialState;
+  const request = { queryId: 1n, runId: artifact.manifest.runId, expectedAdvanceCount: 0n,
+    expectedStateHash: deployment.initialStateHash, maxInstructions: 1, maxOutputs: 1 };
+  const result = advance(initial, { rom: artifact.assembly.words }, request);
+  assert.equal(result.stopReason, STOP_REASON.outputEventLimit);
+  const fields = {
+    previousStateHash: result.previousStateHash, nextStateHash: result.nextStateHash, startInstructionCount: 0n,
+    endInstructionCount: 1n, stepsExecuted: 1, outputsProduced: 1, stopReason: STOP_REASON.requestLimit,
+  };
+  const event = { ...fields, queryId: request.queryId, runId: request.runId, coreId: initial.config.coreId,
+    advanceCount: 1n, epoch: 0n, finalPc: result.state.pc, finalStatus: result.state.status,
+    batchCommitment: batchCommitment({ ...fields, traceCommitment: result.traceCommitment }) };
+  const output: Message = { ...outbound, body: encodeLegacyOutputCommittedV2({
+    ...result.legacyOutputs[0]!, queryId: request.queryId, runId: request.runId, coreId: initial.config.coreId,
+  }) };
+  const batch: Message = { ...outbound, body: encodeBatchAdvancedV2(event) };
+  const genesis = decodeTonTransaction(makeTransaction(), address);
+  const [identity, , rom, network] = deployment.data.refs;
+  const finalData = beginCell().storeBits(deployment.data.bits)
+    .storeRef(identity!).storeRef(coreStateCell(result.state)).storeRef(rom!).storeRef(network!).endCell();
+  const check = (events: readonly Message[]) => {
+    const latest = decodeTonTransaction(makeTransaction({
+      lt: 23n, prevTransactionLt: 12n, prevTransactionHash: BigInt(`0x${genesis.hash}`), oldStatus: "active",
+      inMessage: { ...credit, body: encodeAdvanceV2(request) },
+    }, events), address);
+    const source = (id: string) => ({ id, fetchSnapshot: async (): Promise<RawChainSnapshot> => ({
+      source: id, network: "testnet", transactionEvidence: "ton-boc", transactions: [genesis, latest],
+      account: { address, codeBoc: encode(code), dataBoc: encode(finalData), stateInitBoc: encode(deployment.stateInitCell),
+        lastTransaction: { hash: latest.hash, lt: latest.lt } },
+    }) });
+    return verifyRunFromSources(address, { ...artifact.manifest, ...deployment, address, network: "testnet" }, [source("a"), source("b")],
+      { initialState: initial, rom: artifact.assembly.words });
+  };
+  const verified = await check([output, batch]);
+  assert.equal(verified.overall, "verified", verified.errors.join("\n"));
+  assert.equal(verified.stateSnapshotsChecked, 1);
+  assert.equal(verified.finalStateHash, result.nextStateHash);
+  const forgedBatch = { ...batch, body: encodeBatchAdvancedV2({ ...event, finalPc: event.finalPc + 1 }) };
+  for (const messages of [[output], [output, forgedBatch], [output, batch, batch]]) {
+    const failed = await check(messages);
+    assert.equal(failed.overall, "failed");
+    assert.match(failed.errors.join("\n"), /batch advance event differs from replay/);
+  }
 });
 
 test("testnet sources independently anchor paginated raw receipts to the account head", async () => {
@@ -168,4 +221,43 @@ test("capture refuses inactive accounts, imprecise numbers, and gaps or mismatch
   await assert.rejects(createTestnetHistorySource("toncenter", { fetch: async () => new Response(null, { status: 429 }) }).fetchSnapshot(address),
     /HTTP 429/);
   assert.equal(await runCli(["capture-testnet", address, "--provider", "unsupported"], { stdout: () => {}, stderr: () => {} }), 2);
+});
+
+test("verify-testnet derives the queried address and replays evidence from both providers", async (context) => {
+  const root = await mkdtemp(join(tmpdir(), "tonolith-verify-testnet-"));
+  context.after(async () => rm(root, { recursive: true, force: true }));
+  await Promise.all(Object.entries(artifact.files).map(([name, contents]) => writeFile(join(root, name), contents)));
+  const codePath = join(root, "code.boc");
+  await writeFile(codePath, code.toBoc());
+  const cell = makeTransaction();
+  const call = context.mock.method(globalThis, "fetch", async (input: URL) => {
+    const toncenter = input.hostname === "testnet.toncenter.com";
+    const format = toncenter ? "base64" : "hex";
+    const boc = (value: Cell) => value.toBoc().toString(format);
+    const id = { hash: cell.hash().toString(format), lt: 12 };
+    const results = { code: boc(code), data: boc(deployment.data), balance: "200" };
+    if (toncenter) {
+      assert.equal(input.searchParams.get("address"), address);
+      if (input.pathname.endsWith("/getTransactions")) {
+        return Response.json({ ok: true, result: [{ transaction_id: id, data: boc(cell) }] });
+      }
+      return Response.json({ ok: true, result: { ...results, state: "active", last_transaction_id: id } });
+    }
+    assert.equal(input.hostname, "testnet.tonapi.io");
+    assert.ok(input.pathname.includes(address));
+    if (input.pathname.endsWith("/transactions")) return Response.json({ transactions: [{ ...id, raw: boc(cell) }] });
+    return Response.json({ ...results, status: "active", last_transaction_hash: id.hash, last_transaction_lt: id.lt });
+  });
+  const output: string[] = [];
+  const errors: string[] = [];
+  const io = { stdout: (line: string) => output.push(line), stderr: (line: string) => errors.push(line) };
+  assert.equal(await runCli(["verify-testnet"], io), 2);
+  assert.equal(await runCli(["verify-testnet", root, "--code", codePath], io), 0, errors.join("\n"));
+  assert.equal(call.mock.callCount(), 4);
+  const report = JSON.parse(output[0]!);
+  assert.equal(report.overall, "verified");
+  assert.equal(report.address, address);
+  assert.deepEqual(report.sources, ["toncenter-testnet", "tonapi-testnet"]);
+  assert.equal(report.providerAgreement, true);
+  assert.equal(report.finalStateHash, deployment.initialStateHash);
 });

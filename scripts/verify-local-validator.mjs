@@ -6,11 +6,12 @@ import { setTimeout } from "node:timers/promises";
 import { parseArgs } from "node:util";
 import { Address, beginCell, BitString, Cell, external, internal, storeMessage, storeMessageRelaxed, toNano } from "@ton/core";
 import { keyPairFromSeed, sign } from "@ton/crypto";
-import { decodeLegacyOutputCommittedV2, encodeAdvanceV2 } from "../dist/packages/abi/src/messages.js";
+import { decodeAdvanceV2, decodeV2Event, encodeAdvanceV2 } from "../dist/packages/abi/src/messages.js";
 import { buildArtifact } from "../dist/packages/artifact/src/manifest.js";
 import { stateHash } from "../dist/packages/emulator/src/commitments.js";
 import { advance } from "../dist/packages/emulator/src/executor.js";
 import { buildV2StateInitFromArtifact } from "../dist/packages/sdk/src/stateinit.js";
+import { decodeTonTransaction, verifyAdvanceBatch } from "../dist/packages/verifier/src/index.js";
 
 const { values: options } = parseArgs({ options: {
     "ton-dir": { type: "string" },
@@ -93,18 +94,41 @@ function record(kind, fields) {
     console.log(JSON.stringify({ kind, ...fields }, (_key, value) => typeof value === "bigint" ? value.toString() : value));
 }
 
-function transactionDump(receipt) {
+function readTransaction(receipt) {
     const dump = lite(`lasttransdump ${address} ${receipt.lt} ${receipt.hash} 1`);
     writeFileSync(join(receipts, `tx-${receipt.lt}.txt`), dump);
-    return dump;
-}
-
-function outputEvents(dump) {
-    const messages = dump.split(/\n\s*total_fees:/, 1)[0];
-    return Array.from(messages.matchAll(/x\{(544e4ca5[0-9a-f]+)\}/gi), ([, hex]) => {
+    // The lite client prints the ordinary cell tree below its decoded transaction.
+    const dumpLines = dump.split(/\r?\n/);
+    const start = dumpLines.findIndex((line) => /^x\{[0-9a-f]+_?\}$/i.test(line));
+    assert(start >= 0, "validator did not return a transaction cell tree");
+    const lines = [];
+    for (const line of dumpLines.slice(start)) {
+        const match = /^( *)x\{([0-9a-f]*)(_?)\}$/i.exec(line);
+        if (!match) break;
+        lines.push(match);
+    }
+    let cursor = 0;
+    function readCell(depth) {
+        const [, indentation, hex, partial] = lines[cursor++];
+        assert.equal(indentation.length, depth);
+        let bits = hex.length * 4;
+        if (partial) {
+            // A partial nibble ends with a terminator bit and zero padding.
+            const last = Number.parseInt(hex.at(-1), 16);
+            assert(last > 0);
+            for (let mask = 1; (last & mask) === 0; mask <<= 1) bits -= 1;
+            bits -= 1;
+        }
         const bytes = Buffer.from(hex.padEnd(hex.length + (hex.length % 2), "0"), "hex");
-        return decodeLegacyOutputCommittedV2(beginCell().storeBits(new BitString(bytes, 0, hex.length * 4)).endCell());
-    });
+        const builder = beginCell().storeBits(new BitString(bytes, 0, bits));
+        while (lines[cursor]?.[1].length > depth) builder.storeRef(readCell(depth + 1));
+        return builder.endCell();
+    }
+    const transaction = decodeTonTransaction(readCell(0), address);
+    assert.equal(transaction.hash, receipt.hash.toLowerCase());
+    assert.equal(transaction.lt, receipt.lt);
+    writeFileSync(join(receipts, `tx-${receipt.lt}.boc`), Buffer.from(transaction.transactionBoc, "base64"));
+    return { dump, transaction };
 }
 
 const sequence = getters(wallet.toRawString(), "seqno");
@@ -116,6 +140,9 @@ await until(() => getters(address, "getCoreStateHashV2")?.[0] === BigInt(`0x${de
     ? true : undefined, "deployment did not reach the validator account");
 const deployed = latestTransaction();
 assert(deployed);
+const deploymentReceipt = readTransaction(deployed).transaction;
+assert.equal(deploymentReceipt.success, true);
+assert(Cell.fromBase64(deploymentReceipt.deploymentStateInitBoc).equals(deployment.stateInitCell));
 record("deployment", { network: "local-validator", address, ...deployed, codeHash: deployment.codeHash, dataHash: deployment.dataHash });
 
 assert.match(broadcast("external-check.boc", external({ to: deployment.address, body: Cell.EMPTY })), /exit code 191/);
@@ -138,23 +165,25 @@ for (let index = 0; index < steps; index += 1) {
         return values?.[0] === expected.state.advanceCount ? values : undefined;
     }, `advance ${index + 1} did not reach the validator account`);
     assert.equal(observed[1], BigInt(`0x${expected.nextStateHash}`));
-    current = expected.state;
     for (const output of expected.legacyOutputs) {
         assert.equal(getters(address, "getOutputCommitmentV2")?.[0], BigInt(`0x${output.outputCommitment}`));
         outputs.push(output.value);
     }
     const receipt = latestTransaction();
     assert(receipt);
-    const dump = transactionDump(receipt);
+    const { dump, transaction } = readTransaction(receipt);
+    assert.equal(transaction.success, true);
     assert.match(dump, /tr_phase_action success:1/);
+    assert.equal(verifyAdvanceBatch(transaction, decodeAdvanceV2(body), current, expected), undefined);
     const expectedEvents = expected.legacyOutputs.map((output) => ({
         kind: "legacyOutputCommitted", queryId: request.queryId, runId: request.runId,
         coreId: artifact.manifest.coreId, ...output,
     }));
-    assert.deepEqual(outputEvents(dump), expectedEvents);
-    const gas = /gas_used:\(var_uint len:\d+ value:(\d+)\)/.exec(dump);
-    assert(gas);
-    record("advance", { index: index + 1, ...receipt, gasUsed: Number(gas[1]), stateHash: expected.nextStateHash, output: expected.legacyOutputs[0]?.value });
+    const events = transaction.outbound.filter((message) => message.type === "external-out")
+        .map((message) => decodeV2Event(Cell.fromBase64(message.bodyBoc)));
+    assert.deepEqual(events.filter((event) => event.kind === "legacyOutputCommitted"), expectedEvents);
+    record("advance", { index: index + 1, ...receipt, gasUsed: Number(transaction.gasUsed), stateHash: expected.nextStateHash, output: expected.legacyOutputs[0]?.value });
+    current = expected.state;
 
     if (index === 0) {
         assert.match(dump, /skipped_actions:1/);
@@ -163,7 +192,9 @@ for (let index = 0; index < steps; index += 1) {
             const latest = latestTransaction();
             return latest?.lt !== receipt.lt ? latest : undefined;
         }, "stale advance was not included");
-        assert.match(transactionDump(stale), /exit_code:120/);
+        const rejection = readTransaction(stale).transaction;
+        assert.equal(rejection.success, false);
+        assert.equal(rejection.exitCode, 120);
         assert.equal(getters(address, "getCoreStateHashV2")?.[0], BigInt(`0x${expected.nextStateHash}`));
         record("staleRejected", { ...stale, exitCode: 120 });
     }

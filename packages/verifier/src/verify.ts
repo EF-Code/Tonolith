@@ -1,6 +1,6 @@
 import { Address, Cell, contractAddress, loadStateInit } from "@ton/core";
 import { isDeepStrictEqual } from "node:util";
-import { decodeV2Event, decodeV2Message, type LegacyOutputCommittedV2Event, type V2Message } from "../../abi/src/messages.js";
+import { decodeV2Event, decodeV2Message, type AdvanceV2Message, type LegacyOutputCommittedV2Event, type V2Message } from "../../abi/src/messages.js";
 import { romRoot } from "../../artifact/src/memory.js";
 import {
   acknowledgeOutput,
@@ -8,10 +8,12 @@ import {
   deliverInput,
   dispatchOutput,
   type DeliverInputMessage,
+  type V2BatchResult,
   type V2AdvanceRequest,
 } from "../../emulator/src/executor.js";
-import { stateHash } from "../../emulator/src/commitments.js";
-import type { LegacyOutput } from "../../emulator/src/model.js";
+import { batchCommitment, stateHash } from "../../emulator/src/commitments.js";
+import type { LegacyOutput, V2State } from "../../emulator/src/model.js";
+import { STOP_REASON } from "../../isa/src/constants.js";
 import type { Hash256 } from "../../abi/src/messages.js";
 import { decodeTonTransaction } from "./transaction.js";
 import type {
@@ -48,12 +50,12 @@ export async function verifyRunFromSources(
     errors.push(...verifySnapshotIdentity(snapshot, expectations));
     errors.push(...verifyHistoryContinuity(snapshot.transactions));
   }
-  const fingerprint = snapshotFingerprint(first);
+  const { source: _firstSource, ...firstEvidence } = first;
   let providerAgreement = true;
-  for (const snapshot of snapshots.slice(1)) {
-    if (snapshotFingerprint(snapshot) !== fingerprint) {
+  for (const { source, ...evidence } of snapshots.slice(1)) {
+    if (!isDeepStrictEqual(evidence, firstEvidence)) {
       providerAgreement = false;
-      errors.push(`provider disagreement: ${snapshot.source}`);
+      errors.push(`provider disagreement: ${source}`);
     }
   }
 
@@ -273,6 +275,7 @@ function replayTransactions(
     if (!transaction.success) continue;
     try {
       let stateChanged = false;
+      let checkedBatch = false;
       switch (message.kind) {
         case "advance": {
           const request: V2AdvanceRequest = {
@@ -285,6 +288,11 @@ function replayTransactions(
           const result = advance(current, { rom: evidence.rom }, request);
           const outputError = verifyLegacyOutputs(transaction, message, current.config.coreId, result.legacyOutputs);
           if (outputError !== undefined) errors.push(outputError);
+          if (transaction.transactionBoc !== undefined) {
+            const batchError = verifyAdvanceBatch(transaction, message, current, result);
+            if (batchError === undefined) checkedBatch = true;
+            else errors.push(batchError);
+          }
           current = result.state;
           executedInstructions += BigInt(result.executed);
           stateChanged = true;
@@ -328,12 +336,14 @@ function replayTransactions(
           break;
       }
       if (stateChanged) {
-        stateSnapshotsChecked += 1;
-        if (transaction.stateDataBoc === undefined) {
-          unresolved.push(`post-state BOC is missing at ${transaction.hash}`);
-        } else {
+        if (transaction.stateDataBoc !== undefined) {
           const observed = stateHashFromBoc(transaction.stateDataBoc);
           if (!sameHash(observed, stateHash(current))) errors.push(`state hash mismatch after transaction ${transaction.hash}`);
+          else stateSnapshotsChecked += 1;
+        } else if (checkedBatch) {
+          stateSnapshotsChecked += 1;
+        } else {
+          unresolved.push(`post-state BOC is missing at ${transaction.hash}`);
         }
       }
     } catch (error) {
@@ -350,6 +360,50 @@ function replayTransactions(
     stateSnapshotsChecked,
     messageKinds: [...messageKinds].sort(),
   };
+}
+
+/** Match the contract's batch log against an independently replayed advance. */
+export function verifyAdvanceBatch(
+  transaction: RawTransactionSnapshot,
+  message: AdvanceV2Message,
+  previous: V2State,
+  result: V2BatchResult,
+): string | undefined {
+  const batches = transaction.outbound.flatMap((outbound) => {
+    if (outbound.type !== "external-out" || outbound.bodyBoc === undefined) return [];
+    try {
+      const event = decodeV2Event(firstCell(outbound.bodyBoc));
+      return event.kind === "batchAdvanced" ? [event] : [];
+    } catch {
+      return [];
+    }
+  });
+  // The deployed single-step profile uses requestLimit when its only step emits an output.
+  const stopReason = previous.config.maxStepsPerAdvance === 1 && result.stopReason === STOP_REASON.outputEventLimit
+    ? STOP_REASON.requestLimit : result.stopReason;
+  const commitmentFields = {
+    previousStateHash: result.previousStateHash,
+    nextStateHash: result.nextStateHash,
+    startInstructionCount: previous.instructionCount,
+    endInstructionCount: result.state.instructionCount,
+    stepsExecuted: result.executed,
+    outputsProduced: result.legacyOutputs.length + result.outputs.length,
+    stopReason,
+  };
+  const expected = {
+    kind: "batchAdvanced",
+    queryId: message.queryId,
+    runId: message.runId,
+    coreId: previous.config.coreId,
+    advanceCount: result.state.advanceCount,
+    epoch: result.state.epoch,
+    ...commitmentFields,
+    batchCommitment: batchCommitment({ ...commitmentFields, traceCommitment: result.traceCommitment }),
+    finalPc: result.state.pc,
+    finalStatus: result.state.status,
+  };
+  return batches.length === 1 && isDeepStrictEqual(batches[0], expected)
+    ? undefined : `batch advance event differs from replay at ${transaction.hash}`;
 }
 
 function verifyReplayConfiguration(replay: ReplayEvidence, expectations: V2VerificationExpectations, initialCore: Cell): string[] {
@@ -488,15 +542,6 @@ function sumFees(transactions: readonly RawTransactionSnapshot[]): string | unde
     found = true;
   }
   return found ? total.toString() : undefined;
-}
-
-function snapshotFingerprint(snapshot: RawChainSnapshot): string {
-  return JSON.stringify({
-    network: snapshot.network,
-    transactionEvidence: snapshot.transactionEvidence,
-    account: snapshot.account,
-    transactions: snapshot.transactions,
-  });
 }
 
 function incompleteReport(expectations: V2VerificationExpectations, sources: readonly string[], reason: string): VerificationReport {

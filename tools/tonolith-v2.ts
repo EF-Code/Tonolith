@@ -13,7 +13,7 @@ import { buildV2StateInitFromArtifact } from "../packages/sdk/src/stateinit.js";
 import { createToncenterTestnetKeeperProvider, runKeeperOnce } from "../packages/keeper/src/index.js";
 import type { KeeperCoreConfig, KeeperCoreObservation } from "../packages/keeper/src/types.js";
 import { decodeTrace, encodeTrace, V2_TRACE_SCHEMA } from "../packages/trace/src/index.js";
-import { createTestnetHistorySource, verifyRunFromSources, type RawChainSnapshot, type ReplayEvidence, type V2VerificationExpectations } from "../packages/verifier/src/index.js";
+import { createTestnetHistorySource, verifyRunFromSources, type RawChainSnapshot, type ReplayEvidence, type TestnetHistoryProvider, type V2VerificationExpectations } from "../packages/verifier/src/index.js";
 
 export interface CliIo {
   readonly stdout: (value: string) => void;
@@ -34,6 +34,7 @@ export async function runCli(argv: readonly string[], io: CliIo = defaultIo): Pr
       case "derive-address": return await deriveAddressCommand(rest, io);
       case "deploy-plan": return await deployPlanCommand(rest, io);
       case "capture-testnet": return await captureTestnetCommand(rest, io);
+      case "verify-testnet": return await verifyTestnetCommand(rest, io);
       case "verify-run": return await verifyRunCommand(rest, io);
       case "replay": return await replayCommand(rest, io);
       case "trace": return await traceCommand(rest, io);
@@ -166,11 +167,32 @@ async function captureTestnetCommand(args: readonly string[], io: CliIo): Promis
   if (address === undefined || (provider !== "toncenter" && provider !== "tonapi")) {
     return usage(io, 2, "capture-testnet requires <address> --provider toncenter|tonapi");
   }
-  const source = createTestnetHistorySource(provider, {
+  io.stdout(json(await testnetHistorySource(provider).fetchSnapshot(address)));
+  return 0;
+}
+
+async function verifyTestnetCommand(args: readonly string[], io: CliIo): Promise<number> {
+  const directory = args[0];
+  const codePath = option(args, "--code");
+  if (directory === undefined || codePath === undefined) return usage(io, 2, "verify-testnet requires <artifact-dir> --code <acton-build.json|code.boc>");
+  const [artifact, code] = await Promise.all([loadArtifactDirectory(directory), loadContractCode(codePath)]);
+  const { address, codeHash, dataHash, stateInitHash, initialState } = buildV2StateInitFromArtifact(code, artifact);
+  const { programId, runId, romRoot, routeRoot, staticCommitment, coreId } = artifact.manifest;
+  const expectations = {
+    network: "testnet", address: address.toRawString(), codeHash, dataHash, stateInitHash,
+    programId, runId, romRoot, routeRoot, staticCommitment, coreId, maxStepsPerAdvance: artifact.limits.maxStepsPerAdvance,
+  };
+  const report = await verifyRunFromSources(expectations.address, expectations, [
+    testnetHistorySource("toncenter"), testnetHistorySource("tonapi"),
+  ], { initialState, rom: artifact.assembly.words });
+  io.stdout(json(report));
+  return report.overall === "verified" ? 0 : 1;
+}
+
+function testnetHistorySource(provider: TestnetHistoryProvider) {
+  return createTestnetHistorySource(provider, {
     apiKey: provider === "toncenter" ? process.env.TONCENTER_API_KEY : process.env.TONAPI_KEY,
   });
-  io.stdout(json(await source.fetchSnapshot(address)));
-  return 0;
 }
 
 async function verifyRunCommand(args: readonly string[], io: CliIo): Promise<number> {
@@ -379,7 +401,7 @@ function json(value: unknown): string {
 
 function usage(io: CliIo, code: number, message?: string): number {
   if (message !== undefined) io.stderr(message);
-  io.stderr("usage: tonolith <assemble|inspect|verify-artifact|run|derive-address|deploy-plan|capture-testnet|replay|verify-run|trace|keeper|benchmark> ...");
+  io.stderr("usage: tonolith <assemble|inspect|verify-artifact|run|derive-address|deploy-plan|capture-testnet|verify-testnet|replay|verify-run|trace|keeper|benchmark> ...");
   return code;
 }
 
