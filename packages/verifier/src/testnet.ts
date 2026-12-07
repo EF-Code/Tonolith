@@ -1,3 +1,4 @@
+import { setTimeout } from "node:timers/promises";
 import { Address, Cell } from "@ton/core";
 import { decodeTonTransaction } from "./transaction.js";
 import type { RawAccountSnapshot, RawChainSource, RawTransactionSnapshot } from "./types.js";
@@ -23,7 +24,16 @@ export function createTestnetHistorySource(provider: TestnetHistoryProvider, opt
   }
 
   async function read(url: URL): Promise<unknown> {
-    const response = await request(url, { headers, signal: AbortSignal.timeout(15_000) });
+    const fetchPage = () => request(url, { headers, signal: AbortSignal.timeout(15_000) });
+    let response = await fetchPage();
+    for (const fallbackDelay of [1_000, 2_000]) {
+      if (response.status !== 429) break;
+      const delay = retryDelay(response.headers.get("Retry-After"), fallbackDelay);
+      if (delay > 10_000) break;
+      await response.body?.cancel();
+      await setTimeout(delay);
+      response = await fetchPage();
+    }
     if (!response.ok) throw new Error(`${id} returned HTTP ${response.status}`);
     const body: unknown = await response.json();
     if (!toncenter) return body;
@@ -98,6 +108,13 @@ export function createTestnetHistorySource(provider: TestnetHistoryProvider, opt
       };
     },
   };
+}
+
+function retryDelay(header: string | null, fallbackDelay: number): number {
+  if (header === null) return fallbackDelay;
+  if (/^\d+$/.test(header)) return Number(header) * 1_000;
+  const retryAt = Date.parse(header);
+  return Number.isNaN(retryAt) ? fallbackDelay : Math.max(0, retryAt - Date.now());
 }
 
 function record(value: unknown): JsonRecord {

@@ -281,9 +281,34 @@ test("capture refuses inactive accounts, imprecise numbers, and gaps or mismatch
   await assert.rejects(attempt({ ...active, last_transaction_hash: "a" }, {}), /invalid hex data/);
   await assert.rejects(createTestnetHistorySource("toncenter", { fetch: async () => Response.json({ ok: false }) }).fetchSnapshot(address),
     /unsuccessful response/);
-  await assert.rejects(createTestnetHistorySource("toncenter", { fetch: async () => new Response(null, { status: 429 }) }).fetchSnapshot(address),
+  await assert.rejects(createTestnetHistorySource("toncenter", {
+    fetch: async () => new Response(null, { status: 429, headers: { "Retry-After": "60" } }),
+  }).fetchSnapshot(address),
     /HTTP 429/);
   assert.equal(await runCli(["capture-testnet", address, "--provider", "unsupported"], { stdout: () => {}, stderr: () => {} }), 2);
+});
+
+test("testnet history honors rate-limit headers and caps retry attempts", async () => {
+  const endpoint = "https://testnet.toncenter.com/api/v2/getAddressInformation";
+  const headers = ["0", "Thu, 01 Jan 1970 00:00:00 GMT"];
+  const rateLimited = (retryAfter: string) => new Response("rate limited", { status: 429, headers: { "Retry-After": retryAfter } });
+  let calls = 0;
+  const recovering = createTestnetHistorySource("toncenter", { fetch: async (input) => {
+    const url = new URL(String(input));
+    assert.equal(url.origin + url.pathname, endpoint);
+    const header = headers[calls++];
+    return header === undefined ? Response.json({ ok: true, result: { state: "uninitialized" } }) : rateLimited(header);
+  } });
+  await assert.rejects(recovering.fetchSnapshot(address), /account is not active/);
+  assert.equal(calls, 3);
+
+  calls = 0;
+  const busy = createTestnetHistorySource("toncenter", { fetch: async () => {
+    calls += 1;
+    return rateLimited("0");
+  } });
+  await assert.rejects(busy.fetchSnapshot(address), /HTTP 429/);
+  assert.equal(calls, 3);
 });
 
 test("verify-testnet derives the queried address and replays evidence from both providers", async (context) => {
