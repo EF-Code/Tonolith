@@ -24,14 +24,14 @@ network checks remain open.
 | Acton functional suite | `acton test --fuzz-seed 42` | PASS (56 tests) |
 | TypeScript typecheck | `npm run typecheck` | PASS |
 | TypeScript build | `npm run build` | PASS |
-| TypeScript suite | `npm run test:coverage` | PASS (115 tests) |
+| TypeScript suite | `npm run test:coverage` | PASS (119 tests) |
 | Clean-directory reproducibility | `tests/v2/reproducibility.test.ts` | PASS |
 | Local Acton Fibonacci script | `acton script scripts/deploy-v2-fibonacci.tolk` | PASS (97 single-step advances, seven output events, final hash agrees with TypeScript) |
 | Acton Fibonacci on a testnet fork | `acton script --fork-net testnet --fork-block-number 102645407 scripts/deploy-v2-fibonacci.tolk` | PASS (same 97 advances, seven outputs, and final state hash in fork emulation) |
-| Native local validator | `node scripts/verify-local-validator.mjs --fibonacci --ton-dir <release-directory>` | PASS (97 accepted advances, seven decoded output events, stale advance rejected, balance reconciled) |
+| Native local validator | `node scripts/verify-local-validator.mjs --fibonacci --ton-dir <release-directory>` | PASS (97 replayed batch receipts, seven output events, stale rejection, phase measurements and balance reconciliation) |
 | Acton gas snapshot | `acton test --snapshot benchmarks/gas-v2.json --fuzz-seed 42` | PASS (snapshot checked in) |
-| Acton source-level union coverage | `npm run test:contract:coverage` | PASS for repository gate (99.87% lines, 76.08% raw branch edges, 89.11% blended) |
-| TypeScript coverage | `npm run test:coverage` | PASS (98.98% lines, 91.25% branches, 99.16% functions) |
+| Acton source-level union coverage | `npm run test:contract:coverage` | PASS for repository gate (99.87% lines, 76.04% raw branch edges, 89.09% blended) |
+| TypeScript coverage | `npm run test:coverage` | PASS (99.07% lines, 91.34% branches, 99.18% functions) |
 | v2 release-delta mutation run | `npm run test:contract:mutation` | PASS (49 mutants, 45 killed, 4 compile-invalid, 0 survivors, 100.0% score) |
 | v2 full dependency mutation audit | `acton test --mutate --mutate-contract TonolithCoreV2 --mutation-levels critical,major --mutation-workers 2 --fuzz-seed 42` | OPEN (624 mutants, 566 killed, 29 survivors, 29 compile-invalid, 95.1% score) |
 
@@ -39,9 +39,9 @@ The raw branch-edge percentage remains below the guide's 90% branch threshold.
 The repository gate uses source-level union line and blended thresholds over
 the contract sources. The release-delta mutation command starts from
 `67c7f302cb90abedbb2f85368e77f6f3948543eb`. The recorded full dependency audit
-had 29 survivors, primarily in defensive queue and lookup branches. Rerunning
-those 29 with the new delivery-order regression killed 570 and 571 and left
-27 survivors.
+had 29 survivors, primarily in defensive queue and lookup branches. Targeted
+reruns caught the two delivery-order mutations, 570 and 571, and the two
+full-inbox mutations, 24 and 131, leaving 25 survivors.
 
 The native TON validator reproduced an action rollback when a refund exceeded
 the value remaining in an advance. The fixed build skips the optional refund,
@@ -65,9 +65,10 @@ local contract gas is `47,538`, and its worst-case trace is `47,847` gas. The
 2/4/8/16/32/64 candidates are not accepted by the immutable single-step
 profile and are therefore not represented as accepted gas measurements. No
 candidate can pass the guide's 40%-of-testnet-reference rule until a real
-testnet reference exists. Action count, storage-cell growth, message-size, and
-testnet fee gates remain open because Acton does not provide a stable release
-table for those fields.
+testnet reference exists. The native validator reads action counts, outbound
+message sizes, and fee breakdowns from receipt cells. The deployment and head
+data measurements record endpoint storage growth. Public measurements and
+masterchain finality remain open. [Native validator evidence](LOCAL_VALIDATOR.md)
 
 ## Deterministic benchmark vectors
 
@@ -89,9 +90,10 @@ initial data hash that Acton reported from the Fibonacci StateInit.
 
 The testnet signing wallet received two transfers of 2 TON and held
 3.999999998 TON after fees. Public v2 deployment and public fee measurements
-are pending. TONCenter and TonAPI returned identical account state and
-transaction BOCs for the 98-transaction v1 account history. Both the read-only
-keeper and live verifier detected that the derived v2 testnet account is
+are pending. TONCenter and TonAPI returned identical account state,
+transaction BOCs, and decoded resource figures for the 98-transaction v1
+account history. The read-only keeper and live verifier detected that the
+derived v2 testnet account is
 inactive. [Testnet validation runbook](TESTNET_VALIDATION.md)
 
 When the local gates pass, use the procedure in

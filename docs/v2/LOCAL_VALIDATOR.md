@@ -6,7 +6,9 @@ the TypeScript emulator. It checks direct external rejection with exit code
 `191`, a stale internal advance with exit code `120`, the output commitment,
 and successful action processing at the minimum advance value. It reconstructs
 transaction cells from the validator's receipt dumps, checks each transaction
-hash and logical time, and replays each decoded batch event. The optional
+hash and logical time, and replays each decoded batch event. It also reads
+compute, storage, and action figures from the receipt and counts unique data
+cells and bits at deployment and at the final account head. The optional
 Fibonacci run extends the smoke check to 97 advances and seven outputs.
 
 ## Observed transactions
@@ -41,6 +43,21 @@ one rejected stale advance carried 980,000,000 nanotons and paid a combined
 201,308,866 nanotons in contract transaction fees. The balance grew from
 999,929,932 nanotons after deployment to 1,778,621,066 nanotons at `HALT`.
 
+The raw-receipt resource rerun reached the same final state in transaction
+`8c99ef2f13a6babb33438b8a261517c48946a3b50759cbc68f5063a94bda8ee6`.
+The recovered receipts link the deployment, all 97 accepted advances, and the
+stale rejection in one 99-transaction history.
+
+| Measurement | Observed locally |
+| --- | --- |
+| Gas per accepted advance | 26,782–32,228 |
+| Peak actions in one advance | 4 |
+| Peak outbound message size in one advance | 2,963 bits across 5 cells |
+| Data at deployment and final head | 4,851 bits across 20 unique cells at each endpoint |
+| Fees for accepted advances | 200,993,780 nanotons |
+| Fee for the stale advance | 315,072 nanotons |
+| Final contract balance | 1,778,621,080 nanotons |
+
 ## Reproduce the run
 
 Use the Linux TON `v2026.11` release archive for your architecture. The runner
@@ -70,8 +87,8 @@ node scripts/verify-local-validator.mjs --ton-dir /path/to/ton-release
 
 The starter binds to loopback and creates fresh genesis keys in
 `build/local-validator`. The verifier reports JSON lines and saves transaction
-dumps, reconstructed transaction BOCs, and signed local message BOCs in an
-ignored directory under that path.
+dumps, reconstructed transaction BOCs, signed local message BOCs, and the
+final account data BOC in an ignored directory under that path.
 The private chain uses global ID `-217`. The pinned testnet configuration cells
 provide VM capabilities, storage prices, gas prices, and forwarding prices for
 the local run. [Configuration cells](../../spec/v2/local-validator-config.json)

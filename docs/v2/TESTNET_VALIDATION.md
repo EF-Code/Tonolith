@@ -137,7 +137,7 @@ After a single-core run, derive the expected address and commitments from its
 artifact and compiled contract and replay the live history.
 
 ```sh
-node dist/tools/tonolith-v2.js verify-testnet <artifact-dir> --code build/TonolithCoreV2.json
+node dist/tools/tonolith-v2.js verify-testnet <artifact-dir> --code build/TonolithCoreV2.json --trace testnet-trace.json
 ```
 
 The verifier reads TONCenter and TonAPI independently. Each source anchors its
@@ -146,7 +146,22 @@ from the activating transaction. Replay checks each batch receipt and the
 final account data. For Fibonacci, require final status `3` (HALT), 97
 accepted advances, and the expected output commitment. Record shard inclusion
 and its masterchain reference separately. Provider agreement alone does not
-establish finality.
+establish finality. The optional `--trace` writes a visualizer-compatible
+file when replay verifies. Its frames carry the receipt hashes, and its
+unresolved list records the outstanding finality check.
+
+Measure resource use from the same verified history.
+
+```sh
+node dist/tools/tonolith-v2.js benchmark testnet <artifact-dir> --code build/TonolithCoreV2.json
+```
+
+The report includes gas, fees by transaction phase, action counts, and the
+action phase's total outbound message size for every accepted advance. It
+also counts unique data cells and bits at deployment and at the verified
+account head. Compare those two samples for endpoint growth. The forwarding
+and action fee fields come from the TON action phase and can overlap. Use
+`totalFeesNano` for the total debited by the transaction.
 
 Archive each provider's evidence after the keeper has stopped submitting.
 
@@ -162,6 +177,8 @@ the same stable account head. The capture supports active accounts with up to
 10,000 ordinary transactions and requires a complete predecessor chain.
 Optional credentials come from `TONCENTER_API_KEY` and `TONAPI_KEY`. Set
 `NODE_USE_ENV_PROXY=1` when the Node.js CLI needs the environment's HTTP proxy.
+Each history request can retry a rate limit twice and honors provider delays
+of up to ten seconds.
 
 ## Multi-core boundary
 
