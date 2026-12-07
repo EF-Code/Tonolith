@@ -40,6 +40,7 @@ export interface RawTransactionSnapshot {
 export interface RawChainSnapshot {
   readonly source: string;
   readonly network: string;
+  readonly transactionEvidence?: "ton-boc";
   readonly account: RawAccountSnapshot;
   readonly transactions: readonly RawTransactionSnapshot[];
 }

@@ -3,7 +3,8 @@ import test from "node:test";
 import { Address, beginCell, Cell, Dictionary, storeMessage, storeTransaction, type Message, type Transaction } from "@ton/core";
 import { buildArtifact } from "../../packages/artifact/src/manifest.js";
 import { buildV2StateInitFromArtifact } from "../../packages/sdk/src/stateinit.js";
-import { decodeTonTransaction, verifyRunFromSources, type RawChainSnapshot } from "../../packages/verifier/src/index.js";
+import { createTestnetHistorySource, decodeTonTransaction, verifyRunFromSources, type RawChainSnapshot } from "../../packages/verifier/src/index.js";
+import { runCli } from "../../tools/tonolith-v2.js";
 
 const code = beginCell().storeBit(true).endCell();
 const artifact = buildArtifact("NOP\n", { name: "transaction-fixture" });
@@ -96,4 +97,75 @@ test("raw history verifies deployment provenance and rejects fabricated normaliz
   assert.match(tampered.errors.join("\n"), /does not start at the account's first transaction/);
   assert.match(tampered.errors.join("\n"), /successful deployment StateInit/);
   assert.match(tampered.errors.join("\n"), /decoded transaction differs/);
+});
+
+test("testnet sources independently anchor paginated raw receipts to the account head", async () => {
+  const genesis = makeTransaction();
+  const latest = makeTransaction({
+    lt: 23n, prevTransactionLt: 12n, prevTransactionHash: BigInt(`0x${genesis.hash().toString("hex")}`),
+    oldStatus: "active", inMessage: credit,
+  });
+  const encoded = (cell: Cell, format: BufferEncoding) => cell.toBoc({ idx: format === "hex" }).toString(format);
+  for (const provider of ["toncenter", "tonapi"] as const) {
+    const isToncenter = provider === "toncenter";
+    const format = isToncenter ? "base64" : "hex";
+    const genesisId = { hash: genesis.hash().toString(format), lt: "12" };
+    const latestId = { hash: latest.hash().toString(format), lt: "23" };
+    const account = { code: encoded(code, format), data: encoded(deployment.data, format), balance: "200" };
+    const calls: string[] = [];
+    const mockedFetch: typeof fetch = async (input, init) => {
+      const url = new URL(String(input));
+      const headers = new Headers(init?.headers);
+      assert.equal(headers.get(isToncenter ? "X-API-Key" : "Authorization"), isToncenter ? "test-key" : "Bearer test-key");
+      if (isToncenter) assert.equal(url.searchParams.get("address"), address);
+      calls.push(url.pathname);
+      if (!url.pathname.endsWith(isToncenter ? "/getTransactions" : "/transactions")) {
+        return Response.json(isToncenter
+          ? { ok: true, result: { ...account, state: "active", last_transaction_id: latestId } }
+          : { ...account, status: "active", last_transaction_hash: latestId.hash, last_transaction_lt: Number(latestId.lt) });
+      }
+      const firstPage = calls.length === 2;
+      const cell = firstPage ? latest : genesis;
+      const txId = firstPage ? latestId : genesisId;
+      if (isToncenter) {
+        assert.equal(url.searchParams.get("lt"), txId.lt);
+        assert.equal(url.searchParams.get("hash"), txId.hash);
+        return Response.json({ ok: true, result: [{ transaction_id: txId, data: encoded(cell, format) }] });
+      }
+      assert.equal(url.searchParams.get("before_lt"), firstPage ? "24" : "13");
+      return Response.json({ transactions: [{ ...txId, raw: encoded(cell, format) }] });
+    };
+    const source = createTestnetHistorySource(provider, { fetch: mockedFetch, apiKey: "test-key" });
+    const snapshot = await source.fetchSnapshot(address);
+    assert.equal(snapshot.source, `${provider}-testnet`);
+    assert.equal(snapshot.transactionEvidence, "ton-boc");
+    assert.deepEqual(snapshot.account.lastTransaction, { hash: latest.hash().toString("hex"), lt: "23" });
+    assert.equal(snapshot.account.codeBoc, encode(code));
+    assert.equal(snapshot.account.stateInitBoc, encode(deployment.stateInitCell));
+    assert.deepEqual(snapshot.transactions.map((transaction) => transaction.hash), [genesis, latest].map((cell) => cell.hash().toString("hex")));
+    assert.equal(calls.length, 3);
+    assert.match(calls[0]!, isToncenter ? /getAddressInformation$/ : /v2\/blockchain\/accounts\//);
+  }
+});
+
+test("capture refuses inactive accounts, imprecise numbers, and gaps or mismatches in raw history", async () => {
+  const cell = makeTransaction();
+  const hex = (value: Cell) => value.toBoc().toString("hex");
+  const hash = cell.hash().toString("hex");
+  const active = { status: "active", code: hex(code), data: hex(deployment.data), balance: 200, last_transaction_hash: hash, last_transaction_lt: 12 };
+  const attempt = (account: unknown, page: unknown) => {
+    const source = createTestnetHistorySource("tonapi", { fetch: async (input) =>
+      Response.json(String(input).includes("/transactions") ? page : account) });
+    return source.fetchSnapshot(address);
+  };
+  await assert.rejects(attempt({ ...active, status: "uninit" }, {}), /account is not active/);
+  await assert.rejects(attempt({ ...active, last_transaction_lt: Number.MAX_SAFE_INTEGER + 1 }, {}), /imprecise unsigned integer/);
+  await assert.rejects(attempt(active, { transactions: [] }), /history is missing/);
+  await assert.rejects(attempt(active, { transactions: [{ lt: 13, hash, raw: hex(cell) }] }), /outside the anchored history/);
+  await assert.rejects(attempt({ ...active, last_transaction_hash: "a" }, {}), /invalid hex data/);
+  await assert.rejects(createTestnetHistorySource("toncenter", { fetch: async () => Response.json({ ok: false }) }).fetchSnapshot(address),
+    /unsuccessful response/);
+  await assert.rejects(createTestnetHistorySource("toncenter", { fetch: async () => new Response(null, { status: 429 }) }).fetchSnapshot(address),
+    /HTTP 429/);
+  assert.equal(await runCli(["capture-testnet", address, "--provider", "unsupported"], { stdout: () => {}, stderr: () => {} }), 2);
 });

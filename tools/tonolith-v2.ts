@@ -13,7 +13,7 @@ import { buildV2StateInitFromArtifact } from "../packages/sdk/src/stateinit.js";
 import { createToncenterTestnetKeeperProvider, runKeeperOnce } from "../packages/keeper/src/index.js";
 import type { KeeperCoreConfig, KeeperCoreObservation } from "../packages/keeper/src/types.js";
 import { decodeTrace, encodeTrace, V2_TRACE_SCHEMA } from "../packages/trace/src/index.js";
-import { verifyRunFromSources, type RawChainSnapshot, type ReplayEvidence, type V2VerificationExpectations } from "../packages/verifier/src/index.js";
+import { createTestnetHistorySource, verifyRunFromSources, type RawChainSnapshot, type ReplayEvidence, type V2VerificationExpectations } from "../packages/verifier/src/index.js";
 
 export interface CliIo {
   readonly stdout: (value: string) => void;
@@ -33,6 +33,7 @@ export async function runCli(argv: readonly string[], io: CliIo = defaultIo): Pr
       case "run": return await runCommand(rest, io);
       case "derive-address": return await deriveAddressCommand(rest, io);
       case "deploy-plan": return await deployPlanCommand(rest, io);
+      case "capture-testnet": return await captureTestnetCommand(rest, io);
       case "verify-run": return await verifyRunCommand(rest, io);
       case "replay": return await replayCommand(rest, io);
       case "trace": return await traceCommand(rest, io);
@@ -156,6 +157,19 @@ async function deployPlanCommand(args: readonly string[], io: CliIo): Promise<nu
     actions: ["fund deployment wallet", "submit StateInit", "wait for inclusion", "wait for masterchain-referenced finality", "verify account commitments"],
     broadcast: false,
   }));
+  return 0;
+}
+
+async function captureTestnetCommand(args: readonly string[], io: CliIo): Promise<number> {
+  const address = args[0];
+  const provider = option(args, "--provider");
+  if (address === undefined || (provider !== "toncenter" && provider !== "tonapi")) {
+    return usage(io, 2, "capture-testnet requires <address> --provider toncenter|tonapi");
+  }
+  const source = createTestnetHistorySource(provider, {
+    apiKey: provider === "toncenter" ? process.env.TONCENTER_API_KEY : process.env.TONAPI_KEY,
+  });
+  io.stdout(json(await source.fetchSnapshot(address)));
   return 0;
 }
 
@@ -365,7 +379,7 @@ function json(value: unknown): string {
 
 function usage(io: CliIo, code: number, message?: string): number {
   if (message !== undefined) io.stderr(message);
-  io.stderr("usage: tonolith <assemble|inspect|verify-artifact|run|derive-address|deploy-plan|replay|verify-run|trace|keeper|benchmark> ...");
+  io.stderr("usage: tonolith <assemble|inspect|verify-artifact|run|derive-address|deploy-plan|capture-testnet|replay|verify-run|trace|keeper|benchmark> ...");
   return code;
 }
 

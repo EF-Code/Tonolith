@@ -119,7 +119,7 @@ export function verifySnapshotIdentity(snapshot: RawChainSnapshot, expectations:
   if (head !== undefined && last !== undefined && (!sameHash(head.hash, last.hash) || head.lt !== last.lt)) {
     errors.push(`history does not reach the account head from ${snapshot.source}`);
   }
-  if (snapshot.transactions.some((transaction) => transaction.transactionBoc !== undefined)) {
+  if (snapshot.transactionEvidence === "ton-boc" || snapshot.transactions.some((transaction) => transaction.transactionBoc !== undefined)) {
     if (head === undefined) errors.push("raw transaction history is missing the account head");
     errors.push(...verifyRawHistory(snapshot, expectations.address));
   }
@@ -128,7 +128,8 @@ export function verifySnapshotIdentity(snapshot: RawChainSnapshot, expectations:
 
 function verifyRawHistory(snapshot: RawChainSnapshot, address: string): string[] {
   const errors: string[] = [];
-  const first = snapshot.transactions[0]!;
+  const first = snapshot.transactions[0];
+  if (first === undefined) return errors;
   if (first.prevTransactionLt !== "0" || first.prevTransactionHash !== "0".repeat(64)) {
     errors.push("raw transaction history does not start at the account's first transaction");
   }
@@ -492,6 +493,7 @@ function sumFees(transactions: readonly RawTransactionSnapshot[]): string | unde
 function snapshotFingerprint(snapshot: RawChainSnapshot): string {
   return JSON.stringify({
     network: snapshot.network,
+    transactionEvidence: snapshot.transactionEvidence,
     account: snapshot.account,
     transactions: snapshot.transactions,
   });
