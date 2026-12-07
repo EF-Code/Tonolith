@@ -1818,6 +1818,34 @@ get fun `test v2 YIELD reclaims a full inbox and preserves inputs for the next e
     expect(core.deploy(peer, { value: ton("1") })).toHaveSuccessfulDeploy({ to: core.address });
     expect(core.getInboxCountV2()).toEqual(16);
     val inputCommitment = core.getInputCommitmentV2();
+    val fullStateHash = core.getCoreStateHashV2();
+    val fresh = 0xebab928bc0d489fe6c1a37c3aaee7b39fd3195745f3b6937485f6f53627418d8;
+    val delivery = createMessage({
+        bounce: false,
+        value: MIN_DELIVERY_VALUE_V2,
+        dest: core.address,
+        body: V2DeliverInput {
+            abiVersion: ABI_VERSION_V2,
+            queryId: 1,
+            runId: 0,
+            outputId: fresh,
+            sourceCoreId: 1,
+            destinationCoreId: 0,
+            sourceEpoch: 1,
+            destinationEpoch: 2,
+            sourcePort: 0,
+            destinationPort: 2,
+            sequence: 1,
+            value: 7,
+            sourceInstructionCount: 1,
+            sourceState: V2Hash { value: 0 }.toCell(),
+        },
+    });
+    val rejected = net.send(peer, delivery);
+    expect(rejected).toHaveFailedTx({ to: core.address, exitCode: ErrorsV2.QueueFull });
+    val rejectedDelivery = rejected.findTransaction<V2DeliverInput>({ to: core.address, success: false })!;
+    expect(rejectedDelivery.getUsedGas()).toBeLess(120000);
+    expect(core.getCoreStateHashV2()).toEqual(fullStateHash);
 
     expect(advanceV2OnceForTest(core, peer)).toHaveSuccessfulTx<V2Advance>();
     expect(core.getEpochV2()).toEqual(2);
@@ -1827,37 +1855,7 @@ get fun `test v2 YIELD reclaims a full inbox and preserves inputs for the next e
     expect(core.getInputCountV2()).toEqual(16);
     expect(core.getInputCommitmentV2()).toEqual(inputCommitment);
 
-    val fresh = v2OutputId(
-        0,
-        1,
-        0,
-        1,
-        2,
-        0,
-        2,
-        1,
-        7,
-        1,
-    );
-    expect(
-        sendDeliverInputV2ForTest(
-            core,
-            peer,
-            1,
-            0,
-            fresh,
-            1,
-            0,
-            1,
-            2,
-            0,
-            2,
-            1,
-            7,
-            1,
-            0,
-        ),
-    ).toHaveSuccessfulTx<V2DeliverInput>();
+    expect(net.send(peer, delivery)).toHaveSuccessfulTx<V2DeliverInput>();
     expect(core.getInboxSlotV2(2, 2, 1)).toEqual(0x107);
     expect(core.getInputCountV2()).toEqual(17);
 }
