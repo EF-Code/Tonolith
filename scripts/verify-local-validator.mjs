@@ -11,7 +11,7 @@ import { buildArtifact } from "../dist/packages/artifact/src/manifest.js";
 import { stateHash } from "../dist/packages/emulator/src/commitments.js";
 import { advance } from "../dist/packages/emulator/src/executor.js";
 import { buildV2StateInitFromArtifact } from "../dist/packages/sdk/src/stateinit.js";
-import { decodeTonTransaction, verifyAdvanceBatch } from "../dist/packages/verifier/src/index.js";
+import { countDataCells, decodeTonTransaction, readTonTransactionResources, verifyAdvanceBatch } from "../dist/packages/verifier/src/index.js";
 
 const { values: options } = parseArgs({ options: {
     "ton-dir": { type: "string" },
@@ -124,11 +124,12 @@ function readTransaction(receipt) {
         while (lines[cursor]?.[1].length > depth) builder.storeRef(readCell(depth + 1));
         return builder.endCell();
     }
-    const transaction = decodeTonTransaction(readCell(0), address);
+    const cell = readCell(0);
+    const transaction = decodeTonTransaction(cell, address);
     assert.equal(transaction.hash, receipt.hash.toLowerCase());
     assert.equal(transaction.lt, receipt.lt);
     writeFileSync(join(receipts, `tx-${receipt.lt}.boc`), Buffer.from(transaction.transactionBoc, "base64"));
-    return { dump, transaction };
+    return { transaction, resources: readTonTransactionResources(cell) };
 }
 
 const sequence = getters(wallet.toRawString(), "seqno");
@@ -171,9 +172,9 @@ for (let index = 0; index < steps; index += 1) {
     }
     const receipt = latestTransaction();
     assert(receipt);
-    const { dump, transaction } = readTransaction(receipt);
+    const { transaction, resources } = readTransaction(receipt);
     assert.equal(transaction.success, true);
-    assert.match(dump, /tr_phase_action success:1/);
+    assert(resources.action);
     assert.equal(verifyAdvanceBatch(transaction, decodeAdvanceV2(body), current, expected), undefined);
     const expectedEvents = expected.legacyOutputs.map((output) => ({
         kind: "legacyOutputCommitted", queryId: request.queryId, runId: request.runId,
@@ -182,11 +183,11 @@ for (let index = 0; index < steps; index += 1) {
     const events = transaction.outbound.filter((message) => message.type === "external-out")
         .map((message) => decodeV2Event(Cell.fromBase64(message.bodyBoc)));
     assert.deepEqual(events.filter((event) => event.kind === "legacyOutputCommitted"), expectedEvents);
-    record("advance", { index: index + 1, ...receipt, gasUsed: Number(transaction.gasUsed), stateHash: expected.nextStateHash, output: expected.legacyOutputs[0]?.value });
+    record("advance", { index: index + 1, ...receipt, ...resources, stateHash: expected.nextStateHash, output: expected.legacyOutputs[0]?.value });
     current = expected.state;
 
     if (index === 0) {
-        assert.match(dump, /skipped_actions:1/);
+        assert.equal(resources.action.skippedActions, 1);
         submit(seqno++, body, "0.01");
         const stale = await until(() => {
             const latest = latestTransaction();
@@ -202,4 +203,11 @@ for (let index = 0; index < steps; index += 1) {
 
 assert.deepEqual(outputs, options.fibonacci ? [1, 1, 2, 3, 5, 8, 13] : [7]);
 assert.equal(getters(address, "getStatusV2")?.[0], 3n);
-record("final", { ...latestTransaction(), outputs, steps, stateHash: stateHash(current), receipts });
+const finalDataFile = join(receipts, "account-data.boc");
+lite(`saveaccountdata ${finalDataFile} ${address}`);
+const finalData = Cell.fromBoc(readFileSync(finalDataFile))[0];
+assert.equal(finalData.refs[1].hash().toString("hex"), stateHash(current));
+record("final", {
+    ...latestTransaction(), outputs, steps, stateHash: stateHash(current), receipts,
+    deploymentData: countDataCells(deployment.data), accountHeadData: countDataCells(finalData),
+});

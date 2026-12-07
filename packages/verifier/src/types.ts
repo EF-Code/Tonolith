@@ -73,6 +73,28 @@ export interface ReplayEvidence {
   readonly peerIdsByAddress?: Readonly<Record<string, number>>;
 }
 
+export interface TransactionResources {
+  readonly totalFeesNano: bigint;
+  readonly gasUsed?: bigint;
+  readonly computeFeesNano?: bigint;
+  readonly storageFeesNano?: bigint;
+  readonly action?: {
+    readonly totalActions: number;
+    readonly skippedActions: number;
+    readonly messagesCreated: number;
+    readonly messageBits: bigint;
+    readonly messageCells: bigint;
+    readonly feesNano?: bigint;
+    readonly forwardingFeesNano?: bigint;
+  };
+}
+
+export interface RunResources {
+  readonly deploymentData: { readonly bits: number; readonly cells: number };
+  readonly accountHeadData: { readonly bits: number; readonly cells: number };
+  readonly advances: readonly (TransactionResources & { readonly hash: string; readonly lt: string })[];
+}
+
 export interface VerificationReport {
   readonly overall: "verified" | "failed" | "incomplete";
   readonly network: string;
@@ -103,6 +125,7 @@ export interface VerificationReport {
   readonly finalPc?: number;
   readonly outputCommitment?: Hash256;
   readonly totalFeesNano?: string;
+  readonly resources?: RunResources;
   readonly stateSnapshotsChecked: number;
   readonly replayedMessageKinds: readonly string[];
   readonly errors: readonly string[];

@@ -266,7 +266,7 @@ test("v2 CLI covers artifact inspection, StateInit planning, traces, keeper, and
 
     const benchmarkTestnet = await capture((io) => runCli(["benchmark", "testnet", artifact], io));
     assert.equal(benchmarkTestnet.code, 1);
-    assert.match(benchmarkTestnet.stdout, /raw providers are required/);
+    assert.match(benchmarkTestnet.stdout, /--code/);
     const empty = await capture((io) => runCli([], io));
     assert.equal(empty.code, 2);
     const unknown = await capture((io) => runCli(["not-a-command"], io));

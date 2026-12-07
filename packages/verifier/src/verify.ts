@@ -15,7 +15,8 @@ import { batchCommitment, stateHash } from "../../emulator/src/commitments.js";
 import type { LegacyOutput, V2State } from "../../emulator/src/model.js";
 import { STOP_REASON } from "../../isa/src/constants.js";
 import type { Hash256 } from "../../abi/src/messages.js";
-import { decodeTonTransaction } from "./transaction.js";
+import { countDataCells } from "./resources.js";
+import { decodeTonTransaction, readTonTransactionResources } from "./transaction.js";
 import type {
   RawAccountSnapshot,
   RawChainSnapshot,
@@ -23,6 +24,7 @@ import type {
   RawMessageSnapshot,
   RawTransactionSnapshot,
   ReplayEvidence,
+  RunResources,
   V2VerificationExpectations,
   VerificationReport,
 } from "./types.js";
@@ -83,6 +85,8 @@ export async function verifyRunFromSources(
   const deployment = deploymentSummary(first.account, first.transactions);
   const totalFeesNano = sumFees(first.transactions);
   const overall: VerificationReport["overall"] = errors.length > 0 ? "failed" : unresolved.length > 0 ? "incomplete" : "verified";
+  const resources = overall === "verified" && first.transactions[0]?.transactionBoc !== undefined
+    ? measureResources(first) : undefined;
   const reportBase = {
     overall,
     network: expectations.network,
@@ -107,8 +111,19 @@ export async function verifyRunFromSources(
     unresolved,
     ...(final === undefined ? {} : { finalStateHash: stateHash(final), finalStatus: final.status, finalPc: final.pc, outputCommitment: final.outputCommitment }),
     ...(totalFeesNano === undefined ? {} : { totalFeesNano }),
+    ...(resources === undefined ? {} : { resources }),
   };
   return deployment === undefined ? reportBase : { ...reportBase, deployment };
+}
+
+function measureResources(snapshot: RawChainSnapshot): RunResources {
+  const initialData = loadStateInit(firstCell(snapshot.account.stateInitBoc!).beginParse()).data!;
+  const headData = firstCell(snapshot.account.dataBoc!);
+  const advances: RunResources["advances"] = snapshot.transactions.flatMap((transaction) => {
+    if (!transaction.success || transaction.inbound === undefined || parseMessageBody(transaction.inbound).message?.kind !== "advance") return [];
+    return [{ hash: transaction.hash, lt: transaction.lt, ...readTonTransactionResources(firstCell(transaction.transactionBoc!)) }];
+  });
+  return { deploymentData: countDataCells(initialData), accountHeadData: countDataCells(headData), advances };
 }
 
 export function verifySnapshotIdentity(snapshot: RawChainSnapshot, expectations: V2VerificationExpectations): string[] {

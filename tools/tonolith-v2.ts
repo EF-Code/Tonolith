@@ -175,6 +175,12 @@ async function verifyTestnetCommand(args: readonly string[], io: CliIo): Promise
   const directory = args[0];
   const codePath = option(args, "--code");
   if (directory === undefined || codePath === undefined) return usage(io, 2, "verify-testnet requires <artifact-dir> --code <acton-build.json|code.boc>");
+  const report = await verifyTestnetArtifact(directory, codePath);
+  io.stdout(json(report));
+  return report.overall === "verified" ? 0 : 1;
+}
+
+async function verifyTestnetArtifact(directory: string, codePath: string) {
   const [artifact, code] = await Promise.all([loadArtifactDirectory(directory), loadContractCode(codePath)]);
   const { address, codeHash, dataHash, stateInitHash, initialState } = buildV2StateInitFromArtifact(code, artifact);
   const { programId, runId, romRoot, routeRoot, staticCommitment, coreId } = artifact.manifest;
@@ -182,11 +188,9 @@ async function verifyTestnetCommand(args: readonly string[], io: CliIo): Promise
     network: "testnet", address: address.toRawString(), codeHash, dataHash, stateInitHash,
     programId, runId, romRoot, routeRoot, staticCommitment, coreId, maxStepsPerAdvance: artifact.limits.maxStepsPerAdvance,
   };
-  const report = await verifyRunFromSources(expectations.address, expectations, [
+  return verifyRunFromSources(expectations.address, expectations, [
     testnetHistorySource("toncenter"), testnetHistorySource("tonapi"),
   ], { initialState, rom: artifact.assembly.words });
-  io.stdout(json(report));
-  return report.overall === "verified" ? 0 : 1;
 }
 
 function testnetHistorySource(provider: TestnetHistoryProvider) {
@@ -264,7 +268,16 @@ async function benchmarkCommand(args: readonly string[], io: CliIo): Promise<num
   const artifactPath = args[1];
   if (mode !== "local" && mode !== "testnet") return usage(io, 2, "benchmark requires local|testnet <artifact-or-deployment>");
   if (artifactPath === undefined) return usage(io, 2, "benchmark requires an artifact or deployment record");
-  if (mode === "testnet") return incompleteNetworkCommand("benchmark testnet", io, "testnet deployment record and raw providers are required");
+  if (mode === "testnet") {
+    const codePath = option(args, "--code");
+    if (codePath === undefined) return incompleteNetworkCommand("benchmark testnet", io, "an artifact directory and --code <acton-build.json|code.boc> are required");
+    const report = await verifyTestnetArtifact(artifactPath, codePath);
+    if (report.overall === "verified" && report.resources?.advances.length === 0) {
+      return incompleteNetworkCommand("benchmark testnet", io, "the verified history has no accepted advances to measure");
+    }
+    io.stdout(json({ command: "benchmark testnet", ...report }));
+    return report.overall === "verified" ? 0 : 1;
+  }
   const artifact = await loadArtifactDirectory(artifactPath);
   const state = artifactToInitialState(artifact);
   const result = advance(state, { rom: artifact.assembly.words }, {
