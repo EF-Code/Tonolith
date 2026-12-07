@@ -13,6 +13,7 @@ export interface RawAccountSnapshot {
 
 export interface RawMessageSnapshot {
   readonly direction: "in" | "out";
+  readonly type?: "internal" | "external-in" | "external-out";
   readonly source?: string;
   readonly destination?: string;
   readonly valueNano?: string;
@@ -27,10 +28,13 @@ export interface RawTransactionSnapshot {
   readonly prevTransactionLt?: string;
   readonly success: boolean;
   readonly exitCode?: number;
+  readonly gasUsed?: string;
   readonly inbound?: RawMessageSnapshot;
   readonly outbound: readonly RawMessageSnapshot[];
   readonly stateDataBoc?: string;
+  readonly deploymentStateInitBoc?: string;
   readonly feesNano?: string;
+  readonly transactionBoc?: string;
 }
 
 export interface RawChainSnapshot {

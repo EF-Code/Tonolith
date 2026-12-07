@@ -1,4 +1,5 @@
 import { Address, Cell, contractAddress, loadStateInit } from "@ton/core";
+import { isDeepStrictEqual } from "node:util";
 import { decodeV2Event, decodeV2Message, type LegacyOutputCommittedV2Event, type V2Message } from "../../abi/src/messages.js";
 import { romRoot } from "../../artifact/src/memory.js";
 import {
@@ -12,6 +13,7 @@ import {
 import { stateHash } from "../../emulator/src/commitments.js";
 import type { LegacyOutput } from "../../emulator/src/model.js";
 import type { Hash256 } from "../../abi/src/messages.js";
+import { decodeTonTransaction } from "./transaction.js";
 import type {
   RawAccountSnapshot,
   RawChainSnapshot,
@@ -41,7 +43,8 @@ export async function verifyRunFromSources(
   const unresolved: string[] = [];
   const first = snapshots[0];
   if (first === undefined) return incompleteReport(expectations, sourceIds, "no source returned a snapshot");
-  for (const snapshot of snapshots) {
+  for (const [index, snapshot] of snapshots.entries()) {
+    if (snapshot.source !== sourceIds[index]) errors.push(`unexpected source identity: ${snapshot.source}`);
     errors.push(...verifySnapshotIdentity(snapshot, expectations));
     errors.push(...verifyHistoryContinuity(snapshot.transactions));
   }
@@ -75,7 +78,7 @@ export async function verifyRunFromSources(
   }
   const counters = summarizeTransactions(first.transactions);
   const final = replayResult?.finalState;
-  const deployment = deploymentSummary(first.account);
+  const deployment = deploymentSummary(first.account, first.transactions);
   const totalFeesNano = sumFees(first.transactions);
   const overall: VerificationReport["overall"] = errors.length > 0 ? "failed" : unresolved.length > 0 ? "incomplete" : "verified";
   const reportBase = {
@@ -115,6 +118,33 @@ export function verifySnapshotIdentity(snapshot: RawChainSnapshot, expectations:
   const last = snapshot.transactions.at(-1);
   if (head !== undefined && last !== undefined && (!sameHash(head.hash, last.hash) || head.lt !== last.lt)) {
     errors.push(`history does not reach the account head from ${snapshot.source}`);
+  }
+  if (snapshot.transactions.some((transaction) => transaction.transactionBoc !== undefined)) {
+    if (head === undefined) errors.push("raw transaction history is missing the account head");
+    errors.push(...verifyRawHistory(snapshot, expectations.address));
+  }
+  return errors;
+}
+
+function verifyRawHistory(snapshot: RawChainSnapshot, address: string): string[] {
+  const errors: string[] = [];
+  const first = snapshot.transactions[0]!;
+  if (first.prevTransactionLt !== "0" || first.prevTransactionHash !== "0".repeat(64)) {
+    errors.push("raw transaction history does not start at the account's first transaction");
+  }
+  const deployments = snapshot.transactions.filter((transaction) => transaction.deploymentStateInitBoc !== undefined);
+  if (deployments.length !== 1 || deployments[0]?.success !== true ||
+    deployments[0].deploymentStateInitBoc !== snapshot.account.stateInitBoc) {
+    errors.push("raw transaction history does not establish a unique successful deployment StateInit");
+  }
+  for (const { stateDataBoc: _stateDataBoc, ...transaction } of snapshot.transactions) {
+    try {
+      if (transaction.transactionBoc === undefined) throw new Error("transaction BOC is missing");
+      const decoded = decodeTonTransaction(firstCell(transaction.transactionBoc), address);
+      if (!isDeepStrictEqual(decoded, transaction)) throw new Error("decoded transaction differs from the snapshot");
+    } catch (error) {
+      errors.push(`invalid raw transaction ${transaction.hash}: ${error instanceof Error ? error.message : String(error)}`);
+    }
   }
   return errors;
 }
@@ -401,7 +431,7 @@ function firstCell(boc: string): Cell {
   return cell;
 }
 
-function deploymentSummary(account: RawAccountSnapshot): VerificationReport["deployment"] {
+function deploymentSummary(account: RawAccountSnapshot, transactions: readonly RawTransactionSnapshot[]): VerificationReport["deployment"] {
   if (account.stateInitBoc === undefined) return undefined;
   try {
     const init = firstCell(account.stateInitBoc);
@@ -409,8 +439,10 @@ function deploymentSummary(account: RawAccountSnapshot): VerificationReport["dep
     const stateInitHash = init.hash().toString("hex");
     const codeHash = state.code === null || state.code === undefined ? undefined : state.code.hash().toString("hex");
     const dataHash = state.data === null || state.data === undefined ? undefined : state.data.hash().toString("hex");
+    const transaction = transactions.find((item) => item.deploymentStateInitBoc === account.stateInitBoc);
     return {
       stateInitHash,
+      ...(transaction === undefined ? {} : { transactionHash: transaction.hash, transactionLt: transaction.lt }),
       ...(codeHash === undefined ? {} : { codeHash }),
       ...(dataHash === undefined ? {} : { dataHash }),
     };
