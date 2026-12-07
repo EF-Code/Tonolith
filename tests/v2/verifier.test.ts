@@ -330,17 +330,41 @@ test("verifier replays authenticated delivery and acknowledgement state transiti
       },
     ],
   };
-  const source = (id: string): RawChainSource => ({ id, fetchSnapshot: async () => ({ ...snapshot, source: id }) });
-  const report = await verifyRunFromSources(
-    deployment.address.toRawString(),
-    { address: deployment.address.toRawString(), network: "testnet", codeHash: deployment.codeHash, dataHash: deployment.dataHash, stateInitHash: deployment.stateInitHash, programId: artifact.manifest.programId, runId: artifact.manifest.runId, romRoot: artifact.manifest.romRoot, routeRoot: artifact.manifest.routeRoot, staticCommitment: artifact.manifest.staticCommitment },
-    [source("protocol-fixture-a"), source("protocol-fixture-b")],
-    { initialState: deployment.initialState, rom: artifact.assembly.words, peerIdsByAddress: { [peerAddress]: 1 } },
-  );
+  const source = (id: string, value: RawChainSnapshot): RawChainSource => ({ id, fetchSnapshot: async () => ({ ...value, source: id }) });
+  const expectations = {
+    address: deployment.address.toRawString(), network: "testnet", codeHash: deployment.codeHash,
+    dataHash: deployment.dataHash, stateInitHash: deployment.stateInitHash, programId: artifact.manifest.programId,
+    runId: artifact.manifest.runId, romRoot: artifact.manifest.romRoot, routeRoot: artifact.manifest.routeRoot,
+    staticCommitment: artifact.manifest.staticCommitment,
+  };
+  const evidence = { initialState: deployment.initialState, rom: artifact.assembly.words };
+  const check = (value = snapshot, replay: Parameters<typeof verifyRunFromSources>[3] = evidence) => verifyRunFromSources(
+    expectations.address, expectations, [source("protocol-fixture-a", value), source("protocol-fixture-b", value)], replay);
+  const report = await check();
   assert.equal(report.overall, "verified");
   assert.equal(report.deliveredInputs, 1);
   assert.equal(report.duplicateDeliveries, 0);
   assert.deepEqual(report.replayedMessageKinds, ["advance", "deliverInput", "inputAccepted"]);
   assert.equal(report.stateSnapshotsChecked, 4);
   assert.equal(report.providerAgreement, true);
+
+  const otherAddress = `0:${"cd".repeat(32)}`;
+  const claimedBinding = await check(snapshot, { ...evidence, peerIdsByAddress: { [otherAddress]: 1 } });
+  assert.equal(claimedBinding.overall, "failed");
+  assert.match(claimedBinding.errors.join("\n"), /sender does not match deployment peer 1/);
+  const config = { ...evidence.initialState.config, routes: [] };
+  const changedRoutes = await check(snapshot, { ...evidence, initialState: { ...evidence.initialState, config } });
+  assert.equal(changedRoutes.overall, "failed");
+  assert.match(changedRoutes.errors.join("\n"), /replay routes do not match/);
+  const delivery = snapshot.transactions.at(-1)!;
+  const { source: _source, ...inbound } = delivery.inbound!;
+  const withSender = (source?: string) => ({
+    ...snapshot, transactions: [...snapshot.transactions.slice(0, -1), { ...delivery, inbound: { ...inbound, ...(source === undefined ? {} : { source }) } }],
+  });
+  const mismatchedSender = await check(withSender(otherAddress));
+  assert.equal(mismatchedSender.overall, "failed");
+  assert.match(mismatchedSender.errors.join("\n"), /sender does not match deployment peer 1/);
+  const missingSender = await check(withSender());
+  assert.equal(missingSender.overall, "incomplete");
+  assert.match(missingSender.unresolved.join("\n"), /source-core binding is missing/);
 });

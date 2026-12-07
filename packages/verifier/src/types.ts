@@ -70,7 +70,7 @@ export interface V2VerificationExpectations {
 export interface ReplayEvidence {
   readonly initialState: import("../../emulator/src/model.js").V2State;
   readonly rom: readonly number[];
-  /** Optional address-to-core bindings used to prove authenticated deliveries. */
+  /** Optional bindings to cross-check against the deployment's peer table. */
   readonly peerIdsByAddress?: Readonly<Record<string, number>>;
 }
 

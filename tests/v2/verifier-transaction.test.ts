@@ -8,7 +8,7 @@ import { encodeAdvanceV2, encodeBatchAdvancedV2, encodeLegacyOutputCommittedV2 }
 import { buildArtifact } from "../../packages/artifact/src/manifest.js";
 import { batchCommitment, coreStateCell } from "../../packages/emulator/src/commitments.js";
 import { advance } from "../../packages/emulator/src/executor.js";
-import { STOP_REASON } from "../../packages/isa/src/constants.js";
+import { MESSAGE_PREFIX, STOP_REASON } from "../../packages/isa/src/constants.js";
 import { buildV2StateInitFromArtifact } from "../../packages/sdk/src/stateinit.js";
 import { decodeTrace } from "../../packages/trace/src/schema.js";
 import { countDataCells, createTestnetHistorySource, decodeTonTransaction, readTonTransactionResources, verifyRunFromSources, type RawChainSnapshot } from "../../packages/verifier/src/index.js";
@@ -25,11 +25,11 @@ const deployMessage: Message = {
   body: Cell.EMPTY,
   init: deployment.stateInit,
 };
-const credit: Message = {
+const credit = {
   info: { type: "internal", src: owner, dest: deployment.address, value: { coins: 200n },
     ihrDisabled: true, ihrFee: 0n, forwardFee: 0n, bounce: true, bounced: false, createdLt: 1n, createdAt: 123 },
   body: code,
-};
+} satisfies Message;
 
 function makeTransaction(overrides: Partial<Transaction> = {}, messages: readonly Message[] = [outbound]): Cell {
   // storeTransaction serializes the dictionary with its configured value codec.
@@ -190,6 +190,29 @@ test("native batch logs prove each advance alongside the final account state", a
     assert.equal(failed.resources, undefined);
     assert.match(failed.errors.join("\n"), /batch advance event differs from replay/);
   }
+});
+
+test("replay treats a successful bounced delivery as a no-op", async () => {
+  const deploymentReceipt = decodeTonTransaction(makeTransaction(), address);
+  const bounced: Message = {
+    info: { ...credit.info, bounced: true },
+    body: beginCell().storeUint(0xffffffff, 32).storeUint(MESSAGE_PREFIX.deliverInput, 32).endCell(),
+  };
+  const latest = decodeTonTransaction(makeTransaction({
+    lt: 23n, prevTransactionLt: 12n, prevTransactionHash: BigInt(`0x${deploymentReceipt.hash}`), oldStatus: "active",
+    inMessage: bounced,
+  }, []), address);
+  const source = (id: string) => ({ id, fetchSnapshot: async (): Promise<RawChainSnapshot> => ({
+    source: id, network: "testnet", transactions: [deploymentReceipt, latest],
+    account: { address, codeBoc: encode(code), dataBoc: encode(deployment.data), stateInitBoc: encode(deployment.stateInitCell),
+      lastTransaction: { hash: latest.hash, lt: latest.lt } },
+  }) });
+  const report = await verifyRunFromSources(address, { ...artifact.manifest, ...deployment, address, network: "testnet" },
+    [source("a"), source("b")], { initialState: deployment.initialState, rom: artifact.assembly.words });
+  assert.equal(report.overall, "verified", report.errors.join("\n"));
+  assert.equal(report.deliveredInputs, 0);
+  assert.equal(report.finalStateHash, deployment.initialStateHash);
+  assert.deepEqual(report.resources?.advances, []);
 });
 
 test("testnet sources independently anchor paginated raw receipts to the account head", async () => {

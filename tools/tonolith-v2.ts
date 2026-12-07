@@ -320,6 +320,7 @@ function deserializeReplay(value: RunManifest["replay"]): ReplayEvidence | undef
   const initial = value.initialState;
   return {
     rom: value.rom,
+    ...(value.peerIdsByAddress === undefined ? {} : { peerIdsByAddress: value.peerIdsByAddress }),
     initialState: {
       ...initial,
       advanceCount: BigInt(initial.advanceCount),
@@ -338,7 +339,12 @@ function deserializeReplay(value: RunManifest["replay"]): ReplayEvidence | undef
 }
 
 interface DeployRunConfig { readonly artifactDir: string; readonly codeBoc: string; readonly workchain?: number; readonly requiredBalanceNano?: string; }
-interface RunManifest { readonly address: string; readonly expectations: V2VerificationExpectations; readonly sources: readonly { readonly id: string; readonly snapshot: string }[]; readonly replay?: { readonly rom: readonly number[]; readonly initialState: ReplayStateJson }; }
+interface RunManifest {
+  readonly address: string;
+  readonly expectations: V2VerificationExpectations;
+  readonly sources: readonly { readonly id: string; readonly snapshot: string }[];
+  readonly replay?: Omit<ReplayEvidence, "initialState"> & { readonly initialState: ReplayStateJson };
+}
 interface KeeperConfigFileJson {
   readonly core: Omit<KeeperCoreConfig, "advanceValueNano" | "dispatchValueNano"> & { readonly advanceValueNano: string | number; readonly dispatchValueNano: string | number };
   readonly observation?: Omit<KeeperCoreObservation, "advanceCount" | "inputCount"> & { readonly advanceCount: string | number; readonly inputCount: string | number };

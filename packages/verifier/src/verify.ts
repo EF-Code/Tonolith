@@ -2,6 +2,8 @@ import { Address, Cell, contractAddress, loadStateInit } from "@ton/core";
 import { isDeepStrictEqual } from "node:util";
 import { decodeV2Event, decodeV2Message, type AdvanceV2Message, type LegacyOutputCommittedV2Event, type V2Message } from "../../abi/src/messages.js";
 import { romRoot } from "../../artifact/src/memory.js";
+import { peerRootCell, type PeerDescriptor } from "../../artifact/src/peers.js";
+import { routeRoot } from "../../artifact/src/routes.js";
 import {
   acknowledgeOutput,
   advance,
@@ -69,8 +71,18 @@ export async function verifyRunFromSources(
   if (replay !== undefined && errors.length === 0) {
     const initialData = loadStateInit(firstCell(first.account.stateInitBoc!).beginParse()).data!;
     errors.push(...verifyReplayConfiguration(replay, expectations, initialData.refs[1]!));
-    if (errors.length === 0) {
-      replayResult = replayTransactions(first.transactions, replay, expectations, collectTrace);
+    let peerAddresses: ReadonlyMap<number, string> | undefined;
+    try {
+      const network = initialData.refs[3]!;
+      if (network.refs[0]?.hash().toString("hex") !== expectations.routeRoot.toLowerCase()) {
+        errors.push("deployment routes do not match the expected route root");
+      }
+      peerAddresses = readReplayPeerAddresses(network.refs[1]!, replay.peerIdsByAddress);
+    } catch (error) {
+      errors.push(`invalid replay peer bindings: ${error instanceof Error ? error.message : String(error)}`);
+    }
+    if (errors.length === 0 && peerAddresses !== undefined) {
+      replayResult = replayTransactions(first.transactions, replay, expectations, peerAddresses, collectTrace);
       errors.push(...replayResult.errors);
       unresolved.push(...replayResult.unresolved);
       const currentData = firstCell(first.account.dataBoc!);
@@ -258,7 +270,8 @@ export function verifyHistoryContinuity(transactions: readonly RawTransactionSna
   return errors;
 }
 
-export function parseMessageBody(message: RawMessageSnapshot): { readonly message?: V2Message; readonly empty?: true; readonly error?: string } {
+export function parseMessageBody(message: RawMessageSnapshot): { readonly message?: V2Message; readonly empty?: true; readonly bounced?: true; readonly error?: string } {
+  if (message.bounced === true) return { bounced: true };
   if (message.bodyBoc === undefined) return { error: "message body BOC is missing" };
   try {
     const body = firstCell(message.bodyBoc);
@@ -285,6 +298,7 @@ function replayTransactions(
   transactions: readonly RawTransactionSnapshot[],
   evidence: ReplayEvidence,
   expectations: V2VerificationExpectations,
+  peerAddresses: ReadonlyMap<number, string>,
   collectTrace: boolean,
 ): ReplayResult {
   let current = evidence.initialState;
@@ -300,7 +314,7 @@ function replayTransactions(
     if (transaction.inbound === undefined) continue;
     const parsed = parseMessageBody(transaction.inbound);
     if (parsed.message === undefined) {
-      if (transaction.success && !parsed.empty) errors.push(`successful transaction ${transaction.hash} has an undecodable inbound message`);
+      if (transaction.success && !parsed.empty && !parsed.bounced) errors.push(`successful transaction ${transaction.hash} has an undecodable inbound message`);
       continue;
     }
     const message = parsed.message;
@@ -351,12 +365,13 @@ function replayTransactions(
           });
           break;
         case "deliverInput": {
-          const authenticatedPeer = authenticatedPeerId(transaction.inbound.source, evidence);
-          if (authenticatedPeer === undefined) {
+          if (transaction.inbound.source === undefined) {
             unresolved.push(`authenticated source-core binding is missing at ${transaction.hash}`);
+          } else {
+            assertPeerAddress(transaction.inbound.source, message.sourceCoreId, peerAddresses);
           }
           const delivery: DeliverInputMessage = { ...message };
-          const result = deliverInput(current, delivery, authenticatedPeer ?? message.sourceCoreId);
+          const result = deliverInput(current, delivery, message.sourceCoreId);
           current = result.state;
           deliveredInputs += 1;
           if (result.duplicate) duplicateDeliveries += 1;
@@ -370,11 +385,12 @@ function replayTransactions(
           break;
         }
         case "inputAccepted": {
-          const authenticatedPeer = authenticatedPeerId(transaction.inbound.source, evidence);
-          if (authenticatedPeer === undefined) {
+          if (transaction.inbound.source === undefined) {
             unresolved.push(`authenticated destination-core binding is missing at ${transaction.hash}`);
+          } else {
+            assertPeerAddress(transaction.inbound.source, message.destinationCoreId, peerAddresses);
           }
-          const result = acknowledgeOutput(current, { ...message }, authenticatedPeer ?? message.destinationCoreId);
+          const result = acknowledgeOutput(current, { ...message }, message.destinationCoreId);
           current = result.state;
           stateChanged = !result.duplicate;
           phase = "acknowledged";
@@ -493,6 +509,11 @@ function verifyReplayConfiguration(replay: ReplayEvidence, expectations: V2Verif
   } catch (error) {
     errors.push(`invalid replay ROM: ${error instanceof Error ? error.message : String(error)}`);
   }
+  try {
+    if (!sameHash(routeRoot(config.routes), expectations.routeRoot)) errors.push("replay routes do not match the expected route root");
+  } catch (error) {
+    errors.push(`invalid replay routes: ${error instanceof Error ? error.message : String(error)}`);
+  }
   return errors;
 }
 
@@ -521,15 +542,27 @@ function verifyLegacyOutputs(
   return undefined;
 }
 
-function authenticatedPeerId(source: string | undefined, evidence: ReplayEvidence): number | undefined {
-  if (source === undefined || evidence.peerIdsByAddress === undefined) return undefined;
-  const direct = evidence.peerIdsByAddress[source];
-  if (direct !== undefined) return direct;
-  try {
-    const normalized = Address.parse(source).toRawString();
-    return evidence.peerIdsByAddress[normalized];
-  } catch {
-    return undefined;
+function readReplayPeerAddresses(
+  root: Cell,
+  supplied: ReplayEvidence["peerIdsByAddress"] = {},
+): ReadonlyMap<number, string> {
+  const peers: PeerDescriptor[] = [];
+  for (const page of root.refs) {
+    for (const cell of page.refs) {
+      const peer = cell.beginParse();
+      peer.skip(32); // The canonical root comparison also checks the domain.
+      peers.push({ coreId: peer.loadUint(16), address: peer.loadAddress().toRawString() });
+    }
+  }
+  if (!root.equals(peerRootCell(peers))) throw new Error("deployment peer table is noncanonical");
+  const addresses = new Map(peers.map((peer) => [peer.coreId, peer.address]));
+  for (const [address, coreId] of Object.entries(supplied)) assertPeerAddress(address, coreId, addresses);
+  return addresses;
+}
+
+function assertPeerAddress(address: string, coreId: number, addresses: ReadonlyMap<number, string>): void {
+  if (Address.parse(address).toRawString() !== addresses.get(coreId)) {
+    throw new Error(`sender does not match deployment peer ${coreId}`);
   }
 }
 
