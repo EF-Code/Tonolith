@@ -15,6 +15,8 @@ import { batchCommitment, stateHash } from "../../emulator/src/commitments.js";
 import type { LegacyOutput, V2State } from "../../emulator/src/model.js";
 import { STOP_REASON } from "../../isa/src/constants.js";
 import type { Hash256 } from "../../abi/src/messages.js";
+import { V2_TRACE_SCHEMA, type MessagePhase, type TraceFrame } from "../../trace/src/schema.js";
+import { snapshotTraceState } from "../../trace/src/state.js";
 import { countDataCells } from "./resources.js";
 import { decodeTonTransaction, readTonTransactionResources } from "./transaction.js";
 import type {
@@ -34,6 +36,7 @@ export async function verifyRunFromSources(
   expectations: V2VerificationExpectations,
   sources: readonly RawChainSource[],
   replay?: ReplayEvidence,
+  options: { readonly includeTrace?: boolean } = {},
 ): Promise<VerificationReport> {
   if (sources.length < 2) {
     return incompleteReport(expectations, sources.map((source) => source.id), "at least two independent sources are required");
@@ -62,11 +65,12 @@ export async function verifyRunFromSources(
   }
 
   let replayResult: ReplayResult | undefined;
+  const collectTrace = options.includeTrace === true && expectations.network === "testnet" && first.transactions[0]?.transactionBoc !== undefined;
   if (replay !== undefined && errors.length === 0) {
     const initialData = loadStateInit(firstCell(first.account.stateInitBoc!).beginParse()).data!;
     errors.push(...verifyReplayConfiguration(replay, expectations, initialData.refs[1]!));
     if (errors.length === 0) {
-      replayResult = replayTransactions(first.transactions, replay, expectations);
+      replayResult = replayTransactions(first.transactions, replay, expectations, collectTrace);
       errors.push(...replayResult.errors);
       unresolved.push(...replayResult.unresolved);
       const currentData = firstCell(first.account.dataBoc!);
@@ -87,7 +91,7 @@ export async function verifyRunFromSources(
   const overall: VerificationReport["overall"] = errors.length > 0 ? "failed" : unresolved.length > 0 ? "incomplete" : "verified";
   const resources = overall === "verified" && first.transactions[0]?.transactionBoc !== undefined
     ? measureResources(first) : undefined;
-  const reportBase = {
+  const reportBase: VerificationReport = {
     overall,
     network: expectations.network,
     address: reportAddress(expectations.address),
@@ -113,7 +117,21 @@ export async function verifyRunFromSources(
     ...(totalFeesNano === undefined ? {} : { totalFeesNano }),
     ...(resources === undefined ? {} : { resources }),
   };
-  return deployment === undefined ? reportBase : { ...reportBase, deployment };
+  return {
+    ...reportBase,
+    ...(deployment === undefined ? {} : { deployment }),
+    ...(overall === "verified" && collectTrace && replayResult !== undefined && {
+      trace: {
+        schema: V2_TRACE_SCHEMA,
+        evidence: "testnet",
+        network: "testnet",
+        ...reportBase.commitments,
+        coreIds: [replayResult.finalState.config.coreId],
+        frames: replayResult.frames,
+        unresolved: ["masterchain finality is not part of this verification"],
+      },
+    }),
+  };
 }
 
 function measureResources(snapshot: RawChainSnapshot): RunResources {
@@ -260,18 +278,21 @@ interface ReplayResult {
   readonly duplicateDeliveries: number;
   readonly stateSnapshotsChecked: number;
   readonly messageKinds: readonly string[];
+  readonly frames: readonly TraceFrame[];
 }
 
 function replayTransactions(
   transactions: readonly RawTransactionSnapshot[],
   evidence: ReplayEvidence,
   expectations: V2VerificationExpectations,
+  collectTrace: boolean,
 ): ReplayResult {
   let current = evidence.initialState;
   let executedInstructions = 0n;
   const errors: string[] = [];
   const unresolved: string[] = [];
   const messageKinds = new Set<string>();
+  const frames: TraceFrame[] = [];
   let deliveredInputs = 0;
   let duplicateDeliveries = 0;
   let stateSnapshotsChecked = 0;
@@ -289,8 +310,12 @@ function replayTransactions(
     }
     if (!transaction.success) continue;
     try {
+      const before = current;
       let stateChanged = false;
       let checkedBatch = false;
+      let instructionWord: number | undefined;
+      let phase: MessagePhase = "none";
+      let outputId: Hash256 | undefined;
       switch (message.kind) {
         case "advance": {
           const request: V2AdvanceRequest = {
@@ -309,6 +334,11 @@ function replayTransactions(
             else errors.push(batchError);
           }
           current = result.state;
+          if (collectTrace) {
+            if (result.executed === 1) instructionWord = evidence.rom[before.pc] ?? 0;
+            outputId = result.outputs[0]?.outputId;
+            if (outputId !== undefined || result.legacyOutputs.length > 0) phase = "committed";
+          }
           executedInstructions += BigInt(result.executed);
           stateChanged = true;
           break;
@@ -331,6 +361,8 @@ function replayTransactions(
           deliveredInputs += 1;
           if (result.duplicate) duplicateDeliveries += 1;
           stateChanged = !result.duplicate;
+          phase = "destination-included";
+          outputId = message.outputId;
           const acknowledgement = transaction.outbound
             .map((outbound) => parseMessageBody(outbound).message)
             .find((outbound) => outbound?.kind === "inputAccepted" && outbound.outputId === message.outputId);
@@ -345,6 +377,8 @@ function replayTransactions(
           const result = acknowledgeOutput(current, { ...message }, authenticatedPeer ?? message.destinationCoreId);
           current = result.state;
           stateChanged = !result.duplicate;
+          phase = "acknowledged";
+          outputId = message.outputId;
           break;
         }
         case "topUp":
@@ -360,6 +394,18 @@ function replayTransactions(
         } else {
           unresolved.push(`post-state BOC is missing at ${transaction.hash}`);
         }
+        if (collectTrace) {
+          frames.push({
+            index: frames.length,
+            coreId: before.config.coreId,
+            before: snapshotTraceState(before),
+            after: snapshotTraceState(current),
+            phase,
+            transactionHash: transaction.hash,
+            ...(instructionWord === undefined ? {} : { instructionWord, opcode: instructionWord >>> 12 }),
+            ...(outputId === undefined ? {} : { outputId }),
+          });
+        }
       }
     } catch (error) {
       errors.push(`replay failed at ${transaction.hash}: ${error instanceof Error ? error.message : String(error)}`);
@@ -374,6 +420,7 @@ function replayTransactions(
     duplicateDeliveries,
     stateSnapshotsChecked,
     messageKinds: [...messageKinds].sort(),
+    frames,
   };
 }
 

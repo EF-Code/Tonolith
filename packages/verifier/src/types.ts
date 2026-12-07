@@ -1,5 +1,6 @@
 import type { Cell } from "@ton/core";
 import type { Hash256 } from "../../abi/src/messages.js";
+import type { TonolithTraceV2 } from "../../trace/src/schema.js";
 
 export interface RawAccountSnapshot {
   readonly address: string;
@@ -126,6 +127,7 @@ export interface VerificationReport {
   readonly outputCommitment?: Hash256;
   readonly totalFeesNano?: string;
   readonly resources?: RunResources;
+  readonly trace?: TonolithTraceV2;
   readonly stateSnapshotsChecked: number;
   readonly replayedMessageKinds: readonly string[];
   readonly errors: readonly string[];

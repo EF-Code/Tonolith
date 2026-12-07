@@ -3,7 +3,8 @@ import { acknowledgeOutput, advance, deliverInput, dispatchOutput, step, type V2
 import { createInitialState, type V2State } from "../../emulator/src/model.js";
 import { stateHash } from "../../emulator/src/commitments.js";
 import { STATUS } from "../../isa/src/constants.js";
-import type { TraceFrame, TraceStateSnapshot } from "../../trace/src/schema.js";
+import type { TraceFrame } from "../../trace/src/schema.js";
+import { snapshotTraceState } from "../../trace/src/state.js";
 
 export interface BenchmarkResult {
   readonly name: string;
@@ -14,7 +15,6 @@ export interface BenchmarkResult {
   readonly finalStatus: number;
   readonly frames: readonly TraceFrame[];
 }
-
 export interface NetworkBenchmarkResult {
   readonly name: string;
   readonly evidence: "local-emulator";
@@ -58,8 +58,8 @@ export function runArtifact(artifact: ArtifactBundle, maxInstructions = 10_000):
       frames.push({
         index: frames.length,
         coreId: artifact.manifest.coreId,
-        before: snapshot(beforeBatch),
-        after: snapshot(batch.state),
+        before: snapshotTraceState(beforeBatch),
+        after: snapshotTraceState(batch.state),
         phase: "none",
       });
       state = batch.state;
@@ -167,26 +167,9 @@ function frame(index: number, coreId: number, before: V2State, after: V2State, r
     coreId,
     instructionWord: result.word,
     opcode: result.instruction.opcode,
-    before: snapshot(before),
-    after: snapshot(after),
+    before: snapshotTraceState(before),
+    after: snapshotTraceState(after),
     phase: result.output === undefined ? "none" : "committed",
     ...(result.output === undefined ? {} : { outputId: result.output.outputId }),
-  };
-}
-
-function snapshot(state: V2State): TraceStateSnapshot {
-  return {
-    stateHash: stateHash(state),
-    pc: state.pc,
-    accumulator: state.accumulator,
-    flags: state.flags,
-    epoch: state.epoch.toString(),
-    instructionCount: state.instructionCount.toString(),
-    advanceCount: state.advanceCount.toString(),
-    status: state.status,
-    outputCommitment: state.outputCommitment,
-    inputCommitment: state.inputCommitment,
-    inboxCount: state.inbox.length,
-    outboxCount: state.outbox.length,
   };
 }

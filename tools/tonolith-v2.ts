@@ -174,13 +174,21 @@ async function captureTestnetCommand(args: readonly string[], io: CliIo): Promis
 async function verifyTestnetCommand(args: readonly string[], io: CliIo): Promise<number> {
   const directory = args[0];
   const codePath = option(args, "--code");
-  if (directory === undefined || codePath === undefined) return usage(io, 2, "verify-testnet requires <artifact-dir> --code <acton-build.json|code.boc>");
-  const report = await verifyTestnetArtifact(directory, codePath);
-  io.stdout(json(report));
+  const tracePath = option(args, "--trace");
+  if (directory === undefined || codePath === undefined || (args.includes("--trace") && tracePath === undefined)) {
+    return usage(io, 2, "verify-testnet requires <artifact-dir> --code <acton-build.json|code.boc> [--trace <file>]");
+  }
+  const { trace, ...report } = await verifyTestnetArtifact(directory, codePath, tracePath !== undefined);
+  if (tracePath !== undefined && trace !== undefined) {
+    await writeFile(resolve(tracePath), `${encodeTrace(trace)}\n`, "utf8");
+    io.stdout(json({ ...report, tracePath }));
+  } else {
+    io.stdout(json(report));
+  }
   return report.overall === "verified" ? 0 : 1;
 }
 
-async function verifyTestnetArtifact(directory: string, codePath: string) {
+async function verifyTestnetArtifact(directory: string, codePath: string, includeTrace = false) {
   const [artifact, code] = await Promise.all([loadArtifactDirectory(directory), loadContractCode(codePath)]);
   const { address, codeHash, dataHash, stateInitHash, initialState } = buildV2StateInitFromArtifact(code, artifact);
   const { programId, runId, romRoot, routeRoot, staticCommitment, coreId } = artifact.manifest;
@@ -190,7 +198,7 @@ async function verifyTestnetArtifact(directory: string, codePath: string) {
   };
   return verifyRunFromSources(expectations.address, expectations, [
     testnetHistorySource("toncenter"), testnetHistorySource("tonapi"),
-  ], { initialState, rom: artifact.assembly.words });
+  ], { initialState, rom: artifact.assembly.words }, { includeTrace });
 }
 
 function testnetHistorySource(provider: TestnetHistoryProvider) {

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -10,6 +10,7 @@ import { batchCommitment, coreStateCell } from "../../packages/emulator/src/comm
 import { advance } from "../../packages/emulator/src/executor.js";
 import { STOP_REASON } from "../../packages/isa/src/constants.js";
 import { buildV2StateInitFromArtifact } from "../../packages/sdk/src/stateinit.js";
+import { decodeTrace } from "../../packages/trace/src/schema.js";
 import { countDataCells, createTestnetHistorySource, decodeTonTransaction, readTonTransactionResources, verifyRunFromSources, type RawChainSnapshot } from "../../packages/verifier/src/index.js";
 import { runCli } from "../../tools/tonolith-v2.js";
 
@@ -317,5 +318,18 @@ test("verify-testnet derives the queried address and replays evidence from both 
   assert.equal(measured.command, "benchmark testnet");
   assert.equal(measured.resources.advances[0].gasUsed, "2");
   assert.equal(measured.resources.advances[0].hash, advanced.hash().toString("hex"));
-  assert.equal(call.mock.callCount(), 12);
+
+  const tracePath = join(root, "verified-trace.json");
+  assert.equal(await runCli(["verify-testnet", root, "--code", codePath, "--trace", tracePath], io), 0, errors.join("\n"));
+  assert.equal(JSON.parse(output[3]!).tracePath, tracePath);
+  const trace = decodeTrace(await readFile(tracePath, "utf8"));
+  assert.equal(trace.network, "testnet");
+  assert.equal(trace.evidence, "testnet");
+  assert.equal(trace.frames.length, 1);
+  assert.equal(trace.frames[0]?.instructionWord, artifact.assembly.words[0]);
+  assert.equal(trace.frames[0]?.transactionHash, advanced.hash().toString("hex"));
+  assert.equal(trace.frames[0]?.transactionFinalized, undefined);
+  assert.equal(trace.frames[0]?.phase, "committed");
+  assert.match(trace.unresolved[0]!, /masterchain finality/);
+  assert.equal(call.mock.callCount(), 16);
 });
