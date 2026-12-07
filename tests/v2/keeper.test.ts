@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { Address, beginCell } from "@ton/core";
 import { buildArtifact } from "../../packages/artifact/src/manifest.js";
-import { runKeeperOnce, planNextAction } from "../../packages/keeper/src/index.js";
+import { createToncenterTestnetKeeperProvider, runKeeperOnce, planNextAction } from "../../packages/keeper/src/index.js";
 import { STATUS } from "../../packages/isa/src/constants.js";
+import { buildV2StateInitFromArtifact } from "../../packages/sdk/src/stateinit.js";
 
 const artifact = buildArtifact("NOP\n", { name: "keeper-fixture", compiler: { name: "tonolith-assembler", version: "2.0.0-test", gitCommit: "d".repeat(40), node: "v26.7.0" } });
 const base = {
@@ -63,4 +65,43 @@ test("keeper runner is read-only without a wallet and never retries unknown subm
   assert.equal(submitted, 1);
   assert.equal(result.finalized, false);
   assert.match(result.errors[0] ?? "", /no retry/);
+});
+
+test("Toncenter provider plans against the code and data from one testnet response", async () => {
+  const code = beginCell().storeUint(1, 1).endCell();
+  const deployment = buildV2StateInitFromArtifact(code, artifact);
+  const provider = createToncenterTestnetKeeperProvider({
+    apiKey: "fixture-only",
+    fetch: async (input, init) => {
+      assert(input instanceof URL);
+      assert.equal(input.host, "testnet.toncenter.com");
+      assert.equal(input.pathname, "/api/v2/getAddressInformation");
+      assert.equal(input.searchParams.get("address"), deployment.address.toRawString());
+      assert.equal(new Headers(init?.headers).get("X-API-Key"), "fixture-only");
+      return Response.json({ ok: true, result: { state: "active", code: code.toBoc().toString("base64"), data: deployment.data.toBoc().toString("base64") } });
+    },
+  });
+  const result = await runKeeperOnce({ ...base, address: deployment.address.toString({ testOnly: true }), codeHash: deployment.codeHash }, provider);
+  assert.equal(result.provider, "toncenter-testnet");
+  assert.equal(result.action?.kind, "advance");
+  assert.equal(result.action?.expectedStateHash, deployment.initialStateHash);
+  assert.equal(result.action?.expectedAdvanceCount, 0n);
+  assert.deepEqual(result.errors, []);
+});
+
+test("Toncenter provider rejects failed, inactive, and incomplete observations", async () => {
+  const address = Address.parse(base.address).toString({ testOnly: true });
+  for (const [response, error] of [
+    [new Response(null, { status: 429 }), /HTTP 429/],
+    [Response.json(null), /invalid account response/],
+    [Response.json({ ok: true }), /invalid account response/],
+    [Response.json({ ok: true, result: { state: "uninitialized" } }), /is not active/],
+    [Response.json({ ok: true, result: { state: "active" } }), /code or data BOC/],
+    [Response.json({ ok: true, result: { state: "active", code: "", data: "a" } }), /code or data BOC/],
+    [Response.json({ ok: true, result: { state: "active", code: "a", data: "" } }), /code or data BOC/],
+    [Response.json({ ok: true, result: { state: "active", code: "a" } }), /code or data BOC/],
+  ] as const) {
+    const provider = createToncenterTestnetKeeperProvider({ fetch: async () => response });
+    await assert.rejects(provider.readCore(address), error);
+  }
 });

@@ -122,7 +122,7 @@ test("v2 CLI validates trace input and keeps network replay fail-closed", async 
   }
 });
 
-test("v2 CLI covers artifact inspection, StateInit planning, traces, keeper, and failures", async () => {
+test("v2 CLI covers artifact inspection, StateInit planning, traces, keeper, and failures", async (context) => {
   const root = await mkdtemp(join(tmpdir(), "tonolith-v2-cli-boundaries-"));
   try {
     const source = join(root, "program.tasm");
@@ -209,7 +209,8 @@ test("v2 CLI covers artifact inspection, StateInit planning, traces, keeper, and
       name: "keeper-cli-fixture",
       compiler: { name: "tonolith-assembler", version: "2.0.0-test", gitCommit: "e".repeat(40), node: "v26.7.0" },
     });
-    const initial = buildV2StateInitFromArtifact(code, artifactBundle).initialState;
+    const deployment = buildV2StateInitFromArtifact(code, artifactBundle);
+    const initial = deployment.initialState;
     const keeperConfig = join(root, "keeper.json");
     await writeFile(keeperConfig, JSON.stringify({
       core: {
@@ -241,6 +242,27 @@ test("v2 CLI covers artifact inspection, StateInit planning, traces, keeper, and
     assert.equal(keeper.code, 0);
     assert.equal((JSON.parse(keeper.stdout) as { readonly mode: string }).mode, "read-only");
     assert.equal(initial.instructionCount, 0n);
+
+    const { core: keeperCore, observation } = JSON.parse(await readFile(keeperConfig, "utf8"));
+    const liveCore = { ...keeperCore, address: deployment.address.toRawString(), codeHash: deployment.codeHash };
+    const fetchMock = context.mock.method(globalThis, "fetch", async () => Response.json({
+      ok: true,
+      result: { state: "active", code: code.toBoc().toString("base64"), data: deployment.data.toBoc().toString("base64") },
+    }));
+    await writeFile(keeperConfig, JSON.stringify({ core: liveCore, provider: "toncenter" }), "utf8");
+    const live = await capture((io) => runCli(["keeper", "run", keeperConfig], io));
+    assert.equal(live.code, 0);
+    assert.equal(JSON.parse(live.stdout).action.expectedStateHash, deployment.initialStateHash);
+    assert.equal(fetchMock.mock.callCount(), 1);
+    await writeFile(keeperConfig, JSON.stringify({ core: { ...liveCore, codeHash: "00".repeat(32) }, provider: "toncenter" }), "utf8");
+    const drift = await capture((io) => runCli(["keeper", "run", keeperConfig], io));
+    assert.equal(drift.code, 1);
+    assert.match(drift.stdout, /code hash mismatch/);
+    for (const invalid of [{}, { provider: "toncenter", observation }]) {
+      await writeFile(keeperConfig, JSON.stringify({ core: liveCore, ...invalid }), "utf8");
+      const rejected = await capture((io) => runCli(["keeper", "run", keeperConfig], io));
+      assert.equal(rejected.code, 2);
+    }
 
     const benchmarkTestnet = await capture((io) => runCli(["benchmark", "testnet", artifact], io));
     assert.equal(benchmarkTestnet.code, 1);
