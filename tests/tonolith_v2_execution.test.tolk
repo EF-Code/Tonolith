@@ -96,6 +96,52 @@ fun executionRouteRootV2(): cell {
     return v2AppendQueueRoot(emptyV2ExecutionQueueRoot(), executionRouteV2());
 }
 
+fun orderedExecutionInputV2(index: int): V2InputRecord {
+    var record = (executionInputV2() as Cell<V2InputRecord>).load();
+    record.outputId = (100 + index) as uint256;
+    record.destinationEpoch = (1 + (index >> 3)) as uint64;
+    record.destinationPort = ((index >> 2) & 1) as uint4;
+    record.sequence = (index & 3) as uint8;
+    return record;
+}
+
+get fun `test v2 input queue orders every page by epoch port and sequence`() {
+    var ascending = emptyV2ExecutionQueueRoot();
+    var reversed = emptyV2ExecutionQueueRoot();
+    var index = 0;
+    while (index < 16) {
+        ascending = v2AppendQueueRoot(ascending, orderedExecutionInputV2(index).toCell());
+        reversed = v2InsertInputRecord(reversed, orderedExecutionInputV2(15 - index).toCell());
+        index += 1;
+    }
+
+    expect(v2QueueCount(reversed)).toEqual(16);
+    expect(reversed.hash()).toEqual(ascending.hash());
+    index = 0;
+    while (index < 16) {
+        val record = orderedExecutionInputV2(index);
+        val slot = v2FindInputSlot(
+            reversed,
+            record.destinationEpoch,
+            record.destinationPort,
+            record.sequence,
+        );
+        expect(slot.found).toEqual(1);
+        expect(slot.index).toEqual(index);
+        expect(v2InputAt(reversed, index).outputId).toEqual(record.outputId);
+        index += 1;
+    }
+
+    val shortened = v2RemoveRecordAt(reversed, 4);
+    expect(v2QueueCount(shortened)).toEqual(15);
+    expect(v2InputAt(shortened, 3).outputId).toEqual(103);
+    expect(v2InputAt(shortened, 4).outputId).toEqual(105);
+    expect(v2InputAt(shortened, 14).outputId).toEqual(115);
+    expect(v2InsertInputRecord(shortened, orderedExecutionInputV2(4).toCell()).hash()).toEqual(
+        ascending.hash(),
+    );
+}
+
 get fun `test v2 execution covers inherited instructions and flag outcomes`() {
     var core = executionCoreV2();
     val routes = emptyV2ExecutionQueueRoot();

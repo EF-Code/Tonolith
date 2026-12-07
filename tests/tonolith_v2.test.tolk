@@ -1599,6 +1599,106 @@ get fun `test v2 contract traverses queue replacement and removal pages`() {
     assertOutputRemovalCaseV2(15, deployer.address);
 }
 
+fun sendOrderedInboxInputV2(
+    core: TonolithCoreV2,
+    peer: address,
+    epoch: uint64,
+    port: uint4,
+    sequence: uint8,
+    outputId: uint256,
+) {
+    expect(
+        sendDeliverInputV2ForTest(
+            core,
+            peer,
+            0,
+            0,
+            outputId,
+            1,
+            0,
+            epoch - 1,
+            epoch,
+            port,
+            port,
+            sequence,
+            9,
+            1,
+            0,
+        ),
+    ).toHaveSuccessfulTx<V2DeliverInput>();
+}
+
+fun orderedInboxRouteV2(port: uint4): V2Route {
+    return V2Route {
+        domain: DOMAIN_ROUTE_V2,
+        sourceCoreId: 1,
+        sourcePort: port,
+        destinationCoreId: 0,
+        destinationPort: port,
+        delay: 1,
+        maxRecordsPerEpoch: 4,
+    };
+}
+
+get fun `test v2 contract stores cross-epoch and cross-port deliveries in canonical order`() {
+    val peer = testing.treasury("v2-inbox-order-peer").address;
+    val routes = v2AppendQueueRoot(
+        oneRouteV2(orderedInboxRouteV2(0)),
+        orderedInboxRouteV2(1).toCell(),
+    );
+    var storage = makeV2StorageForNetwork(
+        romWithFirstWordV2(0xF000),
+        routes,
+        onePeerV2(V2Peer {
+            domain: DOMAIN_PEER_V2,
+            coreId: 1,
+            peerAddress: peer,
+        }),
+    );
+    var initial = storage.core.load();
+    initial.epoch = 1;
+    storage.core = initial.toCell();
+    val core = TonolithCoreV2.fromStorage(storage);
+    expect(core.deploy(peer, { value: ton("1") })).toHaveSuccessfulDeploy({ to: core.address });
+
+    // Fixed v2 output ID vectors from the TypeScript commitment encoder.
+    val nextEpoch = 0x4e1f2ced1be838f7fa1cad52083d5301ac5cf035b7784845d90468f55bace85e;
+    val firstPort = 0x18bb395dec1fc6a9ee9d1bae558f2f208f8d2d80fd1a26e9f7c6a4e243ba5eb7;
+    val secondPort = 0xc85c516fb422f25e99dba4f007f982037def1dd151cfa7495f17ac561e34ebc4;
+    sendOrderedInboxInputV2(
+        core,
+        peer,
+        2,
+        0,
+        0,
+        nextEpoch,
+    );
+    sendOrderedInboxInputV2(
+        core,
+        peer,
+        1,
+        0,
+        1,
+        firstPort,
+    );
+    sendOrderedInboxInputV2(
+        core,
+        peer,
+        1,
+        1,
+        0,
+        secondPort,
+    );
+    val account = testing.getAccountState(core.address)!.storage.state;
+    assert (account is TlbAccountStateActive) throw 1;
+    val stored = (account.stateInit.data! as Cell<V2Storage>).load();
+    val inbox = stored.core.load().queues.load().inboxRoot;
+    expect(v2QueueCount(inbox)).toEqual(3);
+    expect(v2InputAt(inbox, 0).outputId).toEqual(firstPort);
+    expect(v2InputAt(inbox, 1).outputId).toEqual(secondPort);
+    expect(v2InputAt(inbox, 2).outputId).toEqual(nextEpoch);
+}
+
 get fun `test v2 consumes all four inputs in a page without losing neighboring records`() {
     val peer = testing.treasury("v2-inbox-page-peer").address;
     val route = V2Route {
