@@ -105,6 +105,64 @@ The expected output sequence is `1, 1, 2, 3, 5, 8, 13`. A testnet claim is
 incomplete unless the output events, final state hash, actual fees, and finality
 are all recorded.
 
+## Read-only keeper and verifier
+
+Build the CLI with `npm run build`. The keeper can read an active account with
+`node dist/tools/tonolith-v2.js keeper run keeper.json`. Use the address and
+code hash from deployment, and the run ID and limits from the artifact.
+
+```json
+{
+  "provider": "toncenter",
+  "queryId": "1",
+  "core": {
+    "network": "testnet",
+    "address": "<contract address>",
+    "codeHash": "<64 hex digits>",
+    "runId": "<64 hex digits>",
+    "artifactMaxInstructions": 1,
+    "artifactMaxOutputs": 16,
+    "maxInstructions": 1,
+    "maxOutputs": 16,
+    "advanceValueNano": "10000000",
+    "dispatchValueNano": "20000000"
+  }
+}
+```
+
+The keeper checks the deployed code and run ID before emitting a planned
+message. The CLI runs without a signing wallet.
+
+After a single-core run, derive the expected address and commitments from its
+artifact and compiled contract and replay the live history.
+
+```sh
+node dist/tools/tonolith-v2.js verify-testnet <artifact-dir> --code build/TonolithCoreV2.json
+```
+
+The verifier reads TONCenter and TonAPI independently. Each source anchors its
+raw transaction history to the account head and recovers deployment StateInit
+from the activating transaction. Replay checks each batch receipt and the
+final account data. For Fibonacci, require final status `3` (HALT), 97
+accepted advances, and the expected output commitment. Record shard inclusion
+and its masterchain reference separately. Provider agreement alone does not
+establish finality.
+
+Archive each provider's evidence after the keeper has stopped submitting.
+
+```sh
+node dist/tools/tonolith-v2.js capture-testnet <address> --provider toncenter > toncenter.json
+node dist/tools/tonolith-v2.js capture-testnet <address> --provider tonapi > tonapi.json
+```
+
+The archive source IDs are `toncenter-testnet` and `tonapi-testnet`. Supply
+those IDs and their files to the existing `verify-run` manifest for offline
+replay. If the account changes between reads, capture both sources again at
+the same stable account head. The capture supports active accounts with up to
+10,000 ordinary transactions and requires a complete predecessor chain.
+Optional credentials come from `TONCENTER_API_KEY` and `TONAPI_KEY`. Set
+`NODE_USE_ENV_PROXY=1` when the Node.js CLI needs the environment's HTTP proxy.
+
 ## Multi-core boundary
 
 The TypeScript emulator proves authenticated routing, duplicate delivery,

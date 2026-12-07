@@ -4,8 +4,10 @@ The validator smoke run deploys a three-instruction `LDI 7`, `OUT`, `HALT`
 program to a private TON chain and compares each committed state hash against
 the TypeScript emulator. It checks direct external rejection with exit code
 `191`, a stale internal advance with exit code `120`, the output commitment,
-and successful action processing at the minimum advance value. The optional
-Fibonacci run applies the same checks to all 97 advances and seven outputs.
+and successful action processing at the minimum advance value. It reconstructs
+transaction cells from the validator's receipt dumps, checks each transaction
+hash and logical time, and replays each decoded batch event. The optional
+Fibonacci run extends the smoke check to 97 advances and seven outputs.
 
 ## Observed transactions
 
@@ -52,6 +54,7 @@ Build Tonolith and start the validator in its own terminal.
 
 ```sh
 npm ci
+npm run build
 acton init --stdlib-only
 acton build
 python3 scripts/start-local-validator.py --ton-dir /path/to/ton-release
@@ -67,7 +70,13 @@ node scripts/verify-local-validator.mjs --ton-dir /path/to/ton-release
 
 The starter binds to loopback and creates fresh genesis keys in
 `build/local-validator`. The verifier reports JSON lines and saves transaction
-dumps and signed local message BOCs in an ignored directory under that path.
+dumps, reconstructed transaction BOCs, and signed local message BOCs in an
+ignored directory under that path.
 The private chain uses global ID `-217`. The pinned testnet configuration cells
 provide VM capabilities, storage prices, gas prices, and forwarding prices for
 the local run. [Configuration cells](../../spec/v2/local-validator-config.json)
+
+The raw-receipt smoke run checked the deployment StateInit, replayed
+`LDI 7`, `OUT`, and `HALT`, and verified stale exit code `120` in the
+transaction cell. It reached `HALT` with state hash
+`d34f3ff9f02bc1aa005283e0f77516fe0a8b4ee907312bbcb08c27407b8bf8d8`.
