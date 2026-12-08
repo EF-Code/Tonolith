@@ -9,12 +9,19 @@ messages advance bounded instruction batches. The runtime executor is an
 optimized architectural transition function designed for compact,
 deterministic on-chain execution.
 
-Current status: Tonolith v1 has a single-instruction contract, canonical
+Tonolith v1 has a single-instruction contract, canonical
 ROM/RAM layout, TypeScript assembler/emulator, differential trace, Fibonacci
 vector, fuzz and property tests, coverage, mutation evidence, gas snapshot, and
 a completed public testnet Fibonacci run. The implementation status and
 acceptance evidence are summarized below and in the linked release
 documentation.
+
+## Research status
+
+Tonolith is a reproducible research prototype. Feature development is paused
+at the current baseline. The next evaluation asks whether portable, replayable
+policies make it easier for independent operators to settle work with several
+valid completion or recovery paths. [Research status and evaluation plan](docs/RESEARCH_STATUS.md)
 
 ## Evidence at a glance
 
@@ -95,7 +102,7 @@ release context.
 
 ## Tonolith v2
 
-Tonolith v2 is the versioned multi-core architecture under active engineering.
+Tonolith v2 is the versioned multi-core research prototype.
 It adds an immutable `TonolithCoreV2`, versioned ABI and commitments, bounded
 inboxes/outboxes, logical epochs, authenticated input delivery,
 acknowledgements, retry-aware output dispatch, a permissionless bounded
