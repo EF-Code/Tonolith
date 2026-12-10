@@ -21,27 +21,42 @@ network checks remain open.
 | Acton formatting | `acton fmt --check` | PASS |
 | Acton static checking | `acton check` | PASS |
 | Acton compilation | `acton build` | PASS |
-| Acton functional suite | `acton test --fuzz-seed 42` | PASS (56 tests) |
+| Acton functional suite | `acton test --fuzz-seed 42` | PASS (58 tests) |
 | TypeScript typecheck | `npm run typecheck` | PASS |
 | TypeScript build | `npm run build` | PASS |
-| TypeScript suite | `npm run test:coverage` | PASS (119 tests) |
+| TypeScript suite | `npm run test:coverage` | PASS (121 tests) |
 | Clean-directory reproducibility | `tests/v2/reproducibility.test.ts` | PASS |
 | Local Acton Fibonacci script | `acton script scripts/deploy-v2-fibonacci.tolk` | PASS (97 single-step advances, seven output events, final hash agrees with TypeScript) |
 | Acton Fibonacci on a testnet fork | `acton script --fork-net testnet --fork-block-number 102645407 scripts/deploy-v2-fibonacci.tolk` | PASS (same 97 advances, seven outputs, and final state hash in fork emulation) |
 | Native local validator | `node scripts/verify-local-validator.mjs --fibonacci --ton-dir <release-directory>` | PASS (97 replayed batch receipts, seven output events, stale rejection, phase measurements and balance reconciliation) |
+| Native two-core carry | `node dist/tools/verify-v2-carry.js benchmarks/v2/carry-local-validator.json` | PASS (two bootstrap activations, three deliveries and acknowledgements, one idempotent duplicate, both cores halted) |
 | Acton gas snapshot | `acton test --snapshot benchmarks/gas-v2.json --fuzz-seed 42` | PASS (snapshot checked in) |
-| Acton source-level union coverage | `npm run test:contract:coverage` | PASS for repository gate (99.87% lines, 76.04% raw branch edges, 89.09% blended) |
-| TypeScript coverage | `npm run test:coverage` | PASS (99.07% lines, 91.34% branches, 99.18% functions) |
+| Acton source-level union coverage | `npm run test:contract:coverage` | PASS for repository gate (99.80% lines, 81.21% branch edges, 90.55% blended) |
+| v2 raw branch coverage | `npm run test:contract:release-coverage` | OPEN (1,190/1,576 branch edges, 75.51% against a 90% threshold, 99.83% executable lines) |
+| TypeScript coverage | `npm run test:coverage` | PASS (98.75% lines, 91.04% branches, 99.24% functions) |
 | v2 release-delta mutation run | `npm run test:contract:mutation` | PASS (49 mutants, 45 killed, 4 compile-invalid, 0 survivors, 100.0% score) |
-| v2 full dependency mutation audit | `acton test --mutate --mutate-contract TonolithCoreV2 --mutation-levels critical,major --mutation-workers 2 --fuzz-seed 42` | OPEN (624 mutants, 566 killed, 29 survivors, 29 compile-invalid, 95.1% score) |
+| v2 full dependency mutation audit | `acton test --mutate --mutate-contract TonolithCoreV2 --mutation-levels critical,major --mutation-workers 4 --fuzz-seed 42` | OPEN (624 mutants, 570 killed, 25 survivors, 29 compile-invalid, 95.8% score before the targeted rerun) |
+| v2 bootstrap dependency mutation audit | `acton test --mutate --mutate-contract TonolithBootstrapV2 --mutation-levels critical,major --mutation-workers 3 --fuzz-seed 42` | OPEN (23 mutants, 21 killed, 2 survivors, 91.3% score) |
 
-The raw branch-edge percentage remains below the guide's 90% branch threshold.
-The repository gate uses source-level union line and blended thresholds over
-the contract sources. The release-delta mutation command starts from
-`67c7f302cb90abedbb2f85368e77f6f3948543eb`. The recorded full dependency audit
-had 29 survivors, primarily in defensive queue and lookup branches. Targeted
-reruns caught the two delivery-order mutations, 570 and 571, and the two
-full-inbox mutations, 24 and 131, leaving 25 survivors.
+The release coverage command uses a single Acton report for all v2 contract
+sources and counts single-site rows as well as multi-site rows. The repository
+gate uses source-level union line and blended thresholds. The release-delta
+mutation command starts from `67c7f302cb90abedbb2f85368e77f6f3948543eb`.
+The latest full runtime audit caught the delivery-order and full-inbox
+mutations from the previous record. The full-outbox page regression additionally
+killed survivors 416 and 465. Rerunning all 25 survivors confirmed that 23
+remain. The bootstrap audit still reports removal of its external-handler
+throw and removal of `V2Storage.save` in the imported types module. The
+bootstrap writes the activation cell directly, so that helper does not run in
+the bootstrap contract.
+
+Nine runtime survivors are equivalent along the deployed call paths. For
+409, 490, 494, 496, 498, and 616, each lookup starts with `count` bounded by
+`v2QueueCount` at 16, so `index >= count` already covers the changed endpoint.
+The comparisons in 474 and 475 run only when the two fields differ. Mutation
+476 could change ordering only for a matching epoch, port, and sequence, a
+slot rejected by the delivery handler before it inserts the record. The
+recorded Acton mutation counts include all survivors.
 
 The native TON validator reproduced an action rollback when a refund exceeded
 the value remaining in an advance. The fixed build skips the optional refund,
@@ -86,17 +101,16 @@ The local Acton and TypeScript Fibonacci runs produced identical outputs and
 final state hashes. The TypeScript CLI derived the same address, code hash and
 initial data hash that Acton reported from the Fibonacci StateInit.
 
-## Testnet boundary
+## Two-core carry and testnet boundary
 
-The testnet signing wallet received two transfers of 2 TON and held
-3.999999998 TON after fees. Public v2 deployment and public fee measurements
-are pending. TONCenter and TonAPI returned identical account state,
-transaction BOCs, and decoded resource figures for the 98-transaction v1
-account history. The read-only keeper and live verifier detected that the
-derived v2 testnet account is
-inactive. [Testnet validation runbook](TESTNET_VALIDATION.md)
+Two authenticated one-time bootstrap activations resolved the circular peer
+addresses on a private TON validator. The runtime was installed at each
+precomputed address. The low core delivered `[0, 1]` and the high core output
+`1`. Both halted. Exact message-cell hashes join each delivery and acknowledgement
+across the two histories. The duplicate had the same before and after core
+state hash. The archived core fee totals are 42,563,398 and 26,972,694 nanotons.
+[Two-core carry evidence](CARRY_EVIDENCE.md)
 
-When the local gates pass, use the procedure in
-[`TESTNET_VALIDATION.md`](TESTNET_VALIDATION.md). Record every value from the
-chain and explorer output there; never replace a missing value with an emulator
-estimate.
+The v2 public testnet evidence ledger remains pending with the local release
+gates open. The public carry verifier checks receipt fees and masterchain and
+shard references across TONCenter and TonAPI. [Testnet validation runbook](TESTNET_VALIDATION.md)

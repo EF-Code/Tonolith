@@ -28,6 +28,11 @@ or gate-level execution and it does not claim Intel 4004 compatibility.
 5. The browser visualizer consumes verifier output and labels reconstructed
    fields separately from chain facts.
 6. Wallet signing and RPC credentials are external operational dependencies.
+7. Two-core bootstrap addresses pin a single initializer, the runtime code
+   hash, and the run and core identities. The initializer chooses the runtime
+   data at activation. The verifier reconstructs the expected data, including
+   both peer addresses, and checks it against the activation receipt. Once
+   installed, the v2 runtime rejects subsequent activation messages.
 
 ## Adversaries
 

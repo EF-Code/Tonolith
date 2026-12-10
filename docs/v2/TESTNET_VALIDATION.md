@@ -14,8 +14,8 @@ storage/message-size checks. Mainnet is out of scope.
 
 Public deployment is pending. Functional tests, TypeScript coverage,
 source-line and blended contract coverage, and the release-delta mutation gate
-pass. The raw contract branch threshold and full dependency mutation audit
-remain open. [Native validator evidence](LOCAL_VALIDATOR.md)
+pass. The raw contract branch threshold and the runtime and bootstrap
+dependency mutation audits remain open. [Local release record](LOCAL_RELEASE.md)
 
 ## Preflight
 
@@ -27,7 +27,10 @@ acton check
 acton build
 acton test --fuzz-seed 42
 npm run test:contract:coverage
+npm run test:contract:release-coverage
 npm run test:contract:mutation
+acton test --mutate --mutate-contract TonolithCoreV2 --mutation-levels critical,major --mutation-workers 4 --fuzz-seed 42
+acton test --mutate --mutate-contract TonolithBootstrapV2 --mutation-levels critical,major --mutation-workers 3 --fuzz-seed 42
 npm run typecheck
 npm test
 npm run test:coverage
@@ -180,17 +183,23 @@ Optional credentials come from `TONCENTER_API_KEY` and `TONAPI_KEY`. Set
 Each history request can retry a rate limit twice and honors provider delays
 of up to ten seconds.
 
-## Multi-core boundary
+## Two-core carry
 
-The TypeScript emulator proves authenticated routing, duplicate delivery,
-acknowledgement, retry, backpressure, counter-pipeline, and two-core carry
-vectors locally. A production multi-core testnet deployment additionally needs
-a non-circular address/StateInit manifest for every peer. The current immutable
-peer table binds exact peer addresses into each core's static data, so two cores
-that derive each other's addresses cannot be deployed by independently guessing
-those addresses. Until a reviewed address-manifest scheme or factory is added,
-multi-core deployment remains an unresolved engineering gate and must not be
-described as testnet-proven.
+`buildV2CarryDeployment` derives both bootstrap StateInit addresses from the
+initializer, pinned runtime code hash, shared run ID, and individual core IDs.
+It then builds the runtime data for each core with the final peer address. A
+one-time internal activation from the initializer installs the pinned runtime
+and the full immutable peer table at the existing address. The activation
+receipt carries the bootstrap StateInit and the runtime code and data.
+
+Both addresses activated and completed the carry on a private TON validator.
+The [carry evidence record](CARRY_EVIDENCE.md) contains those receipts and the
+independent replay command. Public deployment remains subject to the local
+release gates. The public carry evidence must include both raw account histories
+from both providers, the initial program descriptor, the three delivery and
+acknowledgement pairs, the unchanged state on duplicate receipt, and per-receipt
+fees and finalized masterchain references. Publish that evidence separately from
+the private-validator carry and the v1 demo.
 
 ## Evidence ledger
 
@@ -206,4 +215,4 @@ described as testnet-proven.
 | bounce/retry and backpressure recovery | pending | — |
 | independent verifier replay | pending | — |
 | visualizer-compatible verified trace | pending | — |
-| two-core pipeline deployment | blocked by address manifest | — |
+| two-core carry deployment and replay | public testnet pending | [private TON validator carry](CARRY_EVIDENCE.md) |
