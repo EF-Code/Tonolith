@@ -14,4 +14,5 @@ export * from "../../artifact/src/memory.js";
 export * from "../../artifact/src/peers.js";
 export * from "../../artifact/src/routes.js";
 export * from "./observation.js";
+export * from "./bootstrap.js";
 export * from "./stateinit.js";
