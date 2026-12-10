@@ -1306,6 +1306,40 @@ fun runBatchCaseOutputBackpressure() {
     expect(core.getOutboxCountV2()).toEqual(16);
 }
 
+get fun `test v2 refuses to append to a full outbox page without changing state`() {
+    val deployer = testing.treasury("v2-outbox-page-capacity").address;
+    val route = V2Route {
+        domain: DOMAIN_ROUTE_V2,
+        sourceCoreId: 0,
+        sourcePort: 3,
+        destinationCoreId: 1,
+        destinationPort: 0,
+        delay: 1,
+        maxRecordsPerEpoch: 4,
+    };
+    var storage = batchStorage(
+        batchRom(0xF03A),
+        v2AppendQueueRoot(emptyV2RecordRoot(), route.toCell()),
+    );
+    var coreState = storage.core.load();
+    var queues = coreState.queues.load();
+    val empty = v2EmptyQueuePage();
+    var page = empty;
+    repeat (4) {
+        page = v2AppendQueuePage(page, batchOutput(0));
+    }
+    // The root understates an already full page. Preserve the page-level guard.
+    queues.outboxRoot = v2BuildQueueRoot(0, page, empty, empty, empty);
+    coreState.queues = queues.toCell();
+    storage.core = coreState.toCell();
+    val core = TonolithCoreV2.fromStorage(storage);
+    expect(core.deploy(deployer, { value: ton("1") })).toHaveSuccessfulDeploy({ to: core.address });
+    expect(
+        batchAdvanceWithQuery(core, deployer, 0),
+    ).toHaveFailedTx({ exitCode: ErrorsV2.QueueFull });
+    expect(core.getCoreStateHashV2()).toEqual(storage.core.hash());
+}
+
 get fun `test v2 grouped execution and memory boundaries`() {
     runBatchCaseNop();
     runBatchCaseQueuePages();

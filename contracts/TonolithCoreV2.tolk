@@ -158,7 +158,8 @@ fun processDispatchOutputV2(sender: address, value: coins, msg: V2DispatchOutput
             sourceState: V2Hash { value: output.sourceStateHash }.toCell(),
         },
     });
-    delivery.send(SEND_MODE_REGULAR);
+    // The receiver enforces MIN_DELIVERY_VALUE_V2 on the value after forwarding fees.
+    delivery.send(SEND_MODE_PAY_FEES_SEPARATELY);
     returnSafeExcessV2(sender);
 }
 
