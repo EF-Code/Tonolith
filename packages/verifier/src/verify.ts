@@ -1,6 +1,6 @@
-import { Address, Cell, contractAddress, loadStateInit } from "@ton/core";
+import { Address, Cell, contractAddress, loadStateInit, type StateInit } from "@ton/core";
 import { isDeepStrictEqual } from "node:util";
-import { decodeV2Event, decodeV2Message, type AdvanceV2Message, type LegacyOutputCommittedV2Event, type V2Message } from "../../abi/src/messages.js";
+import { decodeV2Event, decodeV2Message, type AdvanceV2Message, type LegacyOutputCommittedV2Event, type V2Event, type V2Message } from "../../abi/src/messages.js";
 import { romRoot } from "../../artifact/src/memory.js";
 import { peerRootCell, type PeerDescriptor } from "../../artifact/src/peers.js";
 import { routeRoot } from "../../artifact/src/routes.js";
@@ -19,6 +19,7 @@ import { STOP_REASON } from "../../isa/src/constants.js";
 import type { Hash256 } from "../../abi/src/messages.js";
 import { V2_TRACE_SCHEMA, type MessagePhase, type TraceFrame } from "../../trace/src/schema.js";
 import { snapshotTraceState } from "../../trace/src/state.js";
+import { decodeV2Activation, decodeV2BootstrapData } from "../../sdk/src/bootstrap.js";
 import { countDataCells } from "./resources.js";
 import { decodeTonTransaction, readTonTransactionResources } from "./transaction.js";
 import type {
@@ -40,7 +41,8 @@ export async function verifyRunFromSources(
   replay?: ReplayEvidence,
   options: { readonly includeTrace?: boolean } = {},
 ): Promise<VerificationReport> {
-  if (sources.length < 2) {
+  const local = expectations.network === "local-validator";
+  if (sources.length < (local ? 1 : 2)) {
     return incompleteReport(expectations, sources.map((source) => source.id), "at least two independent sources are required");
   }
   const sourceIds = sources.map((source) => source.id);
@@ -58,7 +60,7 @@ export async function verifyRunFromSources(
     errors.push(...verifyHistoryContinuity(snapshot.transactions));
   }
   const { source: _firstSource, ...firstEvidence } = first;
-  let providerAgreement = true;
+  let providerAgreement = snapshots.length > 1;
   for (const { source, ...evidence } of snapshots.slice(1)) {
     if (!isDeepStrictEqual(evidence, firstEvidence)) {
       providerAgreement = false;
@@ -67,9 +69,10 @@ export async function verifyRunFromSources(
   }
 
   let replayResult: ReplayResult | undefined;
+  const runtime = errors.length === 0 ? runtimeStateInit(first, expectations) : undefined;
+  const initialData = runtime?.data;
   const collectTrace = options.includeTrace === true && expectations.network === "testnet" && first.transactions[0]?.transactionBoc !== undefined;
-  if (replay !== undefined && errors.length === 0) {
-    const initialData = loadStateInit(firstCell(first.account.stateInitBoc!).beginParse()).data!;
+  if (replay !== undefined && initialData != null) {
     errors.push(...verifyReplayConfiguration(replay, expectations, initialData.refs[1]!));
     let peerAddresses: ReadonlyMap<number, string> | undefined;
     try {
@@ -82,7 +85,9 @@ export async function verifyRunFromSources(
       errors.push(`invalid replay peer bindings: ${error instanceof Error ? error.message : String(error)}`);
     }
     if (errors.length === 0 && peerAddresses !== undefined) {
-      replayResult = replayTransactions(first.transactions, replay, expectations, peerAddresses, collectTrace);
+      const history = expectations.bootstrapCodeHash === undefined ? first.transactions
+        : first.transactions.slice(first.transactions.findIndex((transaction) => transaction.deploymentStateInitBoc !== undefined) + 1);
+      replayResult = replayTransactions(history, replay, expectations, peerAddresses, collectTrace);
       errors.push(...replayResult.errors);
       unresolved.push(...replayResult.unresolved);
       const currentData = firstCell(first.account.dataBoc!);
@@ -98,11 +103,11 @@ export async function verifyRunFromSources(
   }
   const counters = summarizeTransactions(first.transactions);
   const final = replayResult?.finalState;
-  const deployment = deploymentSummary(first.account, first.transactions);
+  const deployment = deploymentSummary(first.account, first.transactions, runtime);
   const totalFeesNano = sumFees(first.transactions);
   const overall: VerificationReport["overall"] = errors.length > 0 ? "failed" : unresolved.length > 0 ? "incomplete" : "verified";
-  const resources = overall === "verified" && first.transactions[0]?.transactionBoc !== undefined
-    ? measureResources(first) : undefined;
+  const resources = overall === "verified" && first.transactions[0]?.transactionBoc !== undefined && initialData != null
+    ? measureResources(first, initialData) : undefined;
   const reportBase: VerificationReport = {
     overall,
     network: expectations.network,
@@ -146,8 +151,7 @@ export async function verifyRunFromSources(
   };
 }
 
-function measureResources(snapshot: RawChainSnapshot): RunResources {
-  const initialData = loadStateInit(firstCell(snapshot.account.stateInitBoc!).beginParse()).data!;
+function measureResources(snapshot: RawChainSnapshot, initialData: Cell): RunResources {
   const headData = firstCell(snapshot.account.dataBoc!);
   const advances: RunResources["advances"] = snapshot.transactions.flatMap((transaction) => {
     if (!transaction.success || transaction.inbound === undefined || parseMessageBody(transaction.inbound).message?.kind !== "advance") return [];
@@ -158,7 +162,15 @@ function measureResources(snapshot: RawChainSnapshot): RunResources {
 
 export function verifySnapshotIdentity(snapshot: RawChainSnapshot, expectations: V2VerificationExpectations): string[] {
   const errors: string[] = [];
-  errors.push(...verifyAccount(snapshot.account, expectations));
+  if (expectations.bootstrapCodeHash === undefined) {
+    errors.push(...verifyAccount(snapshot.account, expectations));
+  } else {
+    try {
+      errors.push(...verifyAccount(snapshot.account, expectations, runtimeStateInit(snapshot, expectations)));
+    } catch (error) {
+      errors.push(`invalid bootstrap deployment: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
   if (snapshot.network !== expectations.network) errors.push(`network mismatch from ${snapshot.source}`);
   if (snapshot.transactions.length === 0) errors.push(`transaction history is empty from ${snapshot.source}`);
   const head = snapshot.account.lastTransaction;
@@ -197,7 +209,11 @@ function verifyRawHistory(snapshot: RawChainSnapshot, address: string): string[]
   return errors;
 }
 
-export function verifyAccount(account: RawAccountSnapshot, expectations: V2VerificationExpectations): string[] {
+export function verifyAccount(
+  account: RawAccountSnapshot,
+  expectations: V2VerificationExpectations,
+  activation?: StateInit,
+): string[] {
   const errors: string[] = [];
   let expectedAddress: Address | undefined;
   try {
@@ -223,17 +239,18 @@ export function verifyAccount(account: RawAccountSnapshot, expectations: V2Verif
         const initCell = firstCell(account.stateInitBoc);
         if (!sameHash(initCell.hash().toString("hex"), expectations.stateInitHash)) errors.push("StateInit hash mismatch");
         const stateInit = loadStateInit(initCell.beginParse());
-        if (stateInit.code == null || stateInit.data == null) {
+        const runtime = activation ?? stateInit;
+        if (runtime.code == null || runtime.data == null || (expectations.bootstrapCodeHash !== undefined && activation === undefined)) {
           errors.push("StateInit lacks code or data");
         } else {
-          const stateInitCodeHash = stateInit.code.hash().toString("hex");
-          const stateInitDataHash = stateInit.data.hash().toString("hex");
+          const stateInitCodeHash = runtime.code.hash().toString("hex");
+          const stateInitDataHash = runtime.data.hash().toString("hex");
           if (!sameHash(stateInitCodeHash, codeHash)) errors.push("StateInit code does not match account code");
           if (!sameHash(stateInitCodeHash, expectations.codeHash)) errors.push("StateInit code hash mismatch");
           if (!sameHash(stateInitDataHash, expectations.dataHash)) errors.push("StateInit data hash mismatch");
           // Only the core-state reference can change after deployment.
-          if (stateInit.data.refs.length !== 4 || data.refs.length !== 4 || !stateInit.data.bits.equals(data.bits) ||
-            [0, 2, 3].some((index) => !stateInit.data!.refs[index]!.equals(data.refs[index]!))) {
+          if (runtime.data.refs.length !== 4 || data.refs.length !== 4 || !runtime.data.bits.equals(data.bits) ||
+            [0, 2, 3].some((index) => !runtime.data!.refs[index]!.equals(data.refs[index]!))) {
             errors.push("account data hash mismatch in immutable storage");
           }
           const derived = contractAddress(expectedAddress.workChain, stateInit).toRawString();
@@ -245,6 +262,24 @@ export function verifyAccount(account: RawAccountSnapshot, expectations: V2Verif
     }
   }
   return errors;
+}
+
+function runtimeStateInit(snapshot: RawChainSnapshot, expectations: V2VerificationExpectations) {
+  const init = loadStateInit(firstCell(snapshot.account.stateInitBoc!).beginParse());
+  if (expectations.bootstrapCodeHash === undefined) return init;
+  if (init.code == null || init.data == null || !sameHash(init.code.hash().toString("hex"), expectations.bootstrapCodeHash)) {
+    throw new Error("bootstrap StateInit code does not match expectations");
+  }
+  const config = decodeV2BootstrapData(init.data);
+  if (!sameHash(config.runtimeCodeHash, expectations.codeHash) || !sameHash(config.runId, expectations.runId) ||
+    config.coreId !== expectations.coreId) throw new Error("bootstrap StateInit pins a different runtime or core");
+  const deployment = snapshot.transactions.find((transaction) => transaction.deploymentStateInitBoc !== undefined);
+  const message = deployment?.inbound;
+  if (deployment?.success !== true || deployment.transactionBoc === undefined ||
+    message?.type !== "internal" || message.source !== config.initializer.toRawString() || message.bodyBoc === undefined) {
+    throw new Error("authenticated on-chain activation receipt is missing");
+  }
+  return decodeV2Activation(firstCell(message.bodyBoc));
 }
 
 export function verifyHistoryContinuity(transactions: readonly RawTransactionSnapshot[]): string[] {
@@ -326,7 +361,8 @@ function replayTransactions(
     try {
       const before = current;
       let stateChanged = false;
-      let checkedBatch = false;
+      let checkedReceipt = false;
+      const raw = transaction.transactionBoc !== undefined;
       let instructionWord: number | undefined;
       let phase: MessagePhase = "none";
       let outputId: Hash256 | undefined;
@@ -342,10 +378,16 @@ function replayTransactions(
           const result = advance(current, { rom: evidence.rom }, request);
           const outputError = verifyLegacyOutputs(transaction, message, current.config.coreId, result.legacyOutputs);
           if (outputError !== undefined) errors.push(outputError);
-          if (transaction.transactionBoc !== undefined) {
+          if (raw) {
             const batchError = verifyAdvanceBatch(transaction, message, current, result);
-            if (batchError === undefined) checkedBatch = true;
+            if (batchError === undefined) checkedReceipt = true;
             else errors.push(batchError);
+            assertEvents(transaction, "outputCommitted", result.outputs.map((output) => ({
+              kind: "outputCommitted", queryId: message.queryId, runId: message.runId, outputId: output.outputId,
+              sourceCoreId: output.sourceCoreId, destinationCoreId: output.destinationCoreId, epoch: output.sourceEpoch,
+              sourcePort: output.sourcePort, destinationPort: output.destinationPort, sequence: output.sequence,
+              value: output.value, outputCommitment: result.state.outputCommitment,
+            })));
           }
           current = result.state;
           if (collectTrace) {
@@ -357,13 +399,17 @@ function replayTransactions(
           stateChanged = true;
           break;
         }
-        case "dispatchOutput":
-          dispatchOutput(current, {
+        case "dispatchOutput": {
+          const dispatch = dispatchOutput(current, {
             queryId: message.queryId,
             expectedStateHash: message.expectedStateHash,
             outputId: message.outputId,
           });
+          if (raw) assertOutboundMessage(transaction, peerAddresses.get(dispatch.message.destinationCoreId), {
+            kind: "deliverInput", ...dispatch.message, queryId: message.queryId,
+          });
           break;
+        }
         case "deliverInput": {
           if (transaction.inbound.source === undefined) {
             unresolved.push(`authenticated source-core binding is missing at ${transaction.hash}`);
@@ -378,10 +424,23 @@ function replayTransactions(
           stateChanged = !result.duplicate;
           phase = "destination-included";
           outputId = message.outputId;
-          const acknowledgement = transaction.outbound
-            .map((outbound) => parseMessageBody(outbound).message)
-            .find((outbound) => outbound?.kind === "inputAccepted" && outbound.outputId === message.outputId);
-          if (acknowledgement === undefined) errors.push(`delivery ${transaction.hash} did not emit its acknowledgement`);
+          if (raw) {
+            assertOutboundMessage(transaction, transaction.inbound.source, {
+              kind: "inputAccepted", ...result.acknowledgement, queryId: message.queryId,
+            });
+            assertEvents(transaction, "inputCommitted", result.duplicate ? [] : [{
+              kind: "inputCommitted", queryId: message.queryId, runId: message.runId, outputId: message.outputId,
+              sourceCoreId: message.sourceCoreId, destinationCoreId: message.destinationCoreId,
+              epoch: message.destinationEpoch, destinationPort: message.destinationPort, sequence: message.sequence,
+              inputCommitment: current.inputCommitment,
+            }]);
+            checkedReceipt = true;
+          } else {
+            const acknowledgement = transaction.outbound
+              .map((outbound) => parseMessageBody(outbound).message)
+              .find((outbound) => outbound?.kind === "inputAccepted" && outbound.outputId === message.outputId);
+            if (acknowledgement === undefined) errors.push(`delivery ${transaction.hash} did not emit its acknowledgement`);
+          }
           break;
         }
         case "inputAccepted": {
@@ -392,6 +451,14 @@ function replayTransactions(
           }
           const result = acknowledgeOutput(current, { ...message }, message.destinationCoreId);
           current = result.state;
+          if (raw) {
+            assertEvents(transaction, "outputAcknowledged", result.duplicate ? [] : [{
+              kind: "outputAcknowledged", queryId: message.queryId, runId: message.runId, outputId: message.outputId,
+              destinationCoreId: message.destinationCoreId, destinationEpoch: message.destinationEpoch,
+              outputCommitment: current.outputCommitment,
+            }]);
+            checkedReceipt = true;
+          }
           stateChanged = !result.duplicate;
           phase = "acknowledged";
           outputId = message.outputId;
@@ -405,7 +472,7 @@ function replayTransactions(
           const observed = stateHashFromBoc(transaction.stateDataBoc);
           if (!sameHash(observed, stateHash(current))) errors.push(`state hash mismatch after transaction ${transaction.hash}`);
           else stateSnapshotsChecked += 1;
-        } else if (checkedBatch) {
+        } else if (checkedReceipt) {
           stateSnapshotsChecked += 1;
         } else {
           unresolved.push(`post-state BOC is missing at ${transaction.hash}`);
@@ -440,6 +507,34 @@ function replayTransactions(
   };
 }
 
+function assertOutboundMessage(transaction: RawTransactionSnapshot, destination: string | undefined, expected: V2Message): void {
+  const outputs = transaction.outbound.flatMap((outbound) => {
+    if (outbound.type !== "internal") return [];
+    const message = parseMessageBody(outbound).message;
+    return message?.kind === expected.kind ? [{ message, destination: outbound.destination }] : [];
+  });
+  if (destination === undefined || !isDeepStrictEqual(outputs, [{ message: expected, destination }])) {
+    throw new Error(`outbound ${expected.kind} does not match the routed message`);
+  }
+}
+
+function readEvents(transaction: RawTransactionSnapshot): V2Event[] {
+  return transaction.outbound.flatMap((outbound) => {
+    if (outbound.type !== "external-out" || outbound.bodyBoc === undefined) return [];
+    try {
+      return [decodeV2Event(firstCell(outbound.bodyBoc))];
+    } catch {
+      return [];
+    }
+  });
+}
+
+function assertEvents(transaction: RawTransactionSnapshot, kind: V2Event["kind"], expected: readonly V2Event[]): void {
+  if (!isDeepStrictEqual(readEvents(transaction).filter((event) => event.kind === kind), expected)) {
+    throw new Error(`outbound ${kind} event does not match replay`);
+  }
+}
+
 /** Match the contract's batch log against an independently replayed advance. */
 export function verifyAdvanceBatch(
   transaction: RawTransactionSnapshot,
@@ -447,15 +542,7 @@ export function verifyAdvanceBatch(
   previous: V2State,
   result: V2BatchResult,
 ): string | undefined {
-  const batches = transaction.outbound.flatMap((outbound) => {
-    if (outbound.type !== "external-out" || outbound.bodyBoc === undefined) return [];
-    try {
-      const event = decodeV2Event(firstCell(outbound.bodyBoc));
-      return event.kind === "batchAdvanced" ? [event] : [];
-    } catch {
-      return [];
-    }
-  });
+  const batches = readEvents(transaction).filter((event) => event.kind === "batchAdvanced");
   // The deployed single-step profile uses requestLimit when its only step emits an output.
   const stopReason = previous.config.maxStepsPerAdvance === 1 && result.stopReason === STOP_REASON.outputEventLimit
     ? STOP_REASON.requestLimit : result.stopReason;
@@ -581,11 +668,11 @@ function firstCell(boc: string): Cell {
   return cell;
 }
 
-function deploymentSummary(account: RawAccountSnapshot, transactions: readonly RawTransactionSnapshot[]): VerificationReport["deployment"] {
+function deploymentSummary(account: RawAccountSnapshot, transactions: readonly RawTransactionSnapshot[], runtime?: StateInit): VerificationReport["deployment"] {
   if (account.stateInitBoc === undefined) return undefined;
   try {
     const init = firstCell(account.stateInitBoc);
-    const state = loadStateInit(init.beginParse());
+    const state = runtime ?? loadStateInit(init.beginParse());
     const stateInitHash = init.hash().toString("hex");
     const codeHash = state.code === null || state.code === undefined ? undefined : state.code.hash().toString("hex");
     const dataHash = state.data === null || state.data === undefined ? undefined : state.data.hash().toString("hex");

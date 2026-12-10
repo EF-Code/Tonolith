@@ -24,18 +24,7 @@ export function createTestnetHistorySource(provider: TestnetHistoryProvider, opt
   }
 
   async function read(url: URL): Promise<unknown> {
-    const fetchPage = () => request(url, { headers, signal: AbortSignal.timeout(15_000) });
-    let response = await fetchPage();
-    for (const fallbackDelay of [1_000, 2_000]) {
-      if (response.status !== 429) break;
-      const delay = retryDelay(response.headers.get("Retry-After"), fallbackDelay);
-      if (delay > 10_000) break;
-      await response.body?.cancel();
-      await setTimeout(delay);
-      response = await fetchPage();
-    }
-    if (!response.ok) throw new Error(`${id} returned HTTP ${response.status}`);
-    const body: unknown = await response.json();
+    const body = await readTestnetJson(url, id, request, headers);
     if (!toncenter) return body;
     const envelope = record(body);
     if (envelope.ok !== true) throw new Error(`${id} returned an unsuccessful response`);
@@ -108,6 +97,21 @@ export function createTestnetHistorySource(provider: TestnetHistoryProvider, opt
       };
     },
   };
+}
+
+export async function readTestnetJson(url: URL, id: string, request: typeof fetch, headers: Headers): Promise<unknown> {
+  const fetchPage = () => request(url, { headers, signal: AbortSignal.timeout(15_000) });
+  let response = await fetchPage();
+  for (const fallbackDelay of [1_000, 2_000]) {
+    if (response.status !== 429) break;
+    const delay = retryDelay(response.headers.get("Retry-After"), fallbackDelay);
+    if (delay > 10_000) break;
+    await response.body?.cancel();
+    await setTimeout(delay);
+    response = await fetchPage();
+  }
+  if (!response.ok) throw new Error(`${id} returned HTTP ${response.status}`);
+  return response.json() as Promise<unknown>;
 }
 
 function retryDelay(header: string | null, fallbackDelay: number): number {

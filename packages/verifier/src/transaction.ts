@@ -1,5 +1,17 @@
-import { Address, beginCell, loadTransaction, storeStateInit, type Cell, type Message } from "@ton/core";
+import { Address, beginCell, Dictionary, loadTransaction, storeStateInit, type Cell, type Message } from "@ton/core";
 import type { RawMessageSnapshot, RawTransactionSnapshot, TransactionResources } from "./types.js";
+
+/** Use the receipt's actual message cells, including their serialized headers. */
+export function readTransactionMessageHashes(cell: Cell) {
+  const messages = cell.refs[0]!.beginParse();
+  const inbound = messages.loadMaybeRef();
+  const outgoing = messages.loadDict(Dictionary.Keys.Uint(15), Dictionary.Values.Cell());
+  messages.endParse();
+  return {
+    inbound: inbound?.hash().toString("hex"),
+    outbound: [...outgoing].sort(([left], [right]) => left - right).map(([, message]) => message.hash().toString("hex")),
+  };
+}
 
 /** Decode TON's ordinary transaction cell and bind it to the requested account. */
 export function decodeTonTransaction(cell: Cell, address: string): RawTransactionSnapshot {

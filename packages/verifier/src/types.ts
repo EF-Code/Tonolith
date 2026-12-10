@@ -55,9 +55,11 @@ export interface V2VerificationExpectations {
   readonly address: string;
   readonly network: string;
   readonly codeHash: Hash256;
-  /** Hash of the initial data in the deployment StateInit. */
+  /** Hash of the initial runtime data. */
   readonly dataHash: Hash256;
   readonly stateInitHash: Hash256;
+  /** A bootstrapped account installs its runtime code and data in its deployment transaction. */
+  readonly bootstrapCodeHash?: Hash256;
   readonly programId: Hash256;
   readonly runId: Hash256;
   readonly romRoot: Hash256;
