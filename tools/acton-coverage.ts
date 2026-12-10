@@ -20,6 +20,31 @@ type CoverageBranch = {
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const coverageMinimum = 89;
+const releaseV2 = process.argv.includes("--release-v2");
+
+function collectCoverage(report: string, testFile?: string): void {
+    const result = spawnSync(
+        "acton",
+        [
+            "test",
+            "--coverage",
+            "--coverage-format",
+            "text",
+            "--coverage-file",
+            report,
+            "--coverage-minimum-percent",
+            "0",
+            "--fuzz-seed",
+            "42",
+            ...(testFile === undefined ? [] : [testFile]),
+        ],
+        { cwd: projectRoot, stdio: "inherit" },
+    );
+    if (result.status !== 0) {
+        process.exitCode = result.status ?? 1;
+        throw new Error(`Acton coverage failed${testFile === undefined ? "" : ` for ${testFile}`}`);
+    }
+}
 
 function findActonTests(directory: string): string[] {
     return readdirSync(directory, { withFileTypes: true })
@@ -69,9 +94,10 @@ function parseCoverageReport(path: string): {
         });
 
         const branchPattern =
-            /(?:branches:)?site(\d+)\s+(?:true|throw)=(\d+)\s+(?:false|continue)=(\d+)/g;
-        for (const match of rawLine.matchAll(branchPattern)) {
-            const site = Number(match[1]);
+            /(?:site(\d+)\s+)?(?:true|throw)=(\d+)\s+(?:false|continue)=(\d+)/g;
+        const branchStats = rawLine.split("branches:")[1] ?? "";
+        for (const match of branchStats.matchAll(branchPattern)) {
+            const site = Number(match[1] ?? "0");
             branches.push({
                 file: currentFile,
                 line,
@@ -130,52 +156,53 @@ function percentage(covered: number, total: number): string {
 
 const temporaryDirectory = mkdtempSync(join(tmpdir(), "tonolith-acton-coverage-"));
 try {
-    const testFiles = findActonTests(join(projectRoot, "tests"));
-    const reports: string[] = [];
-
-    for (const [index, testFile] of testFiles.entries()) {
-        const report = join(temporaryDirectory, `suite-${index}.txt`);
-        const result = spawnSync(
-            "acton",
-            [
-                "test",
-                "--coverage",
-                "--coverage-format",
-                "text",
-                "--coverage-file",
-                report,
-                "--coverage-minimum-percent",
-                "0",
-                "--fuzz-seed",
-                "42",
-                testFile,
-            ],
-            { cwd: projectRoot, stdio: "inherit" },
-        );
-        if (result.status !== 0) {
-            process.exitCode = result.status ?? 1;
-            throw new Error(`Acton coverage suite failed: ${testFile}`);
+    if (releaseV2) {
+        // Acton's site ordinals are local to a report, so keep one compiler batch for raw edges.
+        const report = join(temporaryDirectory, "release-v2.txt");
+        collectCoverage(report);
+        const { branches, lines } = parseCoverageReport(report);
+        const isV2 = ({ file }: CoverageLine | CoverageBranch) =>
+            file.startsWith(`contracts${sep}v2${sep}`) ||
+            file === `contracts${sep}TonolithCoreV2.tolk` ||
+            file === `contracts${sep}TonolithBootstrapV2.tolk`;
+        const v2Branches = branches.filter(isV2);
+        const v2Lines = lines.filter(isV2);
+        const hits = v2Branches.filter((edge) => edge.covered).length;
+        const lineHits = v2Lines.filter((entry) => entry.covered).length;
+        console.log(`\nV2 release branch edges: ${hits}/${v2Branches.length} (${percentage(hits, v2Branches.length)})`);
+        console.log(`V2 release executable lines: ${lineHits}/${v2Lines.length} (${percentage(lineHits, v2Lines.length)})`);
+        if (v2Branches.length === 0 || hits * 100 < v2Branches.length * 90) {
+            process.exitCode = 1;
+            console.error("v2 release requires at least 90% raw branch coverage");
         }
-        reports.push(report);
-    }
+    } else {
+        const testFiles = findActonTests(join(projectRoot, "tests"));
+        const reports: string[] = [];
 
-    const lines = mergeLines(reports);
-    const branches = mergeBranches(reports);
-    const coveredLines = [...lines.values()].filter((entry) => entry.covered).length;
-    const coveredBranches = [...branches.values()].filter((entry) => entry.covered).length;
-    const linePercent = (coveredLines / lines.size) * 100;
-    const branchPercent = (coveredBranches / branches.size) * 100;
-    const blendedPercent = ((coveredLines + coveredBranches) / (lines.size + branches.size)) * 100;
+        for (const [index, testFile] of testFiles.entries()) {
+            const report = join(temporaryDirectory, `suite-${index}.txt`);
+            collectCoverage(report, testFile);
+            reports.push(report);
+        }
 
-    console.log("\nActon source-level union coverage");
-    console.log(`  executable lines: ${coveredLines}/${lines.size} (${percentage(coveredLines, lines.size)})`);
-    console.log(`  branch edges:     ${coveredBranches}/${branches.size} (${percentage(coveredBranches, branches.size)})`);
-    console.log(`  blended score:    ${blendedPercent.toFixed(2)}%`);
+        const lines = mergeLines(reports);
+        const branches = mergeBranches(reports);
+        const coveredLines = [...lines.values()].filter((entry) => entry.covered).length;
+        const coveredBranches = [...branches.values()].filter((entry) => entry.covered).length;
+        const linePercent = (coveredLines / lines.size) * 100;
+        const branchPercent = (coveredBranches / branches.size) * 100;
+        const blendedPercent = ((coveredLines + coveredBranches) / (lines.size + branches.size)) * 100;
 
-    if (linePercent < 98 || blendedPercent < coverageMinimum) {
-        throw new Error(
-            `coverage gate failed: lines ${linePercent.toFixed(2)}%, blended ${blendedPercent.toFixed(2)}%`,
-        );
+        console.log("\nActon source-level union coverage");
+        console.log(`  executable lines: ${coveredLines}/${lines.size} (${percentage(coveredLines, lines.size)})`);
+        console.log(`  branch edges:     ${coveredBranches}/${branches.size} (${percentage(coveredBranches, branches.size)})`);
+        console.log(`  blended score:    ${blendedPercent.toFixed(2)}%`);
+
+        if (linePercent < 98 || blendedPercent < coverageMinimum) {
+            throw new Error(
+                `coverage gate failed: lines ${linePercent.toFixed(2)}%, blended ${blendedPercent.toFixed(2)}%`,
+            );
+        }
     }
 } finally {
     rmSync(temporaryDirectory, { recursive: true, force: true });
