@@ -1,0 +1,24 @@
+[package]
+name = "tonolith-escrow-experiment"
+description = "Local comparison of direct and Tonolith policy settlement"
+version = "0.1.0"
+license = "MIT"
+
+[toolchain]
+acton = "1.0.0"
+
+[contracts.DirectStrictEscrow]
+src = "contracts/DirectStrictEscrow.tolk"
+
+[contracts.DirectReviewedEscrow]
+src = "contracts/DirectReviewedEscrow.tolk"
+
+[contracts.PolicyEscrow]
+src = "contracts/PolicyEscrow.tolk"
+
+[fmt]
+width = 100
+
+[import-mappings]
+acton = "../../.acton"
+tonolith = "../../contracts"

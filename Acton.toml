@@ -23,6 +23,8 @@ src = "contracts/TonolithBootstrapV2.tolk"
 depends = []
 
 [test]
+# Research contracts use a separate Acton manifest and generated fixtures.
+exclude = ["experiments/**"]
 
 [scripts]
 deploy-emulation = "acton script scripts/deploy.tolk"

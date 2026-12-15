@@ -1,0 +1,11 @@
+; R0 requested role, R1 current window, R2 authenticated audit (0 or 1).
+LDR R0
+SUB R1
+JZ APPROVE
+LDI 0
+OUT
+HALT
+APPROVE:
+LDI 1
+OUT
+HALT

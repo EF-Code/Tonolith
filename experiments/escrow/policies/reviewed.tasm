@@ -1,0 +1,12 @@
+; The settlement contract permits only a primary claim in the backup window
+; to differ from its scheduled role. That exception requires a countersignature.
+LDR R0
+SUB R1
+JZ APPROVE
+LDR R2
+OUT
+HALT
+APPROVE:
+LDI 1
+OUT
+HALT
