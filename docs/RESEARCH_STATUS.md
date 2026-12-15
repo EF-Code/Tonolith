@@ -45,16 +45,15 @@ independently authored policies as versioned program artifacts. The fixed
 contract would enforce funds and settlement invariants. A separate policy
 artifact would express which completion and recovery paths qualify.
 
-## An experiment worth running
+## Escrow comparison
 
-Implement the same escrow workflow twice, once directly in Tolk and once
-with a reusable settlement contract and Tonolith policy artifacts. Give both
-implementations the same signed receipts, deadlines, and payout rules. Use two
-policy variants and exercise normal completion, backup takeover, and refund.
-Measure changes to contract code and policy artifacts, verification cost and
-transaction count, and whether an independent party reconstructs the same
-payout. Count checkpoint storage and replay work separately if the search
-uses NLUS.
+The first experiment compared two direct Tolk contracts with one fixed
+settlement contract running two Tonolith policy artifacts. An independent
+replay reconstructed all 11 signed-claim decisions, and the local transaction
+receipts confirmed the payouts. Both implementations used two transactions
+per successful settlement. The Tonolith path cost 6.5–6.9 times the direct
+fees in Acton emulation and reused one contract code hash across both policies.
+[Experiment and reproduction](../experiments/README.md)
 
 A result that would justify resuming feature development is a concrete
 workflow where independent policy authors can add a policy without changing

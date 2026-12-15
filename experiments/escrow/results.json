@@ -1,0 +1,769 @@
+{
+  "evidence": "acton-emulator",
+  "contracts": {
+    "DirectStrictEscrow": {
+      "codeHash": "833af529a9855b93cd63d7945cba26bf5ae774934c7c6b90992aaa03500aa141",
+      "codeBocBytes": 394
+    },
+    "PolicyEscrow": {
+      "codeHash": "fadf2059697a8e556571d6db845b02623f8585f4783af49774a5db5e6c6d9d0e",
+      "codeBocBytes": 3681
+    },
+    "DirectReviewedEscrow": {
+      "codeHash": "c237e68b5ec4ef6897421f60e7f9c81bc9e983e3f7fcf9956e3d305c524bdd06",
+      "codeBocBytes": 404
+    }
+  },
+  "policies": [
+    {
+      "name": "strict",
+      "programId": "a867471d7ceb42ac808a8072595b9cfce668ee7e194c3c6a8e8bd1c70f389109",
+      "romHash": "3d2a98ed5359ac6aa789a562b0bbe0116b95708c69b2a849b207429363962f42",
+      "romBocBytes": 177
+    },
+    {
+      "name": "reviewed",
+      "programId": "5258930b3e99814270d3bea73851180b96e00f060f88fa3643870c9df3db245f",
+      "romHash": "1071be26202c95fc64a7667f566c93376800e8103e05e8cc3f21d35c69899d7b",
+      "romBocBytes": 177
+    }
+  ],
+  "cases": [
+    {
+      "scenario": "primary-before-deadline",
+      "now": 1800000099,
+      "job": "9e495708894f4debc7443cc692a3abe03db53b00f12a4d87f0397ed0879fa20a",
+      "replay": [
+        {
+          "exit": 0,
+          "steps": 6,
+          "action": 1,
+          "destination": "0:94c0357d6cf13d1611821e1f78aee2f6dedccc36b352611523ed90364744e22d",
+          "amountNano": "500000000"
+        },
+        {
+          "exit": 0,
+          "steps": 6,
+          "action": 1,
+          "destination": "0:94c0357d6cf13d1611821e1f78aee2f6dedccc36b352611523ed90364744e22d",
+          "amountNano": "500000000"
+        }
+      ],
+      "measured": [
+        {
+          "policy": "strict",
+          "implementation": "direct",
+          "code": "833af529a9855b93cd63d7945cba26bf5ae774934c7c6b90992aaa03500aa141",
+          "address": "0:9e06afebd7f1961722ea1681d42cfdd50cb9b8847d6555ace1fb9ff222a8e690",
+          "exitCode": 0,
+          "gas": 8188,
+          "settlementTransactions": 2,
+          "settlementFeesNano": "680357",
+          "deploymentFeesNano": "29401",
+          "duplicate": {
+            "stateHash": "f8df10a877641108764ec6824bc96f24f77ebe8e0db76c196a9920d16c32fe5a",
+            "feesNano": "51868"
+          }
+        },
+        {
+          "policy": "strict",
+          "implementation": "tonolith",
+          "code": "fadf2059697a8e556571d6db845b02623f8585f4783af49774a5db5e6c6d9d0e",
+          "address": "0:67e88d810d6ab87fd0749b20134be4aba4225e6c8f1969dd028b29d273b171f4",
+          "exitCode": 0,
+          "gas": 68463,
+          "settlementTransactions": 2,
+          "settlementFeesNano": "4698690",
+          "deploymentFeesNano": "62734",
+          "duplicate": {
+            "stateHash": "e327ffd8d1e53530addce772f152f939dee2058d886cfbefcb457ed341c0445e",
+            "feesNano": "85201"
+          }
+        },
+        {
+          "policy": "reviewed",
+          "implementation": "direct",
+          "code": "c237e68b5ec4ef6897421f60e7f9c81bc9e983e3f7fcf9956e3d305c524bdd06",
+          "address": "0:930a83e2a7755a252ec101a7913dc72f52bd4de7438a71c0f74f4841c8b43019",
+          "exitCode": 0,
+          "gas": 8319,
+          "settlementTransactions": 2,
+          "settlementFeesNano": "689090",
+          "deploymentFeesNano": "29401",
+          "duplicate": {
+            "stateHash": "f8df10a877641108764ec6824bc96f24f77ebe8e0db76c196a9920d16c32fe5a",
+            "feesNano": "51868"
+          }
+        },
+        {
+          "policy": "reviewed",
+          "implementation": "tonolith",
+          "code": "fadf2059697a8e556571d6db845b02623f8585f4783af49774a5db5e6c6d9d0e",
+          "address": "0:a8dbadd50c89f54a5476a9f3b30b3240d63ff848fd2fec5a4a6fb7eff81dac46",
+          "exitCode": 0,
+          "gas": 68463,
+          "settlementTransactions": 2,
+          "settlementFeesNano": "4698690",
+          "deploymentFeesNano": "62734",
+          "duplicate": {
+            "stateHash": "b9cf7ce5a2bb673c2334f66d7c6547d2a859974d06f1fbc3bf5db7831c687015",
+            "feesNano": "85201"
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "backup-at-takeover",
+      "now": 1800001100,
+      "job": "a245dbec1763ebee7ec671e8da962cf057b8871d50089f961d713db2ef22a4a3",
+      "replay": [
+        {
+          "exit": 0,
+          "steps": 6,
+          "action": 2,
+          "destination": "0:5e33da3250103a0216730479c00f9c0331fd683a3df9ae82bd4b4aa2463b6660",
+          "amountNano": "500000000"
+        },
+        {
+          "exit": 0,
+          "steps": 6,
+          "action": 2,
+          "destination": "0:5e33da3250103a0216730479c00f9c0331fd683a3df9ae82bd4b4aa2463b6660",
+          "amountNano": "500000000"
+        }
+      ],
+      "measured": [
+        {
+          "policy": "strict",
+          "implementation": "direct",
+          "code": "833af529a9855b93cd63d7945cba26bf5ae774934c7c6b90992aaa03500aa141",
+          "address": "0:2f26940ce5137011930fb0fc29de47e887efa90aa901951151bab7c2c7c9a812",
+          "exitCode": 0,
+          "gas": 8426,
+          "settlementTransactions": 2,
+          "settlementFeesNano": "696223",
+          "deploymentFeesNano": "29401",
+          "duplicate": {
+            "stateHash": "1c239143348ea16ca5dbc14cc0ac1db56313a5048161a486cee1b000931f10c3",
+            "feesNano": "51868"
+          }
+        },
+        {
+          "policy": "strict",
+          "implementation": "tonolith",
+          "code": "fadf2059697a8e556571d6db845b02623f8585f4783af49774a5db5e6c6d9d0e",
+          "address": "0:7412ebeca07345a7380616ee4c93db3c9574311d25b7aca9f320de16fa4df9fa",
+          "exitCode": 0,
+          "gas": 68701,
+          "settlementTransactions": 2,
+          "settlementFeesNano": "4714557",
+          "deploymentFeesNano": "62734",
+          "duplicate": {
+            "stateHash": "65b0fa8b20f8b0a30bc460ce4dc57591c81610dc0cbd67e3c926248f5e58f721",
+            "feesNano": "85201"
+          }
+        },
+        {
+          "policy": "reviewed",
+          "implementation": "direct",
+          "code": "c237e68b5ec4ef6897421f60e7f9c81bc9e983e3f7fcf9956e3d305c524bdd06",
+          "address": "0:66386d51ee913403bcbf8888306725e8d068ed96cb9cb53de8ab57ae4aab6d40",
+          "exitCode": 0,
+          "gas": 8557,
+          "settlementTransactions": 2,
+          "settlementFeesNano": "704957",
+          "deploymentFeesNano": "29401",
+          "duplicate": {
+            "stateHash": "1c239143348ea16ca5dbc14cc0ac1db56313a5048161a486cee1b000931f10c3",
+            "feesNano": "51868"
+          }
+        },
+        {
+          "policy": "reviewed",
+          "implementation": "tonolith",
+          "code": "fadf2059697a8e556571d6db845b02623f8585f4783af49774a5db5e6c6d9d0e",
+          "address": "0:ffed712275089278625a3dcac6253ff0c44063bcdf38b65449d4325ba4e65a74",
+          "exitCode": 0,
+          "gas": 68701,
+          "settlementTransactions": 2,
+          "settlementFeesNano": "4714557",
+          "deploymentFeesNano": "62734",
+          "duplicate": {
+            "stateHash": "accd795ae5e24e9b2022163d8a4539dc0c91734c503ee2958b973c271deccd11",
+            "feesNano": "85201"
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "refund-at-deadline",
+      "now": 1800002200,
+      "job": "ff44e2742521f3c66ed4e53576d2a23a9bd3bebc0fe012518afa470a75526160",
+      "replay": [
+        {
+          "exit": 0,
+          "steps": 6,
+          "action": 3,
+          "destination": "0:ce79ae0b678e85afea24f063d6db77c0b5b056b880ed903fa0ee7c77c6387b08",
+          "amountNano": "500000000"
+        },
+        {
+          "exit": 0,
+          "steps": 6,
+          "action": 3,
+          "destination": "0:ce79ae0b678e85afea24f063d6db77c0b5b056b880ed903fa0ee7c77c6387b08",
+          "amountNano": "500000000"
+        }
+      ],
+      "measured": [
+        {
+          "policy": "strict",
+          "implementation": "direct",
+          "code": "833af529a9855b93cd63d7945cba26bf5ae774934c7c6b90992aaa03500aa141",
+          "address": "0:f9b68664f7989ec10c34611ee6f949349ff9807536a63ba048d398d35e6e23ab",
+          "exitCode": 0,
+          "gas": 8426,
+          "settlementTransactions": 2,
+          "settlementFeesNano": "696223",
+          "deploymentFeesNano": "29401",
+          "duplicate": {
+            "stateHash": "6c1b3997a1cd660de54ac9543f1cbc746dcfec9472d628492a04bab92f5f3dc1",
+            "feesNano": "51868"
+          }
+        },
+        {
+          "policy": "strict",
+          "implementation": "tonolith",
+          "code": "fadf2059697a8e556571d6db845b02623f8585f4783af49774a5db5e6c6d9d0e",
+          "address": "0:33747fefa0573b2d084d0cf5f61be45c649dbc969dd6bdbf37d8fe1e59038199",
+          "exitCode": 0,
+          "gas": 68701,
+          "settlementTransactions": 2,
+          "settlementFeesNano": "4714557",
+          "deploymentFeesNano": "62734",
+          "duplicate": {
+            "stateHash": "44a697ed5b1e5054c6c77a993f06712ada237e289d408bb676d7f5dc76f29249",
+            "feesNano": "85201"
+          }
+        },
+        {
+          "policy": "reviewed",
+          "implementation": "direct",
+          "code": "c237e68b5ec4ef6897421f60e7f9c81bc9e983e3f7fcf9956e3d305c524bdd06",
+          "address": "0:3c75c9b2b382e9729e1e3212456155ce5c1ffac13174cf2877d8aecca714b74a",
+          "exitCode": 0,
+          "gas": 8557,
+          "settlementTransactions": 2,
+          "settlementFeesNano": "704957",
+          "deploymentFeesNano": "29401",
+          "duplicate": {
+            "stateHash": "6c1b3997a1cd660de54ac9543f1cbc746dcfec9472d628492a04bab92f5f3dc1",
+            "feesNano": "51868"
+          }
+        },
+        {
+          "policy": "reviewed",
+          "implementation": "tonolith",
+          "code": "fadf2059697a8e556571d6db845b02623f8585f4783af49774a5db5e6c6d9d0e",
+          "address": "0:c48f8978e797f53dcb914d58881531ff5bb71d7871373af76eeb3e493cb02b62",
+          "exitCode": 0,
+          "gas": 68701,
+          "settlementTransactions": 2,
+          "settlementFeesNano": "4714557",
+          "deploymentFeesNano": "62734",
+          "duplicate": {
+            "stateHash": "952efa842494e67370905d93cd14442247ee2d3513b3fbc322aab64c4254fc1a",
+            "feesNano": "85201"
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "audited-late-primary",
+      "now": 1800003100,
+      "job": "55ad0e9a7c9777686952c502509bb116101c8241991d1c01c83e7d710e21faca",
+      "replay": [
+        {
+          "exit": 214,
+          "steps": 6
+        },
+        {
+          "exit": 0,
+          "steps": 6,
+          "action": 1,
+          "destination": "0:94c0357d6cf13d1611821e1f78aee2f6dedccc36b352611523ed90364744e22d",
+          "amountNano": "500000000"
+        }
+      ],
+      "measured": [
+        {
+          "policy": "strict",
+          "implementation": "direct",
+          "code": "833af529a9855b93cd63d7945cba26bf5ae774934c7c6b90992aaa03500aa141",
+          "address": "0:c4c38033a7018ba0736850a0880f212d38501381f0385ed317991c78fd1411cc",
+          "exitCode": 214,
+          "gas": 4086,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "272401",
+          "deploymentFeesNano": "29401"
+        },
+        {
+          "policy": "strict",
+          "implementation": "tonolith",
+          "code": "fadf2059697a8e556571d6db845b02623f8585f4783af49774a5db5e6c6d9d0e",
+          "address": "0:3c948c4757789631564f2c552ef6fc78eb1ae2327867adf93941988f739d9b20",
+          "exitCode": 214,
+          "gas": 64335,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "4289001",
+          "deploymentFeesNano": "62734"
+        },
+        {
+          "policy": "reviewed",
+          "implementation": "direct",
+          "code": "c237e68b5ec4ef6897421f60e7f9c81bc9e983e3f7fcf9956e3d305c524bdd06",
+          "address": "0:10bec06d0ec705d9dad7e739864b3b82aeeedbad238f49b4f64fef5b5dcc0ae5",
+          "exitCode": 0,
+          "gas": 8954,
+          "settlementTransactions": 2,
+          "settlementFeesNano": "731430",
+          "deploymentFeesNano": "29401",
+          "duplicate": {
+            "stateHash": "d2771ec972889234d0771c41542e1659e586d6b8535b52e1c61b35577e165fea",
+            "feesNano": "51868"
+          }
+        },
+        {
+          "policy": "reviewed",
+          "implementation": "tonolith",
+          "code": "fadf2059697a8e556571d6db845b02623f8585f4783af49774a5db5e6c6d9d0e",
+          "address": "0:498ff764180da315448be4145c3f8cec8b0fbad3c7ac1cb7ee5b3ee34bc685be",
+          "exitCode": 0,
+          "gas": 69565,
+          "settlementTransactions": 2,
+          "settlementFeesNano": "4772157",
+          "deploymentFeesNano": "62734",
+          "duplicate": {
+            "stateHash": "e60239df5a7f23cff13023db55661ab29770fc8e10ae97201862523171a9a176",
+            "feesNano": "85201"
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "unaudited-late-primary",
+      "now": 1800004199,
+      "job": "d42b55cd22285a5e93cadb1e1a4c95c0ddad5177685237fd3499a704712bb3f9",
+      "replay": [
+        {
+          "exit": 214,
+          "steps": 6
+        },
+        {
+          "exit": 214,
+          "steps": 6
+        }
+      ],
+      "measured": [
+        {
+          "policy": "strict",
+          "implementation": "direct",
+          "code": "833af529a9855b93cd63d7945cba26bf5ae774934c7c6b90992aaa03500aa141",
+          "address": "0:8bbcd25c2f21e262243d71a0f0d89508c5208403116fadbd6409bd5acf9f424b",
+          "exitCode": 214,
+          "gas": 3692,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "246134",
+          "deploymentFeesNano": "29401"
+        },
+        {
+          "policy": "strict",
+          "implementation": "tonolith",
+          "code": "fadf2059697a8e556571d6db845b02623f8585f4783af49774a5db5e6c6d9d0e",
+          "address": "0:6fa81eb9572078435b561c20a57b2c5afbb7db47aeda5b7d2c6312a1288d7be2",
+          "exitCode": 214,
+          "gas": 63941,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "4262734",
+          "deploymentFeesNano": "62734"
+        },
+        {
+          "policy": "reviewed",
+          "implementation": "direct",
+          "code": "c237e68b5ec4ef6897421f60e7f9c81bc9e983e3f7fcf9956e3d305c524bdd06",
+          "address": "0:1765789e7927ffc0db4ff31b4ee8991f69e554c1500ccb6c8fa71a2e0ef92d1e",
+          "exitCode": 214,
+          "gas": 3831,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "255401",
+          "deploymentFeesNano": "29401"
+        },
+        {
+          "policy": "reviewed",
+          "implementation": "tonolith",
+          "code": "fadf2059697a8e556571d6db845b02623f8585f4783af49774a5db5e6c6d9d0e",
+          "address": "0:7593975869051905d1aa29f1973a28191916debf45757f0454f58da839ddd76f",
+          "exitCode": 214,
+          "gas": 64442,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "4296134",
+          "deploymentFeesNano": "62734"
+        }
+      ]
+    },
+    {
+      "scenario": "early-backup",
+      "now": 1800005099,
+      "job": "17ec9e2bbe6db9452d65faa304c762bb4795bded38bf0be12ac98a58e79e405e",
+      "replay": [
+        {
+          "exit": 213
+        },
+        {
+          "exit": 213
+        }
+      ],
+      "measured": [
+        {
+          "policy": "strict",
+          "implementation": "direct",
+          "code": "833af529a9855b93cd63d7945cba26bf5ae774934c7c6b90992aaa03500aa141",
+          "address": "0:4cee87dcdf7bd06c4507a546c89e839fb78dd44f86291bc9dec82f6664c93298",
+          "exitCode": 213,
+          "gas": 2742,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "182801",
+          "deploymentFeesNano": "29401"
+        },
+        {
+          "policy": "strict",
+          "implementation": "tonolith",
+          "code": "fadf2059697a8e556571d6db845b02623f8585f4783af49774a5db5e6c6d9d0e",
+          "address": "0:ea765ef16f55763209bfe31e83cd106f5bcf52436357759721194cd1392d6dde",
+          "exitCode": 213,
+          "gas": 3242,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "216134",
+          "deploymentFeesNano": "62734"
+        },
+        {
+          "policy": "reviewed",
+          "implementation": "direct",
+          "code": "c237e68b5ec4ef6897421f60e7f9c81bc9e983e3f7fcf9956e3d305c524bdd06",
+          "address": "0:440e767ba40db91b9fd7f5a628d8a453a4c87dc958d8caf021ecf91db674c717",
+          "exitCode": 213,
+          "gas": 2742,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "182801",
+          "deploymentFeesNano": "29401"
+        },
+        {
+          "policy": "reviewed",
+          "implementation": "tonolith",
+          "code": "fadf2059697a8e556571d6db845b02623f8585f4783af49774a5db5e6c6d9d0e",
+          "address": "0:4d93ff187315fcc330a89459bf5710cf3297a3294aa6d40f77f48140e705ca39",
+          "exitCode": 213,
+          "gas": 3242,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "216134",
+          "deploymentFeesNano": "62734"
+        }
+      ]
+    },
+    {
+      "scenario": "early-refund",
+      "now": 1800006199,
+      "job": "8e7e54d3b4d5d3fcf45cdff6b8a0ccf110b76ee2862981b302e383936a838ae5",
+      "replay": [
+        {
+          "exit": 213
+        },
+        {
+          "exit": 213
+        }
+      ],
+      "measured": [
+        {
+          "policy": "strict",
+          "implementation": "direct",
+          "code": "833af529a9855b93cd63d7945cba26bf5ae774934c7c6b90992aaa03500aa141",
+          "address": "0:758338d17cebf22527ca06bb31baba1162a93cdb946eef080b81a664bed0816b",
+          "exitCode": 213,
+          "gas": 2794,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "186268",
+          "deploymentFeesNano": "29401"
+        },
+        {
+          "policy": "strict",
+          "implementation": "tonolith",
+          "code": "fadf2059697a8e556571d6db845b02623f8585f4783af49774a5db5e6c6d9d0e",
+          "address": "0:fb489b4600eb6e7ce7aea3ae88bd82405dfa2af89b3b8df24b4579d01ef70776",
+          "exitCode": 213,
+          "gas": 3294,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "219601",
+          "deploymentFeesNano": "62734"
+        },
+        {
+          "policy": "reviewed",
+          "implementation": "direct",
+          "code": "c237e68b5ec4ef6897421f60e7f9c81bc9e983e3f7fcf9956e3d305c524bdd06",
+          "address": "0:70705a0c7a4a283d35d94cbcc2d8d94de919c955c4bb2fe63c867c1c185072c9",
+          "exitCode": 213,
+          "gas": 2794,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "186268",
+          "deploymentFeesNano": "29401"
+        },
+        {
+          "policy": "reviewed",
+          "implementation": "tonolith",
+          "code": "fadf2059697a8e556571d6db845b02623f8585f4783af49774a5db5e6c6d9d0e",
+          "address": "0:c5a538f1eafbb3e9cc6a68e4565261925b90585906a6be137133d4f561709f21",
+          "exitCode": 213,
+          "gas": 3294,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "219601",
+          "deploymentFeesNano": "62734"
+        }
+      ]
+    },
+    {
+      "scenario": "expired-primary",
+      "now": 1800007200,
+      "job": "2540962eb7530b97e791bbdcb682a004fe73279f447bcac19f27717892203353",
+      "replay": [
+        {
+          "exit": 213
+        },
+        {
+          "exit": 213
+        }
+      ],
+      "measured": [
+        {
+          "policy": "strict",
+          "implementation": "direct",
+          "code": "833af529a9855b93cd63d7945cba26bf5ae774934c7c6b90992aaa03500aa141",
+          "address": "0:73d91945383a5745b7d1d6a3e7e5d76a390439c47daafb32343d3f74d0cb2a6c",
+          "exitCode": 213,
+          "gas": 2846,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "189734",
+          "deploymentFeesNano": "29401"
+        },
+        {
+          "policy": "strict",
+          "implementation": "tonolith",
+          "code": "fadf2059697a8e556571d6db845b02623f8585f4783af49774a5db5e6c6d9d0e",
+          "address": "0:04a00fb9fe3188376561916ec17a57a73e80295dd680368d54d57099c94cd6c4",
+          "exitCode": 213,
+          "gas": 3346,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "223068",
+          "deploymentFeesNano": "62734"
+        },
+        {
+          "policy": "reviewed",
+          "implementation": "direct",
+          "code": "c237e68b5ec4ef6897421f60e7f9c81bc9e983e3f7fcf9956e3d305c524bdd06",
+          "address": "0:c9a62d5eb1cf0d98f97d700ce63f3abb0e1ec7eef21a6f524b2470a3b3d4c5ca",
+          "exitCode": 213,
+          "gas": 2846,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "189734",
+          "deploymentFeesNano": "29401"
+        },
+        {
+          "policy": "reviewed",
+          "implementation": "tonolith",
+          "code": "fadf2059697a8e556571d6db845b02623f8585f4783af49774a5db5e6c6d9d0e",
+          "address": "0:c4d2a9c49be720cfc33d5bf5ff5ffb61e36fe330e373665dccfb602273a6369e",
+          "exitCode": 213,
+          "gas": 3346,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "223068",
+          "deploymentFeesNano": "62734"
+        }
+      ]
+    },
+    {
+      "scenario": "wrong-worker",
+      "now": 1800008010,
+      "job": "9ffc953c0f5d9a21de3af502fc12ffe8debaaa1b44759588bcab286f745588f8",
+      "replay": [
+        {
+          "exit": 212
+        },
+        {
+          "exit": 212
+        }
+      ],
+      "measured": [
+        {
+          "policy": "strict",
+          "implementation": "direct",
+          "code": "833af529a9855b93cd63d7945cba26bf5ae774934c7c6b90992aaa03500aa141",
+          "address": "0:98f0dff6b17d6eb48eb29500687774aea8fe5d0f9d281663eee099f139071dfb",
+          "exitCode": 212,
+          "gas": 3268,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "217868",
+          "deploymentFeesNano": "29401"
+        },
+        {
+          "policy": "strict",
+          "implementation": "tonolith",
+          "code": "fadf2059697a8e556571d6db845b02623f8585f4783af49774a5db5e6c6d9d0e",
+          "address": "0:448115a99807011e9e975f4ed19100f5518e36f04240e2a08b624d827b52dbb4",
+          "exitCode": 212,
+          "gas": 3768,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "251201",
+          "deploymentFeesNano": "62734"
+        },
+        {
+          "policy": "reviewed",
+          "implementation": "direct",
+          "code": "c237e68b5ec4ef6897421f60e7f9c81bc9e983e3f7fcf9956e3d305c524bdd06",
+          "address": "0:3a7d90eab4a28181166451dc8fdc97ef7c156d37b121e52a63b8ae5628c850e4",
+          "exitCode": 212,
+          "gas": 3268,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "217868",
+          "deploymentFeesNano": "29401"
+        },
+        {
+          "policy": "reviewed",
+          "implementation": "tonolith",
+          "code": "fadf2059697a8e556571d6db845b02623f8585f4783af49774a5db5e6c6d9d0e",
+          "address": "0:48babc7712003bba4b190fc35fb69c1205a3013a121dc3cecb0e6485d24c0f46",
+          "exitCode": 212,
+          "gas": 3768,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "251201",
+          "deploymentFeesNano": "62734"
+        }
+      ]
+    },
+    {
+      "scenario": "invalid-audit",
+      "now": 1800009100,
+      "job": "1d05ac303b427b229bab5076b645d4770bf2e5f17cc9c2e973a0f26892d02b40",
+      "replay": [
+        {
+          "exit": 212
+        },
+        {
+          "exit": 212
+        }
+      ],
+      "measured": [
+        {
+          "policy": "strict",
+          "implementation": "direct",
+          "code": "833af529a9855b93cd63d7945cba26bf5ae774934c7c6b90992aaa03500aa141",
+          "address": "0:b1b5159bf3bb9e4526113a07cdfd61f33cc10f1ea673dcdc1e7007066519b491",
+          "exitCode": 212,
+          "gas": 4003,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "266868",
+          "deploymentFeesNano": "29401"
+        },
+        {
+          "policy": "strict",
+          "implementation": "tonolith",
+          "code": "fadf2059697a8e556571d6db845b02623f8585f4783af49774a5db5e6c6d9d0e",
+          "address": "0:4da480cee5eb4359d41b198e3d5f03ecdd4be7cbdf197d31c830821e06a5cb2f",
+          "exitCode": 212,
+          "gas": 4503,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "300201",
+          "deploymentFeesNano": "62734"
+        },
+        {
+          "policy": "reviewed",
+          "implementation": "direct",
+          "code": "c237e68b5ec4ef6897421f60e7f9c81bc9e983e3f7fcf9956e3d305c524bdd06",
+          "address": "0:1bfd78619b5e780380746c40adcfbde82a0f78a4a1bf2bbe8acb043eeee52b7c",
+          "exitCode": 212,
+          "gas": 4003,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "266868",
+          "deploymentFeesNano": "29401"
+        },
+        {
+          "policy": "reviewed",
+          "implementation": "tonolith",
+          "code": "fadf2059697a8e556571d6db845b02623f8585f4783af49774a5db5e6c6d9d0e",
+          "address": "0:e0aaf21e973581922a861681f52a42cba3d18ae16eea5d2231dbf4336e8b7248",
+          "exitCode": 212,
+          "gas": 4503,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "300201",
+          "deploymentFeesNano": "62734"
+        }
+      ]
+    },
+    {
+      "scenario": "different-job",
+      "now": 1800010010,
+      "job": "197a94766ccb3d253dfc038abd339ce117a00821de19135ca8c61b10d511109a",
+      "replay": [
+        {
+          "exit": 211
+        },
+        {
+          "exit": 211
+        }
+      ],
+      "measured": [
+        {
+          "policy": "strict",
+          "implementation": "direct",
+          "code": "833af529a9855b93cd63d7945cba26bf5ae774934c7c6b90992aaa03500aa141",
+          "address": "0:3d9e9d979cfb3fc6294ceeeb9a7e81470c0ca633da7d99ca3eb4253d45c6c56e",
+          "exitCode": 211,
+          "gas": 1958,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "130534",
+          "deploymentFeesNano": "29401"
+        },
+        {
+          "policy": "strict",
+          "implementation": "tonolith",
+          "code": "fadf2059697a8e556571d6db845b02623f8585f4783af49774a5db5e6c6d9d0e",
+          "address": "0:9296ffeef7d1848ec584f57cce7dbc8108d39023875ecda703b8aee379499064",
+          "exitCode": 211,
+          "gas": 2458,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "163868",
+          "deploymentFeesNano": "62734"
+        },
+        {
+          "policy": "reviewed",
+          "implementation": "direct",
+          "code": "c237e68b5ec4ef6897421f60e7f9c81bc9e983e3f7fcf9956e3d305c524bdd06",
+          "address": "0:9f27d2fc5b628263a3ab3873e64aef8540652dc8bfbc42f36c04c8b22a584060",
+          "exitCode": 211,
+          "gas": 1958,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "130534",
+          "deploymentFeesNano": "29401"
+        },
+        {
+          "policy": "reviewed",
+          "implementation": "tonolith",
+          "code": "fadf2059697a8e556571d6db845b02623f8585f4783af49774a5db5e6c6d9d0e",
+          "address": "0:b61e1fb6d20c72ceafb9376b17b246a20b4602b9b3d9ffe17edd42276ddcbba7",
+          "exitCode": 211,
+          "gas": 2458,
+          "settlementTransactions": 1,
+          "settlementFeesNano": "163868",
+          "deploymentFeesNano": "62734"
+        }
+      ]
+    }
+  ]
+}
