@@ -57,6 +57,7 @@
     "@ton/crypto": "3.3.0"
   },
   "devDependencies": {
+    "@ton/ton": "16.3.0",
     "@types/node": "26.2.0",
     "c8": "12.0.0",
     "tsx": "4.23.12",
