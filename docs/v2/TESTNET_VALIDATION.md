@@ -1,21 +1,15 @@
 # Tonolith v2 testnet validation
 
-This is a testnet-only runbook. It is intentionally a blank evidence record
-until a release candidate has passed all local gates. The existing v1 run in
-[`../TESTNET.md`](../TESTNET.md) is separate evidence and must not be reused as
-v2 proof.
+The [public two-core carry](CARRY_TESTNET.md) completed on TON testnet.
+Both cores halted and the verifier corroborated 28 finalized transactions
+with TONCenter and TonAPI. The single-core Fibonacci procedure below remains
+a separate test plan. [v1 public evidence](../TESTNET.md) is independent.
 
 ## Release boundary
 
-Do not run the deployment script while any local release gate is open. The v2
-candidate must first pass formatting, checking, compilation, all Acton and
-TypeScript tests, reproducibility, coverage, mutation, and the gas/action/
-storage/message-size checks. Mainnet is out of scope.
-
-Public deployment is pending. Functional tests, TypeScript coverage,
-source-line and blended contract coverage, and the release-delta mutation gate
-pass. The raw contract branch threshold and the runtime and bootstrap
-dependency mutation audits remain open. [Local release record](LOCAL_RELEASE.md)
+The deployed carry uses the single-step build from the
+[local release record](LOCAL_RELEASE.md). Repeat the local checks when
+changing a candidate. All network commands here target testnet.
 
 ## Preflight
 
@@ -29,8 +23,9 @@ acton test --fuzz-seed 42
 npm run test:contract:coverage
 npm run test:contract:release-coverage
 npm run test:contract:mutation
-acton test --mutate --mutate-contract TonolithCoreV2 --mutation-levels critical,major --mutation-workers 4 --fuzz-seed 42
-acton test --mutate --mutate-contract TonolithBootstrapV2 --mutation-levels critical,major --mutation-workers 3 --fuzz-seed 42
+acton test tests --exclude tests/tonolith.test.tolk --mutate --mutate-contract TonolithCoreV2 --mutation-levels critical,major --mutation-workers 3 --fuzz-seed 42
+node scripts/check-v2-queue-mutants.mjs
+acton test tests/v2_bootstrap.test.tolk --mutate --mutate-contract TonolithBootstrapV2 --mutation-levels critical,major --mutation-workers 2 --fuzz-seed 42
 npm run typecheck
 npm test
 npm run test:coverage
@@ -47,7 +42,7 @@ for Acton's faucet and RPC commands.
 
 ## Single-core Fibonacci deployment
 
-After the local release record is green, run exactly the testnet selector:
+For the separate Fibonacci experiment, use the testnet selector.
 
 ```sh
 acton script scripts/deploy-v2-fibonacci.tolk --net testnet --explorer tonviewer
@@ -192,27 +187,45 @@ one-time internal activation from the initializer installs the pinned runtime
 and the full immutable peer table at the existing address. The activation
 receipt carries the bootstrap StateInit and the runtime code and data.
 
-Both addresses activated and completed the carry on a private TON validator.
-The [carry evidence record](CARRY_EVIDENCE.md) contains those receipts and the
-independent replay command. Public deployment remains subject to the local
-release gates. The public carry evidence must include both raw account histories
-from both providers, the initial program descriptor, the three delivery and
-acknowledgement pairs, the unchanged state on duplicate receipt, and per-receipt
-fees and finalized masterchain references. Publish that evidence separately from
-the private-validator carry and the v1 demo.
+The [public replay](CARRY_TESTNET.md) requires no wallet. For a new run,
+build with Acton 1.0.0 and Node.js 26. The sender uses an Acton v4r2 wallet
+named `tonolith-testnet`. The planning command reads its public identity
+and computes the two addresses without sending messages.
+
+```sh
+acton build
+npm run build
+node scripts/testnet-carry.mjs
+```
+
+The `--broadcast` option spends testnet TON. A fresh run requires at least
+1.19 testnet TON in the wallet, including the script's margin for fees. The
+default run salt identifies this experiment for the same initializer. Use
+`--run-salt` with a fresh 64-digit lowercase hexadecimal value to derive a
+different pair and pass the same salt to each command. The script checks
+the compiled code and assembly against the private-validator fixture.
+
+```sh
+node scripts/testnet-carry.mjs --broadcast
+node scripts/testnet-carry.mjs --capture
+```
+
+A second invocation with the same wallet and salt resumes only from a known
+pair of state hashes. After an interrupted submission, wait for the outstanding
+wallet order to settle before resuming. Capture reads both providers and
+writes `build/carry-testnet.json` and `build/carry-testnet-finality.json`.
+The [private-validator capture](CARRY_EVIDENCE.md) remains separate.
 
 ## Evidence ledger
 
 | Evidence | Status | Record |
 | --- | --- | --- |
-| v2 code/data/StateInit commitments | pending | — |
-| real deployment inclusion/finality | pending | — |
-| single-step Fibonacci outputs | pending | — |
-| actual gas and fees | pending | — |
-| second keeper accepted tick | pending | — |
-| stale/racing keeper rejection | pending | — |
-| duplicate delivery and acknowledgement | pending | — |
-| bounce/retry and backpressure recovery | pending | — |
-| independent verifier replay | pending | — |
-| visualizer-compatible verified trace | pending | — |
-| two-core carry deployment and replay | public testnet pending | [private TON validator carry](CARRY_EVIDENCE.md) |
+| Two-core code, data and StateInit | Verified | [Public capture](../../benchmarks/v2/carry-testnet.json) |
+| Deployment inclusion and finality | Verified for 28 receipts | [Finality record](../../benchmarks/v2/carry-testnet-finality.json) |
+| Gas and fees | Verified for both cores | [Measurements](CARRY_TESTNET.md) |
+| Duplicate delivery and acknowledgement | Verified | [Matched messages](CARRY_TESTNET.md#duplicate-delivery) |
+| Two-core carry and independent replay | Verified | [Replay](CARRY_TESTNET.md#independent-replay) |
+| Single-core v2 Fibonacci | Pending | Local and fork results only |
+| Second keeper and stale request | Pending | Single wallet used for carry |
+| Bounce, retry and backpressure recovery | Pending | Local tests only |
+| Visualizer-compatible public trace | Pending | Raw receipts archived |

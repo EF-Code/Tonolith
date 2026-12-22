@@ -116,6 +116,13 @@ Acton and the v2 Fibonacci emulator both produce `1, 1, 2, 3, 5, 8, 13` in
 **97 one-step batches** with final state hash
 `8238d6bbcd507f4a3b9cba3b1ad48b2d88fd6ab11f7068b75340a3f0044a9f1f`.
 
+### Verified v2 testnet carry
+
+Two cores completed the carry from `15 + 1` on TON testnet. The high core
+acknowledged a duplicate without changing its state, emitted `1` and halted.
+The verifier matched all 28 finalized transactions across TONCenter and
+TonAPI. [Public contracts, receipts and replay](docs/v2/CARRY_TESTNET.md)
+
 ### Run v2 Fibonacci locally
 
 ```sh
@@ -136,8 +143,8 @@ exit status if the program stops before `HALT`. Its trace uses the
 binary code BOC and computes the testnet address from StateInit.
 
 The selected `MAX_STEPS_PER_ADVANCE` is **1**. The batch benchmark measured a
-worst-case **47,538 gas** for `V2Advance` in the Acton sandbox. Public v2
-testnet execution is pending. See the [v2 local release record](docs/v2/LOCAL_RELEASE.md),
+worst-case **47,538 gas** for `V2Advance` in that Acton benchmark. The public
+carry reached 50,098 gas for an advance. See the [v2 local release record](docs/v2/LOCAL_RELEASE.md),
 [native validator smoke test](docs/v2/LOCAL_VALIDATOR.md), [batch-selection matrix](benchmarks/v2/batch-selection.json), and
 [testnet validation ledger](docs/v2/TESTNET_VALIDATION.md).
 

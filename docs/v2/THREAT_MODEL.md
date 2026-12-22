@@ -84,8 +84,9 @@ or gate-level execution and it does not claim Intel 4004 compatibility.
 ## Residual risks and release gates
 
 The local validator exercises action rollback, bounce and retry, direct external
-rejection, and balance reconciliation. Public inclusion, finality, fees, and
-independent keepers still require testnet evidence. Production and mainnet
+rejection, and balance reconciliation. The [testnet carry](CARRY_TESTNET.md) records
+public inclusion, provider-corroborated finality and fees. Independent
+keeper behavior remains untested on the public network. Production and mainnet
 claims require external review. A provider outage leaves verification
 incomplete. External spend limits constrain losses from a compromised keeper
 wallet. [Local validator evidence](LOCAL_VALIDATOR.md)

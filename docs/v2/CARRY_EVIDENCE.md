@@ -1,4 +1,4 @@
-# Tonolith v2 two-core carry evidence
+# Tonolith v2 private-validator carry evidence
 
 The checked-in carry ran on a private TON validator. Both cores activated at
 addresses derived before the peer tables were constructed. The low core sent
@@ -55,13 +55,8 @@ node scripts/verify-local-validator.mjs --carry --ton-dir <release-directory> --
 `--carry-evidence-only` captures and replays completed histories without sending
 messages. Both modes report the path to their `carry-evidence.json` file.
 
-## Public testnet boundary
+## Public testnet run
 
-The local record has one validator source. Public v2 receipts, fees, and
-finality remain pending while the [local release gates](LOCAL_RELEASE.md) are
-open. The same replay command takes public captures with `network` set to
-`testnet` and two independent captures per core. It additionally corroborates
-receipt identities and fees across TONCenter and TonAPI, checks both providers'
-masterchain block hashes, and follows the masterchain's shard reference to the
-receipt block. The public check relies on those providers for chain inclusion
-and finality, with validator signatures outside its verification model.
+The [public testnet carry](CARRY_TESTNET.md) includes two provider histories,
+finality references and its own replay command. Its contracts have distinct
+addresses and a different run ID.

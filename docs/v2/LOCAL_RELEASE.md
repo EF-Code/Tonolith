@@ -25,7 +25,7 @@ own [testnet ledger](TESTNET_VALIDATION.md).
 | Acton functional suite | `acton test --fuzz-seed 42` | PASS (61 tests) |
 | TypeScript typecheck | `npm run typecheck` | PASS |
 | TypeScript build | `npm run build` | PASS |
-| TypeScript suite | `npm run test:coverage` | PASS (121 tests) |
+| TypeScript suite | `npm run test:coverage` | PASS (121 tests before deployment, 122 with the public replay in `npm test`) |
 | Clean-directory reproducibility | `tests/v2/reproducibility.test.ts` | PASS |
 | Local Acton Fibonacci script | `acton script scripts/deploy-v2-fibonacci.tolk` | PASS (97 single-step advances, seven output events, final hash agrees with TypeScript) |
 | Acton Fibonacci on a testnet fork | `acton script --fork-net testnet --fork-block-number 102645407 scripts/deploy-v2-fibonacci.tolk` | PASS (same 97 advances, seven outputs, and final state hash in fork emulation) |
@@ -96,9 +96,9 @@ The complete candidate matrix is [`../../benchmarks/v2/batch-selection.json`](..
 The selected value is `MAX_STEPS_PER_ADVANCE = 1`. Its measured worst-case
 local contract gas is `47,538`, and its worst-case trace is `47,847` gas. The
 2/4/8/16/32/64 candidates are not accepted by the immutable single-step
-profile and are therefore not represented as accepted gas measurements. No
-candidate can pass the guide's 40%-of-testnet-reference rule until a real
-testnet reference exists. The native validator reads action counts, outbound
+profile and are therefore not represented as accepted gas measurements. The public carry subsequently measured a peak of 50,098
+gas for a single advance. That observation does not qualify a larger batch
+size under the guide's 40% rule. The native validator reads action counts, outbound
 message sizes, and fee breakdowns from receipt cells. The deployment and head
 data measurements record endpoint storage growth. The public carry is tracked separately from the Fibonacci measurements. [Native validator evidence](LOCAL_VALIDATOR.md)
 
