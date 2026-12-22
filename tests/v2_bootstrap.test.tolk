@@ -133,3 +133,30 @@ get fun `test v2 bootstrap installs the pinned runtime at a peer-independent add
     });
     expect(core.getCoreStateHashV2()).toEqual(storage.core.hash());
 }
+
+// SAFETY: The child VM receives the five ordinary external entry arguments.
+// Its rejected call returns the exception argument followed by the exit code.
+fun runExternalEntry(
+    balance: int,
+    value: int,
+    msg: cell,
+    body: slice,
+    selector: int,
+    code: slice,
+): (int, int)
+    asm "5 PUSHINT" "SWAP" "1 RUNVM"
+
+get fun `test v2 bootstrap rejects external activation with the specified exit code`() {
+    // net.sendExternal returns null for any unaccepted message, including an
+    // accidental normal return. Inspect the compiled entry point directly.
+    val empty = createEmptyCell();
+    val (_, exitCode) = runExternalEntry(
+        0,
+        0,
+        empty,
+        empty.beginParse(),
+        -1,
+        build("TonolithBootstrapV2").beginParse(),
+    );
+    expect(exitCode).toEqual(191);
+}

@@ -28,6 +28,10 @@ function collectCoverage(report: string, testFile?: string): void {
         [
             "test",
             "--coverage",
+            // Keep all source maps. Otherwise Acton attributes test control flow to
+            // the last mapped contract expression, even branchless cell hashes.
+            "--coverage-include-tests",
+            "--coverage-include-wrappers",
             "--coverage-format",
             "text",
             "--coverage-file",

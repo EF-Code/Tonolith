@@ -5,7 +5,6 @@ import "@acton/testing/expect"
 import "@acton/tlb/either"
 import "@wrappers/TonolithCoreV2.gen"
 import "@contracts/v2/commitments"
-import "@contracts/v2/execution"
 import "@contracts/v2/memory"
 import "@contracts/v2/peers"
 import "@contracts/v2/queues"
@@ -413,14 +412,9 @@ fun runBatchCaseDeltaAccounting() {
     storage.core = initialCore.toCell();
     val previousStateHash = storage.core.hash();
     var expectedCore = initialCore;
-    val _ignoredExpectedOutput = v2ExecuteInstruction(
-        mutate expectedCore,
-        0,
-        0,
-        0,
-        emptyV2RecordRoot(),
-        previousStateHash,
-    );
+    // NOP advances only the fetch counters before the trace is committed.
+    expectedCore.pc += 1;
+    expectedCore.instructionCount += 1;
     val expectedTrace = nextV2TraceCommitment(previousStateHash, 0, expectedCore.toCell().hash());
     val core = TonolithCoreV2.fromStorage(storage);
     expect(core.deploy(deployer.address, { value: ton("1") })).toHaveSuccessfulDeploy({

@@ -285,15 +285,32 @@ fun inputReplaceStorageV2(targetIndex: int): V2Storage {
 fun assertInputReplacementCaseV2(targetIndex: int, deployer: address) {
     val storage = inputReplaceStorageV2(targetIndex);
     var expectedCore = storage.core.load();
-    val beforeStateHash = storage.core.hash();
-    v2ExecuteInstruction(
-        mutate expectedCore,
-        0xF029,
+    // Build the expected IN 2 result independently of the instruction executor
+    // and its in-place queue replacement. Every other record must be identical.
+    var expectedQueues = expectedCore.queues.load();
+    var inbox = emptyV2RecordRoot();
+    var index = 0;
+    repeat (targetIndex) {
+        inbox = v2AppendQueueRoot(inbox, v2RecordAt(expectedQueues.inboxRoot, index));
+        index += 1;
+    }
+    var input = v2InputAt(expectedQueues.inboxRoot, targetIndex);
+    input.consumed = 1;
+    expectedQueues.inboxRoot = v2AppendQueueRoot(inbox, input.toCell());
+    expectedCore.queues = expectedQueues.toCell();
+    expectedCore.accumulator = 1;
+    expectedCore.pc = 1;
+    expectedCore.instructionCount = 1;
+    var commitments = expectedCore.commitments.load();
+    commitments.inputCommitment = nextV2InputCommitment(
         0,
+        input.outputId,
         0,
-        storage.network.load().routes,
-        beforeStateHash,
+        input.sequence,
+        1,
+        1,
     );
+    expectedCore.commitments = commitments.toCell();
     expectedCore.advanceCount += 1;
     expectedCore.acceptedMessageCount += 1;
     val expectedStateHash = expectedCore.toCell().hash();
