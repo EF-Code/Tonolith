@@ -123,10 +123,16 @@ console.log({ batches: batches.length, attachedNano: String(total), finalStates:
 const center = "https://testnet.toncenter.com/api/v2/";
 const headers = new Headers({ Accept: "application/json" });
 if (process.env.TONCENTER_API_KEY) headers.set("X-API-Key", process.env.TONCENTER_API_KEY);
+let nextRequest = 0;
+async function pacedFetch(url, options) {
+  await sleep(Math.max(0, nextRequest - Date.now()));
+  nextRequest = Date.now() + 1350;
+  return fetch(url, options);
+}
 async function account(address) {
   const url = new URL("getAddressInformation", center);
   url.searchParams.set("address", address.toRawString());
-  const data = await readTestnetJson(url, "toncenter-testnet", fetch, headers);
+  const data = await readTestnetJson(url, "toncenter-testnet", pacedFetch, headers);
   assert(data.ok && data.result);
   return data.result;
 }
@@ -166,10 +172,18 @@ async function send(messages) {
   assert(BigInt(current.balance) >= value + toNano("0.05"), "insufficient testnet balance");
   const body = await wallet.createTransfer({ seqno, messages, sendMode: 3, signer: signTransfer });
   const message = beginCell().store(storeMessage(external({ to: wallet.address, init, body }))).endCell();
-  const response = await fetch(new URL("sendBocReturnHash", center), {
+  // A rate-limit retry resubmits exactly the same signed wallet sequence.
+  const submit = () => pacedFetch(new URL("sendBocReturnHash", center), {
     method: "POST", headers: { ...Object.fromEntries(headers), "Content-Type": "application/json" },
     body: JSON.stringify({ boc: message.toBoc().toString("base64") }), signal: AbortSignal.timeout(20000),
   });
+  let response = await submit();
+  for (const delay of [3500, 7000, 14000]) {
+    if (response.status !== 429) break;
+    await response.body?.cancel();
+    await sleep(delay);
+    response = await submit();
+  }
   if (!response.ok) throw new Error(`testnet submission HTTP ${response.status} at wallet seqno ${seqno}`);
   const result = await response.json();
   assert(result.ok);
@@ -202,7 +216,7 @@ if (values.capture) {
     const sources = [];
     for (const provider of ["toncenter", "tonapi"]) {
       const apiKey = process.env[provider === "toncenter" ? "TONCENTER_API_KEY" : "TONAPI_KEY"];
-      sources.push(await createTestnetHistorySource(provider, { apiKey }).fetchSnapshot(address.toRawString()));
+      sources.push(await createTestnetHistorySource(provider, { apiKey, fetch: pacedFetch }).fetchSnapshot(address.toRawString()));
     }
     evidence.push(sources);
   }
