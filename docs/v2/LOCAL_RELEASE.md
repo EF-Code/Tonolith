@@ -1,8 +1,9 @@
 # Tonolith v2 local release record
 
-This record covers local v2 validation. The testnet gate remains closed while
-the raw contract branch threshold, full dependency mutation audit, and public
-network checks remain open.
+The single-step v2 build passed local validation for the two-core testnet
+carry. The bootstrap and runtime code cells match the private validator
+capture. This record covers the local checks. Public receipts have their
+own [testnet ledger](TESTNET_VALIDATION.md).
 
 ## Toolchain observed
 
@@ -21,7 +22,7 @@ network checks remain open.
 | Acton formatting | `acton fmt --check` | PASS |
 | Acton static checking | `acton check` | PASS |
 | Acton compilation | `acton build` | PASS |
-| Acton functional suite | `acton test --fuzz-seed 42` | PASS (58 tests) |
+| Acton functional suite | `acton test --fuzz-seed 42` | PASS (61 tests) |
 | TypeScript typecheck | `npm run typecheck` | PASS |
 | TypeScript build | `npm run build` | PASS |
 | TypeScript suite | `npm run test:coverage` | PASS (121 tests) |
@@ -31,32 +32,48 @@ network checks remain open.
 | Native local validator | `node scripts/verify-local-validator.mjs --fibonacci --ton-dir <release-directory>` | PASS (97 replayed batch receipts, seven output events, stale rejection, phase measurements and balance reconciliation) |
 | Native two-core carry | `node dist/tools/verify-v2-carry.js benchmarks/v2/carry-local-validator.json` | PASS (two bootstrap activations, three deliveries and acknowledgements, one idempotent duplicate, both cores halted) |
 | Acton gas snapshot | `acton test --snapshot benchmarks/gas-v2.json --fuzz-seed 42` | PASS (snapshot checked in) |
-| Acton source-level union coverage | `npm run test:contract:coverage` | PASS for repository gate (99.80% lines, 81.21% branch edges, 90.55% blended) |
-| v2 raw branch coverage | `npm run test:contract:release-coverage` | OPEN (1,190/1,576 branch edges, 75.51% against a 90% threshold, 99.83% executable lines) |
+| Acton source-level union coverage | `npm run test:contract:coverage` | PASS for repository gate (99.80% lines, 95.11% branch edges, 98.02% blended) |
+| v2 raw branch coverage | `npm run test:contract:release-coverage` | PASS (870/946 edges, 91.97% against a 90% threshold, 1,156/1,158 executable lines) |
 | TypeScript coverage | `npm run test:coverage` | PASS (98.75% lines, 91.04% branches, 99.24% functions) |
 | v2 release-delta mutation run | `npm run test:contract:mutation` | PASS (49 mutants, 45 killed, 4 compile-invalid, 0 survivors, 100.0% score) |
-| v2 full dependency mutation audit | `acton test --mutate --mutate-contract TonolithCoreV2 --mutation-levels critical,major --mutation-workers 4 --fuzz-seed 42` | OPEN (624 mutants, 570 killed, 25 survivors, 29 compile-invalid, 95.8% score before the targeted rerun) |
-| v2 bootstrap dependency mutation audit | `acton test --mutate --mutate-contract TonolithBootstrapV2 --mutation-levels critical,major --mutation-workers 3 --fuzz-seed 42` | OPEN (23 mutants, 21 killed, 2 survivors, 91.3% score) |
+| v2 full dependency mutation audit | `acton test tests --exclude tests/tonolith.test.tolk --mutate --mutate-contract TonolithCoreV2 --mutation-levels critical,major --mutation-workers 3 --fuzz-seed 42` | Reviewed (624 mutants, 572 killed, 23 survivors, 29 compile-invalid, 96.1% raw score) |
+| v2 helper mutations | `node scripts/check-v2-queue-mutants.mjs` | PASS (21 of the 23 survivors caught in isolated helper tests, two equivalent comparisons) |
+| v2 bootstrap dependency mutation audit | `acton test tests/v2_bootstrap.test.tolk --mutate --mutate-contract TonolithBootstrapV2 --mutation-levels critical,major --mutation-workers 2 --fuzz-seed 42` | Reviewed (23 mutants, 22 killed, one unused helper, 95.7% raw score) |
 
-The release coverage command uses a single Acton report for all v2 contract
-sources and counts single-site rows as well as multi-site rows. The repository
-gate uses source-level union line and blended thresholds. The release-delta
-mutation command starts from `67c7f302cb90abedbb2f85368e77f6f3948543eb`.
-The latest full runtime audit caught the delivery-order and full-inbox
-mutations from the previous record. The full-outbox page regression additionally
-killed survivors 416 and 465. Rerunning all 25 survivors confirmed that 23
-remain. The bootstrap audit still reports removal of its external-handler
-throw and removal of `V2Storage.save` in the imported types module. The
-bootstrap writes the activation cell directly, so that helper does not run in
-the bootstrap contract.
+### Coverage and mutation review
 
-Nine runtime survivors are equivalent along the deployed call paths. For
-409, 490, 494, 496, 498, and 616, each lookup starts with `count` bounded by
-`v2QueueCount` at 16, so `index >= count` already covers the changed endpoint.
-The comparisons in 474 and 475 run only when the two fields differ. Mutation
-476 could change ordering only for a matching epoch, port, and sequence, a
-slot rejected by the delivery handler before it inserts the record. The
-recorded Acton mutation counts include all survivors.
+Acton 1.0.0 previously attributed branches from omitted test sources to
+contract expressions. For example, 98 edges appeared on two unconditional
+`.hash()` calls in `commitments.tolk`. Enabling test and wrapper source maps
+keeps those branches with their callers. The release command still counts
+every branch site reported for the v2 contracts in one Acton run. Independent
+expected states for NOP and input consumption also replaced calls to the
+instruction executor in the test oracle. The 90% release threshold is unchanged.
+
+The release-delta mutation baseline is `67c7f302cb90abedbb2f85368e77f6f3948543eb`.
+Acton's contract mutation run replaces the compiled contract. Imported test
+helpers still use the original code. The [helper check](../../scripts/check-v2-queue-mutants.mjs)
+applies each surviving edit below to a temporary copy of the dependency,
+recompiles the [boundary tests](../../tests/v2_queue_bounds.test.tolk) and checks
+that the unmodified tests pass before and after the run.
+
+- 417, 418, 420–422, 466, 467, 469, 470, 477, 501, 503, 504 and 510 alter queue
+  bounds. Tests use inconsistent logical counts and physical slots to isolate
+  these checks from downstream page guards.
+- 409, 490, 494, 496, 498 and 616 alter the fixed recursion bound. The public
+  callers cap counts at 16. The helper test supplies 17 and starts at index 16.
+- 476 accepts equality in the last ordering comparison. The helper test
+  compares a record with itself.
+- 474 and 475 change `<` to `<=` for destination epoch and port respectively.
+  Each comparator is reached only after the same operands compare unequal.
+  The two operations have identical truth values there.
+
+A child TVM now checks external rejection on the compiled bootstrap, catching
+mutation 10. For bootstrap mutation 23, removing `contract.setData(self.toCell())`
+from the unused `V2Storage.save` helper in an isolated build reproduced the
+exact bootstrap code hash `ce5e6477e2ed570fec24df2877aacbfcdf5a75b0928a0e75ebc2bcaa1b076eaf`.
+The bootstrap installs the supplied data cell directly. These reviews preserve
+the raw Acton survivor counts.
 
 The native TON validator reproduced an action rollback when a refund exceeded
 the value remaining in an advance. The fixed build skips the optional refund,
@@ -68,10 +85,11 @@ stale-message rejection and external-message admission. [Native validator eviden
 The refreshed Acton snapshot in [`../../benchmarks/gas-v2.json`](../../benchmarks/gas-v2.json)
 measures these v2 message classes:
 
-- `V2Advance`: 1,766–93,166 gas, average 30,039 across 181 samples;
-- `V2DeliverInput`: 309–110,799 gas, average 25,831 across 37 samples;
+- `V2ActivateCore` used 766–2,891 gas, average 1,689 across 12 samples.
+- `V2Advance`: 1,766–93,166 gas, average 30,019 across 182 samples;
+- `V2DeliverInput`: 309–110,851 gas, average 29,863 across 41 samples;
 - `V2DispatchOutput`: 1,799–18,637 gas, average 7,363 across 13 samples;
-- `V2InputAccepted`: 309–143,907 gas, average 36,685 across 37 samples;
+- `V2InputAccepted`: 309–143,907 gas, average 33,957 across 40 samples;
 - `V2TopUp`: 1,960–2,946 gas, average 2,588 across 4 samples.
 
 The complete candidate matrix is [`../../benchmarks/v2/batch-selection.json`](../../benchmarks/v2/batch-selection.json).
@@ -82,8 +100,7 @@ profile and are therefore not represented as accepted gas measurements. No
 candidate can pass the guide's 40%-of-testnet-reference rule until a real
 testnet reference exists. The native validator reads action counts, outbound
 message sizes, and fee breakdowns from receipt cells. The deployment and head
-data measurements record endpoint storage growth. Public measurements and
-masterchain finality remain open. [Native validator evidence](LOCAL_VALIDATOR.md)
+data measurements record endpoint storage growth. The public carry is tracked separately from the Fibonacci measurements. [Native validator evidence](LOCAL_VALIDATOR.md)
 
 ## Deterministic benchmark vectors
 
@@ -111,6 +128,5 @@ across the two histories. The duplicate had the same before and after core
 state hash. The archived core fee totals are 42,563,398 and 26,972,694 nanotons.
 [Two-core carry evidence](CARRY_EVIDENCE.md)
 
-The v2 public testnet evidence ledger remains pending with the local release
-gates open. The public carry verifier checks receipt fees and masterchain and
+The public carry verifier checks receipt fees and masterchain and
 shard references across TONCenter and TonAPI. [Testnet validation runbook](TESTNET_VALIDATION.md)

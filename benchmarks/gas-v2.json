@@ -1,12 +1,15 @@
 {
-  "timestamp": 1796589953,
+  "timestamp": 1797921283,
   "opcodes": {
     "V2InputAccepted": {
       "min_gas": 309,
       "max_gas": 143907,
-      "avg_gas": 36685,
-      "samples": 37,
+      "avg_gas": 33957,
+      "samples": 40,
       "all_values": [
+        309,
+        309,
+        309,
         309,
         309,
         309,
@@ -303,13 +306,17 @@
     },
     "V2DeliverInput": {
       "min_gas": 309,
-      "max_gas": 110799,
-      "avg_gas": 25831,
-      "samples": 37,
+      "max_gas": 110851,
+      "avg_gas": 29863,
+      "samples": 41,
       "all_values": [
         37368,
         51471,
         66428,
+        37257,
+        51339,
+        69199,
+        110851,
         51823,
         971,
         2719,
@@ -370,8 +377,8 @@
     "V2Advance": {
       "min_gas": 1766,
       "max_gas": 93166,
-      "avg_gas": 30039,
-      "samples": 181,
+      "avg_gas": 30019,
+      "samples": 182,
       "all_values": [
         37695,
         44147,
@@ -490,6 +497,7 @@
         32228,
         26782,
         26970,
+        26386,
         29195,
         26782,
         46968,
@@ -554,6 +562,26 @@
         26782,
         28214,
         26782
+      ]
+    },
+    "V2ActivateCore": {
+      "min_gas": 766,
+      "max_gas": 2891,
+      "avg_gas": 1689,
+      "samples": 12,
+      "all_values": [
+        766,
+        1017,
+        1520,
+        1598,
+        1676,
+        1736,
+        1796,
+        2186,
+        2366,
+        895,
+        2891,
+        1823
       ]
     }
   },
@@ -979,7 +1007,7 @@
       "total_gas_used": 16076,
       "total_gas_fees": 1071735,
       "total_forward_fees": 112536,
-      "total_fees": 1221357
+      "total_fees": 1221358
     },
     "test v2 execution edge paths preserve bounded progress::trace#10": {
       "test_name": "test v2 execution edge paths preserve bounded progress",
@@ -3175,7 +3203,7 @@
       "total_gas_used": 27091,
       "total_gas_fees": 1806069,
       "total_forward_fees": 124981,
-      "total_fees": 2005159
+      "total_fees": 2005158
     },
     "test v2 grouped ROM and ISA boundaries::trace#95": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -3490,7 +3518,7 @@
       "total_gas_used": 16341,
       "total_gas_fees": 1089402,
       "total_forward_fees": 112536,
-      "total_fees": 1239024
+      "total_fees": 1239025
     },
     "test stale and invalid advance requests do not mutate state::trace#4": {
       "test_name": "test stale and invalid advance requests do not mutate state",
@@ -3913,7 +3941,7 @@
       "total_gas_used": 28684,
       "total_gas_fees": 1912269,
       "total_forward_fees": 124981,
-      "total_fees": 2111358
+      "total_fees": 2111359
     },
     "test v2 receiver parsers reject trailing body bits::trace#1": {
       "test_name": "test v2 receiver parsers reject trailing body bits",
@@ -6082,7 +6110,7 @@
       "total_gas_used": 16341,
       "total_gas_fees": 1089402,
       "total_forward_fees": 112536,
-      "total_fees": 1239024
+      "total_fees": 1239026
     },
     "test named failure paths and halted rejection::trace#40": {
       "test_name": "test named failure paths and halted rejection",
@@ -6676,7 +6704,7 @@
       "total_gas_used": 110799,
       "total_gas_fees": 7386601,
       "total_forward_fees": 103291,
-      "total_fees": 7386601
+      "total_fees": 7386602
     },
     "test v2 grouped ROM and ISA boundaries::trace#56": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -6901,7 +6929,7 @@
       "total_gas_used": 27776,
       "total_gas_fees": 1851735,
       "total_forward_fees": 124981,
-      "total_fees": 2050824
+      "total_fees": 2050826
     },
     "test Fibonacci contract emits the canonical output trace::trace#21": {
       "test_name": "test Fibonacci contract emits the canonical output trace",
@@ -7348,10 +7376,10 @@
       "test_name": "test v2 YIELD reclaims a full inbox and preserves inputs for the next epoch",
       "trace_name": "Trace 4",
       "tx_count": 2,
-      "total_gas_used": 52132,
-      "total_gas_fees": 3475469,
-      "total_forward_fees": 199293,
-      "total_fees": 3662669
+      "total_gas_used": 83876,
+      "total_gas_fees": 5591736,
+      "total_forward_fees": 124981,
+      "total_fees": 5790825
     },
     "test v2 grouped ROM and ISA boundaries::trace#111": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -7414,7 +7442,7 @@
       "total_gas_used": 26782,
       "total_gas_fees": 1785468,
       "total_forward_fees": 80535,
-      "total_fees": 1962337
+      "total_fees": 1962336
     },
     "test v2 grouped ROM and ISA boundaries::trace#114": {
       "test_name": "test v2 grouped ROM and ISA boundaries",
@@ -7482,11 +7510,11 @@
     "test v2 YIELD reclaims a full inbox and preserves inputs for the next epoch::trace#3": {
       "test_name": "test v2 YIELD reclaims a full inbox and preserves inputs for the next epoch",
       "trace_name": "Trace 3",
-      "tx_count": 2,
-      "total_gas_used": 83876,
-      "total_gas_fees": 5591736,
-      "total_forward_fees": 124981,
-      "total_fees": 5790825
+      "tx_count": 1,
+      "total_gas_used": 110851,
+      "total_gas_fees": 7390068,
+      "total_forward_fees": 103291,
+      "total_fees": 7390068
     },
     "test v2 consumes all four inputs in a page without losing neighboring records::trace#1": {
       "test_name": "test v2 consumes all four inputs in a page without losing neighboring records",
@@ -7550,6 +7578,222 @@
       "total_gas_fees": 1536601,
       "total_forward_fees": 80535,
       "total_fees": 1536601
+    },
+    "test v2 bootstrap installs the pinned runtime at a peer-independent address::trace#5": {
+      "test_name": "test v2 bootstrap installs the pinned runtime at a peer-independent address",
+      "trace_name": "Trace 5",
+      "tx_count": 1,
+      "total_gas_used": 1520,
+      "total_gas_fees": 101334,
+      "total_forward_fees": 4300301,
+      "total_fees": 101334
+    },
+    "test v2 bootstrap installs the pinned runtime at a peer-independent address::trace#7": {
+      "test_name": "test v2 bootstrap installs the pinned runtime at a peer-independent address",
+      "trace_name": "Trace 7",
+      "tx_count": 1,
+      "total_gas_used": 1676,
+      "total_gas_fees": 111734,
+      "total_forward_fees": 4300301,
+      "total_fees": 111734
+    },
+    "test v2 bootstrap installs the pinned runtime at a peer-independent address::trace#8": {
+      "test_name": "test v2 bootstrap installs the pinned runtime at a peer-independent address",
+      "trace_name": "Trace 8",
+      "tx_count": 1,
+      "total_gas_used": 1736,
+      "total_gas_fees": 115734,
+      "total_forward_fees": 4300301,
+      "total_fees": 115734
+    },
+    "test v2 contract stores cross-epoch and cross-port deliveries in canonical order::trace#3": {
+      "test_name": "test v2 contract stores cross-epoch and cross-port deliveries in canonical order",
+      "trace_name": "Trace 3",
+      "tx_count": 2,
+      "total_gas_used": 37566,
+      "total_gas_fees": 2504402,
+      "total_forward_fees": 199293,
+      "total_fees": 2691602
+    },
+    "test v2 bootstrap installs the pinned runtime at a peer-independent address::trace#14": {
+      "test_name": "test v2 bootstrap installs the pinned runtime at a peer-independent address",
+      "trace_name": "Trace 14",
+      "tx_count": 1,
+      "total_gas_used": 2891,
+      "total_gas_fees": 192734,
+      "total_forward_fees": 4300301,
+      "total_fees": 192735
+    },
+    "test v2 bootstrap installs the pinned runtime at a peer-independent address::trace#15": {
+      "test_name": "test v2 bootstrap installs the pinned runtime at a peer-independent address",
+      "trace_name": "Trace 15",
+      "tx_count": 1,
+      "total_gas_used": 1823,
+      "total_gas_fees": 121534,
+      "total_forward_fees": 4300301,
+      "total_fees": 121534
+    },
+    "test v2 contract stores cross-epoch and cross-port deliveries in canonical order::trace#5": {
+      "test_name": "test v2 contract stores cross-epoch and cross-port deliveries in canonical order",
+      "trace_name": "Trace 5",
+      "tx_count": 2,
+      "total_gas_used": 69508,
+      "total_gas_fees": 4633869,
+      "total_forward_fees": 199293,
+      "total_fees": 4821069
+    },
+    "test v2 bootstrap installs the pinned runtime at a peer-independent address::trace#13": {
+      "test_name": "test v2 bootstrap installs the pinned runtime at a peer-independent address",
+      "trace_name": "Trace 13",
+      "tx_count": 0,
+      "total_gas_used": 0,
+      "total_gas_fees": 0,
+      "total_forward_fees": 0,
+      "total_fees": 0
+    },
+    "test v2 bootstrap installs the pinned runtime at a peer-independent address::trace#4": {
+      "test_name": "test v2 bootstrap installs the pinned runtime at a peer-independent address",
+      "trace_name": "Trace 4",
+      "tx_count": 1,
+      "total_gas_used": 1017,
+      "total_gas_fees": 67801,
+      "total_forward_fees": 467027,
+      "total_fees": 67801
+    },
+    "test v2 refuses to append to a full outbox page without changing state::trace#2": {
+      "test_name": "test v2 refuses to append to a full outbox page without changing state",
+      "trace_name": "Trace 2",
+      "tx_count": 1,
+      "total_gas_used": 1051,
+      "total_gas_fees": 70068,
+      "total_forward_fees": 4263278,
+      "total_fees": 70068
+    },
+    "test v2 bootstrap installs the pinned runtime at a peer-independent address::trace#1": {
+      "test_name": "test v2 bootstrap installs the pinned runtime at a peer-independent address",
+      "trace_name": "Trace 1",
+      "tx_count": 1,
+      "total_gas_used": 309,
+      "total_gas_fees": 20601,
+      "total_forward_fees": 90935,
+      "total_fees": 20601
+    },
+    "test v2 bootstrap installs the pinned runtime at a peer-independent address::trace#9": {
+      "test_name": "test v2 bootstrap installs the pinned runtime at a peer-independent address",
+      "trace_name": "Trace 9",
+      "tx_count": 1,
+      "total_gas_used": 1796,
+      "total_gas_fees": 119734,
+      "total_forward_fees": 4300301,
+      "total_fees": 119734
+    },
+    "test v2 refuses to append to a full outbox page without changing state::trace#1": {
+      "test_name": "test v2 refuses to append to a full outbox page without changing state",
+      "trace_name": "Trace 1",
+      "tx_count": 1,
+      "total_gas_used": 309,
+      "total_gas_fees": 20601,
+      "total_forward_fees": 95202,
+      "total_fees": 20601
+    },
+    "test v2 bootstrap installs the pinned runtime at a peer-independent address::trace#10": {
+      "test_name": "test v2 bootstrap installs the pinned runtime at a peer-independent address",
+      "trace_name": "Trace 10",
+      "tx_count": 1,
+      "total_gas_used": 2186,
+      "total_gas_fees": 145734,
+      "total_forward_fees": 4300301,
+      "total_fees": 145734
+    },
+    "test v2 bootstrap installs the pinned runtime at a peer-independent address::trace#3": {
+      "test_name": "test v2 bootstrap installs the pinned runtime at a peer-independent address",
+      "trace_name": "Trace 3",
+      "tx_count": 1,
+      "total_gas_used": 766,
+      "total_gas_fees": 51068,
+      "total_forward_fees": 4300301,
+      "total_fees": 51068
+    },
+    "test v2 contract stores cross-epoch and cross-port deliveries in canonical order::trace#1": {
+      "test_name": "test v2 contract stores cross-epoch and cross-port deliveries in canonical order",
+      "trace_name": "Trace 1",
+      "tx_count": 1,
+      "total_gas_used": 309,
+      "total_gas_fees": 20601,
+      "total_forward_fees": 93780,
+      "total_fees": 20601
+    },
+    "test v2 refuses to append to a full outbox page without changing state::trace#3": {
+      "test_name": "test v2 refuses to append to a full outbox page without changing state",
+      "trace_name": "Trace 3",
+      "tx_count": 1,
+      "total_gas_used": 26386,
+      "total_gas_fees": 1759068,
+      "total_forward_fees": 80535,
+      "total_fees": 1759068
+    },
+    "test v2 bootstrap installs the pinned runtime at a peer-independent address::trace#11": {
+      "test_name": "test v2 bootstrap installs the pinned runtime at a peer-independent address",
+      "trace_name": "Trace 11",
+      "tx_count": 1,
+      "total_gas_used": 2366,
+      "total_gas_fees": 157734,
+      "total_forward_fees": 4300301,
+      "total_fees": 157734
+    },
+    "test v2 bootstrap installs the pinned runtime at a peer-independent address::trace#12": {
+      "test_name": "test v2 bootstrap installs the pinned runtime at a peer-independent address",
+      "trace_name": "Trace 12",
+      "tx_count": 1,
+      "total_gas_used": 895,
+      "total_gas_fees": 59668,
+      "total_forward_fees": 4300301,
+      "total_fees": 59668
+    },
+    "test v2 bootstrap installs the pinned runtime at a peer-independent address::trace#6": {
+      "test_name": "test v2 bootstrap installs the pinned runtime at a peer-independent address",
+      "trace_name": "Trace 6",
+      "tx_count": 1,
+      "total_gas_used": 1598,
+      "total_gas_fees": 106534,
+      "total_forward_fees": 4300301,
+      "total_fees": 106534
+    },
+    "test v2 contract stores cross-epoch and cross-port deliveries in canonical order::trace#2": {
+      "test_name": "test v2 contract stores cross-epoch and cross-port deliveries in canonical order",
+      "trace_name": "Trace 2",
+      "tx_count": 1,
+      "total_gas_used": 1051,
+      "total_gas_fees": 70068,
+      "total_forward_fees": 4250612,
+      "total_fees": 70068
+    },
+    "test v2 YIELD reclaims a full inbox and preserves inputs for the next epoch::trace#5": {
+      "test_name": "test v2 YIELD reclaims a full inbox and preserves inputs for the next epoch",
+      "trace_name": "Trace 5",
+      "tx_count": 2,
+      "total_gas_used": 52132,
+      "total_gas_fees": 3475469,
+      "total_forward_fees": 199293,
+      "total_fees": 3662669
+    },
+    "test v2 bootstrap installs the pinned runtime at a peer-independent address::trace#2": {
+      "test_name": "test v2 bootstrap installs the pinned runtime at a peer-independent address",
+      "trace_name": "Trace 2",
+      "tx_count": 1,
+      "total_gas_used": 309,
+      "total_gas_fees": 20601,
+      "total_forward_fees": 89869,
+      "total_fees": 20601
+    },
+    "test v2 contract stores cross-epoch and cross-port deliveries in canonical order::trace#4": {
+      "test_name": "test v2 contract stores cross-epoch and cross-port deliveries in canonical order",
+      "trace_name": "Trace 4",
+      "tx_count": 2,
+      "total_gas_used": 51648,
+      "total_gas_fees": 3443202,
+      "total_forward_fees": 199293,
+      "total_fees": 3630402
     }
   }
 }
